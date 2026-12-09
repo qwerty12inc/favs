@@ -71,6 +71,7 @@ struct ExploreView: View {
             }
             .onChange(of: cityID) { filter = nil }
             .onChange(of: location.location) { openUserCity() }
+            .onChange(of: catalog.cities.count) { openUserCity() }
             .onAppear {
                 location.request()
                 recenter()
@@ -118,7 +119,7 @@ struct ExploreView: View {
 
     /// Moves the map to the city the user is in (within 60 km), once per launch.
     private func openUserCity() {
-        guard !openedAtUserLocation, let here = location.location else { return }
+        guard !openedAtUserLocation, !catalog.cities.isEmpty, let here = location.location else { return }
         openedAtUserLocation = true
         if let c = nearestCity(to: here, within: 60_000) { jump(to: c) }
     }
