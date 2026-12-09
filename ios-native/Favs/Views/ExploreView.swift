@@ -4,7 +4,7 @@ import MapKit
 struct ExploreView: View {
     @Environment(CatalogStore.self) private var catalog
     @AppStorage("explore.cityID") private var cityID: String = ""
-    @State private var category: String?
+    @State private var filter: String?
     @State private var showMap = true
     @State private var selected: Place?
     @State private var camera: MapCameraPosition = .automatic
@@ -14,15 +14,27 @@ struct ExploreView: View {
     private var places: [Place] {
         guard let city else { return [] }
         let all = catalog.places(in: city.id)
-        guard let category else { return all }
-        return all.filter { $0.category == category }
+        guard let filter else { return all }
+        return all.filter { usesCategories ? $0.category == filter : $0.labels.contains(filter) }
+    }
+
+    /// Categories are a useful filter only when the city has several of them; otherwise filter by label.
+    private var usesCategories: Bool { (city?.categories.count ?? 0) > 1 }
+
+    /// Chips above the map: the city's categories, or its most common labels.
+    private var filters: [String] {
+        guard let city else { return [] }
+        if usesCategories { return city.categories.map(\.name) }
+        let counts = Dictionary(catalog.places(in: city.id).flatMap(\.labels).map { ($0, 1) }, uniquingKeysWith: +)
+        return counts.sorted { $0.value != $1.value ? $0.value > $1.value : $0.key < $1.key }.prefix(8).map(\.key)
     }
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                if let city, !city.categories.isEmpty {
-                    CategoryBar(categories: city.categories, selected: $category)
+                let filters = filters
+                if !filters.isEmpty {
+                    FilterBar(filters: filters, selected: $filter)
                 }
                 if showMap {
                     map
@@ -52,7 +64,7 @@ struct ExploreView: View {
                                            description: Text("Check your connection and try again."))
                 }
             }
-            .onChange(of: cityID) { category = nil; recenter() }
+            .onChange(of: cityID) { filter = nil; recenter() }
             .onAppear(perform: recenter)
         }
     }
@@ -93,16 +105,16 @@ struct ExploreView: View {
     }
 }
 
-struct CategoryBar: View {
-    let categories: [Category]
+struct FilterBar: View {
+    let filters: [String]
     @Binding var selected: String?
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
                 chip("All", isOn: selected == nil) { selected = nil }
-                ForEach(categories) { c in
-                    chip(c.name.capitalized, isOn: selected == c.name) { selected = c.name }
+                ForEach(filters, id: \.self) { f in
+                    chip(f.prefix(1).uppercased() + f.dropFirst(), isOn: selected == f) { selected = f }
                 }
             }
             .padding(.horizontal)
