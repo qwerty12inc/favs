@@ -11,79 +11,79 @@
 import { initializeApp, applicationDefault } from "firebase-admin/app";
 import { getFirestore } from "firebase-admin/firestore";
 import { getStorage } from "firebase-admin/storage";
-import { randomUUID } from "node:crypto";
 
+const UPLOAD = process.argv.includes("--upload");
 const BUCKET = "favs-85f44.appspot.com";
 initializeApp({ credential: applicationDefault(), projectId: "favs-85f44", storageBucket: BUCKET });
 const db = getFirestore();
 const bucket = getStorage().bucket();
 
-const downloadURL = async (file) => {
-  const [meta] = await file.getMetadata();
-  let token = meta.metadata?.firebaseStorageDownloadTokens?.split(",")[0];
-  if (!token) {
-    token = randomUUID();
-    await file.setMetadata({ metadata: { firebaseStorageDownloadTokens: token } });
-  }
-  return `https://firebasestorage.googleapis.com/v0/b/${BUCKET}/o/${encodeURIComponent(file.name)}?alt=media&token=${token}`;
+// Only http(s) URLs that Swift's URL decoder accepts: one bad URL would make the whole catalog undecodable.
+const url = (s) => {
+  if (typeof s !== "string" || !/^https?:\/\//i.test(s.trim())) return undefined;
+  try { return new URL(s.trim()).href; } catch { return undefined; }
 };
+const text = (s) => (typeof s === "string" && s.trim() ? s.trim() : undefined);
+const cityID = (s) => s.trim().toLowerCase();
 
-const photosFor = async (city, id) => {
-  for (const prefix of [`${city}/${id}/`, `places/${city}/${id}/`, `${id}/`]) {
-    const [files] = await bucket.getFiles({ prefix });
-    const images = files.filter((f) => /\.(jpe?g|png|webp|heic)$/i.test(f.name));
-    if (images.length) return Promise.all(images.map(downloadURL));
-  }
-  return [];
+// Photos are referenced by Storage path; keep only the ones whose file really exists.
+// The bucket allows public reads, so plain links work and nothing in Storage has to be changed.
+const [files] = await bucket.getFiles();
+const existing = new Set(files.map((f) => f.name));
+const photoURL = (path) => {
+  if (!path || !existing.has(path)) return undefined;
+  return `https://firebasestorage.googleapis.com/v0/b/${BUCKET}/o/${encodeURIComponent(path)}?alt=media`;
 };
-
-const url = (s) => (typeof s === "string" && /^https?:\/\//.test(s) ? s : undefined);
 
 const citiesSnap = await db.collection("cities").get();
-const cities = citiesSnap.docs.map((d) => {
-  const c = d.data();
-  return {
-    id: c.name ?? d.id,
-    name: c.name ?? d.id,
-    center: { latitude: c.center?.latitude ?? c.center?._latitude, longitude: c.center?.longitude ?? c.center?._longitude },
-    imageURL: url(c.imageURL),
-    categories: (c.categories ?? []).map((k) => ({ name: k.name, labels: k.labels ?? [] })),
-  };
-});
+const cities = citiesSnap.docs
+  .map((d) => {
+    const c = d.data();
+    return {
+      id: cityID(c.name ?? d.id),
+      name: c.name ?? d.id,
+      center: { latitude: c.center.latitude, longitude: c.center.longitude },
+      imageURL: photoURL(c.image_url),
+      categories: (c.categories ?? []).map((k) => ({ name: k.name.toLowerCase(), labels: k.labels ?? [] })),
+    };
+  })
+  .sort((a, b) => a.name.localeCompare(b.name));
 
 const placesSnap = await db.collection("places").get();
 const places = [];
 for (const d of placesSnap.docs) {
   const p = d.data();
-  const g = p.googleMapsInfo ?? {};
-  const lat = p.coordinates?.latitude ?? p.coordinates?._latitude;
-  const lng = p.coordinates?.longitude ?? p.coordinates?._longitude;
+  const g = p.google_maps_info ?? {};
+  const lat = p.coordinates?.latitude;
+  const lng = p.coordinates?.longitude;
   if (lat == null || lng == null) { console.error(`skip ${d.id}: no coordinates`); continue; }
-  const id = p.id ?? d.id;
-  const photos = (p.photosUrl ?? []).filter(url);
+  const links = (p.links ?? []).map(url).filter(Boolean);
+  const social = /(^|\.)(facebook|instagram|twitter|x|tiktok|youtube|goo|google)\.(com|gl)$/;
+  const hours = p.opening_info?.length ? p.opening_info : g.opening_info;
+  const photos = (g.photo_ref_list ?? []).map(photoURL).filter(Boolean);
   places.push({
-    id,
-    name: p.name,
-    city: p.city,
-    category: p.category ?? "coffee",
+    id: p.id ?? d.id,
+    name: p.name.trim(),
+    city: cityID(p.city),
+    category: (p.category ?? "food").toLowerCase(),
     labels: p.labels ?? [],
-    description: p.description || undefined,
-    address: g.formattedAddress || p.address || undefined,
+    description: text(p.description),
+    address: text(p.address) ?? text(g.formatted_address),
     coordinates: { latitude: lat, longitude: lng },
-    website: url(p.website) ?? url(g.website),
-    instagram: p.instagram || undefined,
-    googleMapsURL: url(g.locationURL),
-    openingHours: g.openingInfo?.length ? g.openingInfo : undefined,
-    photos: photos.length ? photos : await photosFor(p.city, id),
+    website: url(p.website) ?? url(g.website) ?? links.find((l) => !social.test(new URL(l).hostname)),
+    instagram: text(p.instagram) ?? links.find((l) => /(^|\.)instagram\.com$/.test(new URL(l).hostname)),
+    googleMapsURL: url(p.location_url) ?? url(g.location_url),
+    openingHours: hours?.length ? hours : undefined,
+    photos: photos.length ? photos : undefined,
   });
 }
 
 const catalog = { version: Math.floor(Date.now() / 1000), updatedAt: new Date().toISOString(), cities, places, guides: [] };
 const json = JSON.stringify(catalog, null, 2);
 process.stdout.write(json + "\n");
-console.error(`exported ${cities.length} cities, ${places.length} places`);
+console.error(`exported ${cities.length} cities, ${places.length} places, ${places.filter((p) => p.photos).length} with photos`);
 
-if (process.argv.includes("--upload")) {
+if (UPLOAD) {
   await bucket.file("catalog/catalog.json").save(json, { contentType: "application/json", metadata: { cacheControl: "no-cache" } });
   console.error("uploaded to catalog/catalog.json");
 }
