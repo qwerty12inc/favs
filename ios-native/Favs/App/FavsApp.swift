@@ -28,7 +28,6 @@ struct FavsApp: App {
                 .task(id: auth.uid) { favorites.bind(uid: auth.uid) }
                 .onOpenURL { GIDSignIn.sharedInstance.handle($0) }
         }
-        .onAppear { if tab == "about" { tab = "profile" } }
     }
 }
 
