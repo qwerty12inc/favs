@@ -19,19 +19,24 @@ struct FavsApp: App {
 
 struct RootView: View {
     @Environment(CatalogStore.self) private var catalog
+    @AppStorage("root.tab") private var tab = "explore"
 
     var body: some View {
-        TabView {
+        TabView(selection: $tab) {
             ExploreView()
                 .tabItem { Label("Explore", systemImage: "map") }
+                .tag("explore")
             if !catalog.guides.isEmpty {
                 GuidesView()
                     .tabItem { Label("Guides", systemImage: "book") }
+                    .tag("guides")
             }
             SavedView()
                 .tabItem { Label("Saved", systemImage: "heart") }
+                .tag("saved")
             AboutView()
                 .tabItem { Label("About", systemImage: "info.circle") }
+                .tag("about")
         }
     }
 }

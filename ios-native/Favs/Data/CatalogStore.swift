@@ -21,6 +21,7 @@ final class CatalogStore {
 
     var cities: [City] { catalog.cities }
     var guides: [Guide] { catalog.guides }
+    var allPlaces: [Place] { catalog.places }
 
     func places(in cityID: String) -> [Place] {
         catalog.places.filter { $0.city == cityID }

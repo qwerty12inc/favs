@@ -5,8 +5,12 @@ import CoreLocation
 struct ExploreView: View {
     @Environment(CatalogStore.self) private var catalog
     @Environment(LocationProvider.self) private var location
-    /// The city whose places are shown: the one in view on the map, not a filter the user has to set.
+    /// Last city the map was in; only used to place the map on launch when location is unknown.
     @AppStorage("explore.cityID") private var cityID: String = ""
+    /// Set by the city list in About: the map flies there and clears it.
+    @AppStorage("explore.jumpCityID") private var jumpCityID: String = ""
+    /// What the map shows right now. Places come from this region, not from a chosen city.
+    @State private var region: MKCoordinateRegion?
     /// The user's position opens their city once per launch; after that the map decides.
     @State private var openedAtUserLocation = false
     @State private var category: String?
@@ -17,9 +21,18 @@ struct ExploreView: View {
 
     private var city: City? { catalog.city(id: cityID) ?? catalog.cities.first }
 
+    /// Too far zoomed out, pins would be a blur: show none and ask to zoom in.
+    private var zoomedOut: Bool { (region?.span.latitudeDelta ?? 0) > 1.0 }
+
+    /// Places inside the visible map region (with a small margin); before the map reports one, the last city's.
     private var cityPlaces: [Place] {
-        guard let city else { return [] }
-        return catalog.places(in: city.id)
+        guard let region else { return city.map { catalog.places(in: $0.id) } ?? [] }
+        guard !zoomedOut else { return [] }
+        let lat = region.span.latitudeDelta * 0.6, lon = region.span.longitudeDelta * 0.6
+        return catalog.allPlaces.filter {
+            abs($0.coordinates.latitude - region.center.latitude) < lat
+                && abs($0.coordinates.longitude - region.center.longitude) < lon
+        }
     }
 
     private var places: [Place] {
@@ -60,10 +73,9 @@ struct ExploreView: View {
                     PlaceList(places: places)
                 }
             }
-            .navigationTitle(city?.name ?? "Favs")
+            .navigationTitle(titleCity?.name ?? "Favs")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) { cityMenu }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showMap.toggle() } label: {
                         Image(systemName: showMap ? "list.bullet" : "map")
@@ -77,19 +89,28 @@ struct ExploreView: View {
                     .presentationDetents([.medium, .large])
             }
             .overlay {
+                if showMap && zoomedOut && !catalog.cities.isEmpty {
+                    Text("Zoom in to see places")
+                        .font(.subheadline.weight(.medium))
+                        .padding(.horizontal, 14).padding(.vertical, 8)
+                        .background(Capsule().fill(.regularMaterial))
+                }
                 if catalog.cities.isEmpty {
                     ContentUnavailableView("No places yet", systemImage: "cup.and.saucer",
                                            description: Text("Check your connection and try again."))
                 }
             }
-            .onChange(of: cityID) { category = nil; label = nil }
+            .onChange(of: titleCity?.id) { category = nil; label = nil }
+            .onChange(of: jumpCityID) { handleJump() }
             .onChange(of: category) { label = nil }
             .onChange(of: location.location) { openUserCity() }
             .onChange(of: catalog.cities.count) { openUserCity() }
             .onAppear {
                 location.request()
-                recenter()
-                openUserCity()
+                if !handleJump() {
+                    recenter()
+                    openUserCity()
+                }
             }
         }
     }
@@ -112,23 +133,27 @@ struct ExploreView: View {
         }
         .mapControls { MapUserLocationButton(); MapCompass() }
         .onMapCameraChange(frequency: .onEnd) { context in
-            // Panning or the location button moved the map: show the city that is now in view.
-            let center = context.region.center
-            if let c = nearestCity(to: CLLocation(latitude: center.latitude, longitude: center.longitude),
-                                   within: 40_000), c.id != cityID {
-                cityID = c.id
-            }
+            // Panning, zooming or the location button moved the map: places follow what is on screen.
+            region = context.region
+            if let c = titleCity, c.id != cityID { cityID = c.id }
         }
     }
 
-    private var cityMenu: some View {
-        Menu {
-            ForEach(catalog.cities) { c in
-                Button(c.name) { jump(to: c) }
-            }
-        } label: {
-            Label(city?.name ?? "City", systemImage: "building.2")
-        }
+    /// The city in view, for the title. Nil when the map shows somewhere we have no city.
+    private var titleCity: City? {
+        guard let region else { return city }
+        return nearestCity(to: CLLocation(latitude: region.center.latitude, longitude: region.center.longitude),
+                           within: 40_000)
+    }
+
+    /// Flies to the city picked in About, if any. Returns whether it did.
+    @discardableResult
+    private func handleJump() -> Bool {
+        guard !jumpCityID.isEmpty, let c = catalog.city(id: jumpCityID) else { return false }
+        jumpCityID = ""
+        openedAtUserLocation = true
+        jump(to: c)
+        return true
     }
 
     /// Moves the map to the city the user is in (within 60 km), once per launch.
@@ -147,7 +172,7 @@ struct ExploreView: View {
         return nearest
     }
 
-    /// The city menu is a shortcut: it moves the map, and the map picks the places.
+    /// Moves the map to a city; the map then picks the places.
     private func jump(to c: City) {
         cityID = c.id
         recenter()
