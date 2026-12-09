@@ -1,0 +1,14 @@
+rules_version = '2';
+
+// Catalog is served from Storage. Clients may only read and write their own profile with saved places.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, delete: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['favorites', 'updatedAt'])
+        && request.resource.data.favorites is list
+        && request.resource.data.favorites.size() <= 5000;
+    }
+  }
+}
