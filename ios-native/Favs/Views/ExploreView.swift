@@ -9,37 +9,50 @@ struct ExploreView: View {
     @AppStorage("explore.cityID") private var cityID: String = ""
     /// The user's position opens their city once per launch; after that the map decides.
     @State private var openedAtUserLocation = false
-    @State private var filter: String?
+    @State private var category: String?
+    @State private var label: String?
     @State private var showMap = true
     @State private var selected: Place?
     @State private var camera: MapCameraPosition = .automatic
 
     private var city: City? { catalog.city(id: cityID) ?? catalog.cities.first }
 
-    private var places: [Place] {
+    private var cityPlaces: [Place] {
         guard let city else { return [] }
-        let all = catalog.places(in: city.id)
-        guard let filter else { return all }
-        return all.filter { usesCategories ? $0.category == filter : $0.labels.contains(filter) }
+        return catalog.places(in: city.id)
     }
 
-    /// Categories are a useful filter only when the city has several of them; otherwise filter by label.
-    private var usesCategories: Bool { (city?.categories.count ?? 0) > 1 }
+    private var places: [Place] {
+        cityPlaces.filter { p in
+            (category == nil || p.category == category) && (label == nil || p.labels.contains(label!))
+        }
+    }
 
-    /// Chips above the map: the city's categories, or its most common labels.
-    private var filters: [String] {
-        guard let city else { return [] }
-        if usesCategories { return city.categories.map(\.name) }
-        let counts = Dictionary(catalog.places(in: city.id).flatMap(\.labels).map { ($0, 1) }, uniquingKeysWith: +)
+    /// Category chips appear only when the city has more than one category.
+    private var categories: [String] {
+        let present = Set(cityPlaces.map(\.category))
+        guard present.count > 1 else { return [] }
+        let order = ["food", "drinks", "stay", "culture"]
+        return present.sorted { (order.firstIndex(of: $0) ?? 99, $0) < (order.firstIndex(of: $1) ?? 99, $1) }
+    }
+
+    /// Label chips: the most common labels among places of the chosen category.
+    private var labels: [String] {
+        let pool = cityPlaces.filter { category == nil || $0.category == category }
+        let counts = Dictionary(pool.flatMap(\.labels).map { ($0, 1) }, uniquingKeysWith: +)
         return counts.sorted { $0.value != $1.value ? $0.value > $1.value : $0.key < $1.key }.prefix(8).map(\.key)
     }
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                let filters = filters
-                if !filters.isEmpty {
-                    FilterBar(filters: filters, selected: $filter)
+                let categories = categories
+                if !categories.isEmpty {
+                    FilterBar(filters: categories, title: PlaceCategory.title, selected: $category)
+                }
+                let labels = labels
+                if !labels.isEmpty {
+                    FilterBar(filters: labels, selected: $label)
                 }
                 if showMap {
                     map
@@ -69,7 +82,8 @@ struct ExploreView: View {
                                            description: Text("Check your connection and try again."))
                 }
             }
-            .onChange(of: cityID) { filter = nil }
+            .onChange(of: cityID) { category = nil; label = nil }
+            .onChange(of: category) { label = nil }
             .onChange(of: location.location) { openUserCity() }
             .onChange(of: catalog.cities.count) { openUserCity() }
             .onAppear {
@@ -85,7 +99,7 @@ struct ExploreView: View {
             ForEach(places) { place in
                 Annotation(place.name, coordinate: place.coordinates.clLocation) {
                     Button { selected = place } label: {
-                        Image(systemName: place.category.lowercased().contains("eat") ? "fork.knife.circle.fill" : "cup.and.saucer.fill")
+                        Image(systemName: PlaceCategory.icon(place.category))
                             .font(.title2)
                             .foregroundStyle(.white, Color.accentColor)
                             .padding(6)
@@ -148,6 +162,7 @@ struct ExploreView: View {
 
 struct FilterBar: View {
     let filters: [String]
+    var title: (String) -> String = { $0.prefix(1).uppercased() + $0.dropFirst() }
     @Binding var selected: String?
 
     var body: some View {
@@ -155,7 +170,7 @@ struct FilterBar: View {
             HStack(spacing: 8) {
                 chip("All", isOn: selected == nil) { selected = nil }
                 ForEach(filters, id: \.self) { f in
-                    chip(f.prefix(1).uppercased() + f.dropFirst(), isOn: selected == f) { selected = f }
+                    chip(title(f), isOn: selected == f) { selected = f }
                 }
             }
             .padding(.horizontal)

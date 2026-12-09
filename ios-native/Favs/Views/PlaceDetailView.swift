@@ -12,9 +12,21 @@ struct PlaceDetailView: View {
                 photos
                 VStack(alignment: .leading, spacing: 6) {
                     Text(place.name).font(.title.bold())
-                    if !place.labels.isEmpty {
-                        Text(place.labels.joined(separator: " · "))
+                    let subtitle = [place.kind].compactMap { $0 } + (place.cuisines ?? []) + place.labels
+                    if !subtitle.isEmpty {
+                        Text(subtitle.joined(separator: " · "))
                             .font(.subheadline).foregroundStyle(.secondary)
+                    }
+                    let badges = (place.badges ?? []).filter { !$0.source.isEmpty }
+                    if !badges.isEmpty {
+                        HStack(spacing: 6) {
+                            ForEach(badges, id: \.self) { b in
+                                Label(b.title, systemImage: "rosette")
+                                    .font(.caption.weight(.medium))
+                                    .padding(.horizontal, 10).padding(.vertical, 5)
+                                    .background(Capsule().fill(Color(.secondarySystemBackground)))
+                            }
+                        }
                     }
                 }
                 if let text = place.description, !text.isEmpty {
