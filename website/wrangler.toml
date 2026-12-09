@@ -1,0 +1,9 @@
+# Cloudflare Pages config (project favs-website). Bindings here override the dashboard.
+name = "favs-website"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "favs-site"
+database_id = "d3440fa6-759d-48e3-ba00-4a6bf37b2ba4"
