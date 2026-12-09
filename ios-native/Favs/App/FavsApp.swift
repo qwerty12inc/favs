@@ -1,0 +1,33 @@
+import SwiftUI
+
+@main
+struct FavsApp: App {
+    @State private var catalog = CatalogStore()
+    @State private var favorites = FavoritesStore()
+    @State private var location = LocationProvider()
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environment(catalog)
+                .environment(favorites)
+                .environment(location)
+                .task { await catalog.refresh() }
+        }
+    }
+}
+
+struct RootView: View {
+    var body: some View {
+        TabView {
+            ExploreView()
+                .tabItem { Label("Explore", systemImage: "map") }
+            GuidesView()
+                .tabItem { Label("Guides", systemImage: "book") }
+            SavedView()
+                .tabItem { Label("Saved", systemImage: "heart") }
+            AboutView()
+                .tabItem { Label("About", systemImage: "info.circle") }
+        }
+    }
+}

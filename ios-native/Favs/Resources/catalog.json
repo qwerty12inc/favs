@@ -1,0 +1,37 @@
+{
+  "version": 0,
+  "updatedAt": "sample",
+  "cities": [
+    {
+      "id": "Milan",
+      "name": "Milan",
+      "country": "Italy",
+      "center": { "latitude": 45.4642, "longitude": 9.1900 },
+      "categories": [
+        { "name": "coffee", "labels": ["specialty", "laptop friendly"] },
+        { "name": "eat", "labels": ["breakfast", "lunch", "dinner"] }
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "sample-1",
+      "name": "Sample coffee place",
+      "city": "Milan",
+      "category": "coffee",
+      "labels": ["specialty", "laptop friendly"],
+      "description": "Placeholder entry. The real catalog is exported from Firebase with scripts/export-catalog.mjs.",
+      "address": "Piazza del Duomo, Milan",
+      "coordinates": { "latitude": 45.4641, "longitude": 9.1919 }
+    }
+  ],
+  "guides": [
+    {
+      "id": "sample-guide",
+      "title": "Sample guide",
+      "subtitle": "Placeholder until real guides are exported",
+      "city": "Milan",
+      "placeIDs": ["sample-1"]
+    }
+  ]
+}
