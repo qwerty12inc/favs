@@ -142,6 +142,7 @@ struct ExploreView: View {
     /// The city in view, for the title. Nil when the map shows somewhere we have no city.
     private var titleCity: City? {
         guard let region else { return city }
+        guard !zoomedOut else { return nil }
         return nearestCity(to: CLLocation(latitude: region.center.latitude, longitude: region.center.longitude),
                            within: 40_000)
     }
