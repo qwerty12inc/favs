@@ -1,9 +1,13 @@
 import SwiftUI
 import MapKit
+import CoreLocation
 
 struct ExploreView: View {
     @Environment(CatalogStore.self) private var catalog
+    @Environment(LocationProvider.self) private var location
     @AppStorage("explore.cityID") private var cityID: String = ""
+    /// Once the user picks a city by hand, stop switching to the nearest one automatically.
+    @AppStorage("explore.cityChosenByUser") private var cityChosenByUser = false
     @State private var filter: String?
     @State private var showMap = true
     @State private var selected: Place?
@@ -65,7 +69,12 @@ struct ExploreView: View {
                 }
             }
             .onChange(of: cityID) { filter = nil; recenter() }
-            .onAppear(perform: recenter)
+            .onChange(of: location.location) { selectNearestCity() }
+            .onAppear {
+                location.request()
+                selectNearestCity()
+                recenter()
+            }
         }
     }
 
@@ -91,11 +100,27 @@ struct ExploreView: View {
     private var cityMenu: some View {
         Menu {
             ForEach(catalog.cities) { c in
-                Button(c.name) { cityID = c.id }
+                Button(c.name) {
+                    cityChosenByUser = true
+                    cityID = c.id
+                }
             }
         } label: {
             Label(city?.name ?? "City", systemImage: "building.2")
         }
+    }
+
+    /// Opens the city the user is in (within 60 km), unless they picked one themselves.
+    private func selectNearestCity() {
+        guard !cityChosenByUser, let here = location.location else { return }
+        let nearest = catalog.cities.min {
+            here.distance(from: CLLocation(latitude: $0.center.latitude, longitude: $0.center.longitude))
+                < here.distance(from: CLLocation(latitude: $1.center.latitude, longitude: $1.center.longitude))
+        }
+        guard let nearest,
+              here.distance(from: CLLocation(latitude: nearest.center.latitude, longitude: nearest.center.longitude)) < 60_000,
+              nearest.id != cityID else { return }
+        cityID = nearest.id
     }
 
     private func recenter() {
