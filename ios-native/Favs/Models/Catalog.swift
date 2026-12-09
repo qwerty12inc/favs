@@ -49,10 +49,13 @@ struct Place: Codable, Identifiable, Hashable {
     var googleMapsURL: URL?
     var openingHours: [String]?
     var photos: [URL]?
-    /// Finer type inside the category, e.g. "wine bar", "bookshop".
+    /// Finer type inside the category, e.g. "wine bar", "bookshop", "coffee_shop".
     var kind: String?
+    /// Cuisines, e.g. "italian", "uzbek". Optional.
     var cuisines: [String]?
     var badges: [Badge]?
+    /// 1 (cheap) to 4 (expensive). Optional.
+    var priceLevel: Int?
 
     var instagramURL: URL? {
         guard var handle = instagram?.trimmingCharacters(in: .whitespaces), !handle.isEmpty else { return nil }

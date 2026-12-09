@@ -41,6 +41,9 @@ struct RootView: View {
             ExploreView()
                 .tabItem { Label("Explore", systemImage: "map") }
                 .tag("explore")
+            AskView()
+                .tabItem { Label("Ask", systemImage: "sparkles") }
+                .tag("ask")
             if !catalog.guides.isEmpty {
                 GuidesView()
                     .tabItem { Label("Guides", systemImage: "book") }
