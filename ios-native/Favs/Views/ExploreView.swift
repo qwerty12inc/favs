@@ -5,9 +5,10 @@ import CoreLocation
 struct ExploreView: View {
     @Environment(CatalogStore.self) private var catalog
     @Environment(LocationProvider.self) private var location
+    /// The city whose places are shown: the one in view on the map, not a filter the user has to set.
     @AppStorage("explore.cityID") private var cityID: String = ""
-    /// Once the user picks a city by hand, stop switching to the nearest one automatically.
-    @AppStorage("explore.cityChosenByUser") private var cityChosenByUser = false
+    /// The user's position opens their city once per launch; after that the map decides.
+    @State private var openedAtUserLocation = false
     @State private var filter: String?
     @State private var showMap = true
     @State private var selected: Place?
@@ -68,12 +69,12 @@ struct ExploreView: View {
                                            description: Text("Check your connection and try again."))
                 }
             }
-            .onChange(of: cityID) { filter = nil; recenter() }
-            .onChange(of: location.location) { selectNearestCity() }
+            .onChange(of: cityID) { filter = nil }
+            .onChange(of: location.location) { openUserCity() }
             .onAppear {
                 location.request()
-                selectNearestCity()
                 recenter()
+                openUserCity()
             }
         }
     }
@@ -95,32 +96,46 @@ struct ExploreView: View {
             UserAnnotation()
         }
         .mapControls { MapUserLocationButton(); MapCompass() }
+        .onMapCameraChange(frequency: .onEnd) { context in
+            // Panning or the location button moved the map: show the city that is now in view.
+            let center = context.region.center
+            if let c = nearestCity(to: CLLocation(latitude: center.latitude, longitude: center.longitude),
+                                   within: 40_000), c.id != cityID {
+                cityID = c.id
+            }
+        }
     }
 
     private var cityMenu: some View {
         Menu {
             ForEach(catalog.cities) { c in
-                Button(c.name) {
-                    cityChosenByUser = true
-                    cityID = c.id
-                }
+                Button(c.name) { jump(to: c) }
             }
         } label: {
             Label(city?.name ?? "City", systemImage: "building.2")
         }
     }
 
-    /// Opens the city the user is in (within 60 km), unless they picked one themselves.
-    private func selectNearestCity() {
-        guard !cityChosenByUser, let here = location.location else { return }
-        let nearest = catalog.cities.min {
-            here.distance(from: CLLocation(latitude: $0.center.latitude, longitude: $0.center.longitude))
-                < here.distance(from: CLLocation(latitude: $1.center.latitude, longitude: $1.center.longitude))
+    /// Moves the map to the city the user is in (within 60 km), once per launch.
+    private func openUserCity() {
+        guard !openedAtUserLocation, let here = location.location else { return }
+        openedAtUserLocation = true
+        if let c = nearestCity(to: here, within: 60_000) { jump(to: c) }
+    }
+
+    private func nearestCity(to point: CLLocation, within meters: CLLocationDistance) -> City? {
+        func distance(_ c: City) -> CLLocationDistance {
+            point.distance(from: CLLocation(latitude: c.center.latitude, longitude: c.center.longitude))
         }
-        guard let nearest,
-              here.distance(from: CLLocation(latitude: nearest.center.latitude, longitude: nearest.center.longitude)) < 60_000,
-              nearest.id != cityID else { return }
-        cityID = nearest.id
+        guard let nearest = catalog.cities.min(by: { distance($0) < distance($1) }),
+              distance(nearest) < meters else { return nil }
+        return nearest
+    }
+
+    /// The city menu is a shortcut: it moves the map, and the map picks the places.
+    private func jump(to c: City) {
+        cityID = c.id
+        recenter()
     }
 
     private func recenter() {
