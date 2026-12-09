@@ -49,6 +49,13 @@ struct Place: Codable, Identifiable, Hashable {
     var googleMapsURL: URL?
     var openingHours: [String]?
     var photos: [URL]?
+    /// Normalized type from Google Places: cafe, coffee_shop, bakery, restaurant, bar, other. Optional until the
+    /// enriched catalog is published.
+    var kind: String?
+    /// Cuisines, e.g. "italian", "uzbek". Optional.
+    var cuisines: [String]?
+    /// 1 (cheap) to 4 (expensive). Optional.
+    var priceLevel: Int?
 
     var instagramURL: URL? {
         guard var handle = instagram?.trimmingCharacters(in: .whitespaces), !handle.isEmpty else { return nil }

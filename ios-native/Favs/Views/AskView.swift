@@ -1,0 +1,135 @@
+import SwiftUI
+import CoreLocation
+
+/// "Ask Favs": type what you feel like, get a few places from the catalog with a reason for each.
+struct AskView: View {
+    @Environment(CatalogStore.self) private var catalog
+    @Environment(LocationProvider.self) private var location
+    /// Same city as Explore.
+    @AppStorage("explore.cityID") private var cityID: String = ""
+
+    @State private var request = ""
+    @State private var asked: String?
+    @State private var answer: PickerAnswer?
+    @State private var isThinking = false
+    @FocusState private var focused: Bool
+
+    private var city: City? { catalog.city(id: cityID) ?? catalog.cities.first }
+
+    private let suggestions = [
+        "Coffee near me that's open now",
+        "A quiet place to work on my laptop",
+        "Somewhere nice for breakfast",
+        "Dog-friendly cafe with a terrace",
+    ]
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    if let asked {
+                        Text(asked).font(.title3.weight(.semibold))
+                    }
+                    if isThinking {
+                        HStack(spacing: 8) { ProgressView(); Text("Looking through \(city?.name ?? "the city")…") }
+                            .foregroundStyle(.secondary)
+                    } else if let answer {
+                        results(answer)
+                    } else {
+                        intro
+                    }
+                }
+                .padding()
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .scrollDismissesKeyboard(.interactively)
+            .safeAreaInset(edge: .bottom) { inputBar }
+            .navigationTitle("Ask Favs")
+            .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(for: Place.self) { PlaceDetailView(place: $0) }
+            .onAppear { location.request() }
+        }
+    }
+
+    private var intro: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("What are you in the mood for in \(city?.name ?? "the city")?")
+                .font(.title3.weight(.semibold))
+            ForEach(suggestions, id: \.self) { s in
+                Button { send(s) } label: {
+                    Label(s, systemImage: "sparkles")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(12)
+                        .background(RoundedRectangle(cornerRadius: 12).fill(Color(.secondarySystemBackground)))
+                }
+                .buttonStyle(.plain)
+            }
+            if let status = PlacePicker.modelStatus {
+                Text(status).font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func results(_ answer: PickerAnswer) -> some View {
+        if let intro = answer.intro { Text(intro) }
+        if answer.picks.isEmpty {
+            ContentUnavailableView("Nothing found", systemImage: "magnifyingglass",
+                                   description: Text("Try asking differently, or pick another city in Explore."))
+        }
+        ForEach(answer.picks) { pick in
+            NavigationLink(value: pick.candidate.place) {
+                VStack(alignment: .leading, spacing: 6) {
+                    PlaceRow(place: pick.candidate.place)
+                    if let reason = pick.reason {
+                        Text(reason).font(.subheadline)
+                    }
+                    if case .open(let closes) = pick.candidate.openState {
+                        Text("Open until \(closes)").font(.caption).foregroundStyle(.green)
+                    }
+                }
+                .padding(12)
+                .background(RoundedRectangle(cornerRadius: 12).fill(Color(.secondarySystemBackground)))
+            }
+            .buttonStyle(.plain)
+        }
+        if !answer.usedModel, let status = PlacePicker.modelStatus {
+            Text(status).font(.footnote).foregroundStyle(.secondary)
+        }
+    }
+
+    private var inputBar: some View {
+        HStack(spacing: 8) {
+            TextField("Find me a place for…", text: $request, axis: .vertical)
+                .lineLimit(1...3)
+                .focused($focused)
+                .submitLabel(.send)
+                .onSubmit { send(request) }
+                .padding(.horizontal, 14).padding(.vertical, 10)
+                .background(Capsule().fill(Color(.secondarySystemBackground)))
+            Button { send(request) } label: {
+                Image(systemName: "arrow.up.circle.fill").font(.title)
+            }
+            .disabled(request.trimmingCharacters(in: .whitespaces).isEmpty || isThinking)
+            .accessibilityLabel("Ask")
+        }
+        .padding(.horizontal).padding(.vertical, 8)
+        .background(.bar)
+    }
+
+    private func send(_ text: String) {
+        let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty, !isThinking, let city else { return }
+        focused = false
+        request = ""
+        asked = text
+        answer = nil
+        isThinking = true
+        let places = catalog.places(in: city.id)
+        let here = location.location
+        Task {
+            answer = await PlacePicker.answer(text, places: places, cityName: city.name, here: here)
+            isThinking = false
+        }
+    }
+}
