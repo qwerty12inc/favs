@@ -6,8 +6,8 @@ options:
   createIntermediateGroups: true
 settings:
   base:
-    MARKETING_VERSION: "1.1.0"
-    CURRENT_PROJECT_VERSION: "101"
+    MARKETING_VERSION: "1.2.0"
+    CURRENT_PROJECT_VERSION: "200"
     SWIFT_VERSION: "5.0"
     DEVELOPMENT_TEAM: "5CGZT89FJT"
 targets:
@@ -32,3 +32,5 @@ targets:
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Favs uses your location to show places near you."
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        # Apple Intelligence (Ask tab) exists only on iOS 26+; the app still runs on iOS 17.
+        OTHER_LDFLAGS: ["$(inherited)", "-weak_framework", "FoundationModels"]
