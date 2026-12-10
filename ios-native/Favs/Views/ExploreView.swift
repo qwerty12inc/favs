@@ -76,6 +76,7 @@ struct ExploreView: View {
             .navigationTitle(titleCity?.name ?? "Favs")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .principal) { cityMenu }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showMap.toggle() } label: {
                         Image(systemName: showMap ? "list.bullet" : "map")
@@ -137,6 +138,24 @@ struct ExploreView: View {
             region = context.region
             if let c = titleCity, c.id != cityID { cityID = c.id }
         }
+    }
+
+    /// Title in the middle of the bar: the city in view; tapping it lists all cities to fly to.
+    private var cityMenu: some View {
+        Menu {
+            ForEach(catalog.cities.sorted { $0.name < $1.name }) { c in
+                Button { jump(to: c) } label: {
+                    if c.id == titleCity?.id { Label(c.name, systemImage: "checkmark") } else { Text(c.name) }
+                }
+            }
+        } label: {
+            HStack(spacing: 4) {
+                Text(titleCity?.name ?? "Choose a city").font(.headline)
+                Image(systemName: "chevron.down").font(.caption.weight(.semibold))
+            }
+            .foregroundStyle(.primary)
+        }
+        .accessibilityLabel("City: \(titleCity?.name ?? "none"). Choose a city")
     }
 
     /// The city in view, for the title. Nil when the map shows somewhere we have no city.

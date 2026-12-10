@@ -1,29 +1,9 @@
 import SwiftUI
 
-/// Cities, links and version shown at the bottom of the Profile tab.
+/// Links and version shown at the bottom of the Profile tab.
 struct AboutSections: View {
-    @Environment(CatalogStore.self) private var catalog
-    @AppStorage("explore.jumpCityID") private var jumpCityID = ""
-    @AppStorage("root.tab") private var tab = "explore"
 
     var body: some View {
-        if !catalog.cities.isEmpty {
-            Section("Cities") {
-                ForEach(catalog.cities.sorted { $0.name < $1.name }) { c in
-                    Button {
-                        jumpCityID = c.id
-                        tab = "explore"
-                    } label: {
-                        HStack {
-                            Text(c.name).foregroundStyle(.primary)
-                            Spacer()
-                            Text("\(catalog.places(in: c.id).count)").foregroundStyle(.secondary)
-                            Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
-                        }
-                    }
-                }
-            }
-        }
         Section("About Favs") {
             Text("Favs is a guide to specialty coffee, food and good places in European cities, picked by locals.")
             Link(destination: URL(string: "mailto:info@favs.club?subject=New%20place%20for%20Favs")!) {
