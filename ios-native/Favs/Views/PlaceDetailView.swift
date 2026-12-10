@@ -5,6 +5,7 @@ struct PlaceDetailView: View {
     let place: Place
     @Environment(FavoritesStore.self) private var favorites
     @Environment(\.openURL) private var openURL
+    @State private var showsCalendar = false
 
     var body: some View {
         ScrollView {
@@ -46,6 +47,9 @@ struct PlaceDetailView: View {
             .padding()
         }
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $showsCalendar) {
+            AddToCalendarSheet(place: place).ignoresSafeArea()
+        }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { favorites.toggle(place) } label: {
@@ -76,6 +80,7 @@ struct PlaceDetailView: View {
     private var actions: some View {
         HStack(spacing: 10) {
             ActionButton(title: "Route", icon: "arrow.triangle.turn.up.right.diamond") { openRoute() }
+            ActionButton(title: "Calendar", icon: "calendar.badge.plus") { showsCalendar = true }
             if let site = place.website {
                 ActionButton(title: "Website", icon: "safari") { openURL(site) }
             }
