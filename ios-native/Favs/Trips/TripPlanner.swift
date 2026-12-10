@@ -84,6 +84,11 @@ enum TripPlanner {
 
     static func slot(for place: Place, preferences: TravelPreferences, coffeeAlreadyPlanned: Bool) -> Slot {
         let text = ([place.category] + place.labels).joined(separator: " ").lowercased()
+        // Roasters and coffee bars are sometimes typed as restaurants or bars in Google's data.
+        let name = place.name.lowercased()
+        if ["coffee", "roaster", "espresso", "café", "kaffee"].contains(where: name.contains) {
+            return coffeeAlreadyPlanned ? .afternoonCoffee : .morningCoffee
+        }
         switch place.kind {
         case "coffee_shop", "bakery":
             return coffeeAlreadyPlanned ? .afternoonCoffee : .morningCoffee

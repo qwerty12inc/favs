@@ -49,6 +49,7 @@ struct PreferencesForm: View {
                                 .foregroundStyle(on ? Color.accentColor : .secondary)
                         }
                     }
+                    .tint(.primary)
                 }
             }
             Section("Any food restrictions?") {
@@ -83,6 +84,7 @@ struct PreferencesForm: View {
                 if selected { Image(systemName: "checkmark").foregroundStyle(Color.accentColor) }
             }
         }
+        .tint(.primary)
     }
 }
 

@@ -86,6 +86,7 @@ struct TripSetupView: View {
                                     .foregroundStyle(on ? Color.accentColor : .secondary)
                             }
                         }
+                        .tint(.primary)
                     }
                 }
 
@@ -106,7 +107,8 @@ struct TripSetupView: View {
     private var paceHint: String {
         let perDay = preferences.preferences.pace.placesPerDay
         let average = Double(selected.count) / Double(max(dayCount, 1))
-        let base = String(format: "About %.0f places a day.", average.rounded(.up))
+        let rounded = Int(average.rounded(.up))
+        let base = "About \(rounded) \(rounded == 1 ? "place" : "places") a day."
         if average > Double(perDay) {
             let needed = Int((Double(selected.count) / Double(perDay)).rounded(.up))
             return base + " That's more than your \(perDay): add days (about \(needed)) or untick some places."
