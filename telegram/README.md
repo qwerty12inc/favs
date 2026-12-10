@@ -18,4 +18,4 @@ npm run build    # → dist/
 
 ## Deploy (Cloudflare Pages)
 
-Project root `telegram`, build command `npm ci && npm run build`, output `dist`.
+Pages project `favs-telegram`: root `telegram`, build command `npm ci && npm run build`, output `dist`, env `SKIP_DEPENDENCY_INSTALL=1` (the repo root has a yarn project that Pages would otherwise try to install).
