@@ -11,6 +11,11 @@ struct ProfileView: View {
         NavigationStack {
             List {
                 if auth.user == nil { signedOut } else { signedIn }
+                Section {
+                    NavigationLink("Travel preferences") { PreferencesForm() }
+                } footer: {
+                    Text("Used to pick places in Ask and to plan the times of your trips.")
+                }
                 AboutSections()
             }
             .navigationTitle("Profile")

@@ -5,6 +5,8 @@ import CoreLocation
 struct AskView: View {
     @Environment(CatalogStore.self) private var catalog
     @Environment(LocationProvider.self) private var location
+    @Environment(PreferencesStore.self) private var preferences
+    @State private var showsPreferences = false
     /// Same city as Explore.
     @AppStorage("explore.cityID") private var cityID: String = ""
 
@@ -48,11 +50,17 @@ struct AskView: View {
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0) }
             .onAppear { location.request() }
+            .sheet(isPresented: $showsPreferences) {
+                NavigationStack { PreferencesForm() }
+            }
         }
     }
 
     private var intro: some View {
         VStack(alignment: .leading, spacing: 12) {
+            if !preferences.isAnswered {
+                PreferencesCard { showsPreferences = true }
+            }
             Text("What are you in the mood for in \(city?.name ?? "the city")?")
                 .font(.title3.weight(.semibold))
             ForEach(suggestions, id: \.self) { s in

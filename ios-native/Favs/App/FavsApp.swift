@@ -7,6 +7,8 @@ struct FavsApp: App {
     @State private var catalog = CatalogStore()
     @State private var favorites = FavoritesStore()
     @State private var location = LocationProvider()
+    @State private var preferences = PreferencesStore()
+    @State private var trips = TripsStore()
     @State private var auth: AuthStore
 
     init() {
@@ -24,6 +26,8 @@ struct FavsApp: App {
                 .environment(favorites)
                 .environment(location)
                 .environment(auth)
+                .environment(preferences)
+                .environment(trips)
                 .task { await catalog.refresh() }
                 .task(id: auth.uid) { favorites.bind(uid: auth.uid) }
                 .onOpenURL { GIDSignIn.sharedInstance.handle($0) }
