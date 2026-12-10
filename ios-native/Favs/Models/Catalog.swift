@@ -196,7 +196,7 @@ struct Exhibition: Decodable, Identifiable, Hashable {
 
     /// "Until 10 Jan", "From 3 Feb to 1 Mar", "Permanent".
     var dates: String {
-        if isPermanent || end == nil { return "Permanent collection" }
+        if isPermanent { return "Permanent collection" }
         let f = Date.FormatStyle().day().month(.abbreviated)
         let today = Date.now
         if let start, start > today {
@@ -204,6 +204,6 @@ struct Exhibition: Decodable, Identifiable, Hashable {
             return "From \(start.formatted(f))"
         }
         if let end { return "Until \(end.formatted(f))" }
-        return ""
+        return "On now"
     }
 }
