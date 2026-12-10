@@ -43,6 +43,7 @@ struct ProfileView: View {
 
             SignInWithAppleButton(.signIn, onRequest: auth.prepare, onCompletion: auth.complete)
                 .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
+                .id(colorScheme) // the style is fixed at creation; rebuild it when the theme changes
                 .frame(height: 48)
                 .clipShape(RoundedRectangle(cornerRadius: 10))
                 .listRowSeparator(.hidden)
@@ -106,8 +107,8 @@ struct GoogleLogo: View {
                 arc(0.38, 0.56, Color(red: 0.98, green: 0.74, blue: 0.02), line)
                 arc(0.56, 0.875, Color(red: 0.92, green: 0.26, blue: 0.21), line)
                 Rectangle().fill(blue)
-                    .frame(width: w * 0.5 - line / 2, height: line)
-                    .offset(x: w * 0.25 - line / 4)
+                    .frame(width: w * 0.5, height: line)
+                    .offset(x: w * 0.25)
             }
             .frame(width: w, height: w)
         }

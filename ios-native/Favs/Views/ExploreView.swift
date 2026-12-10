@@ -200,8 +200,11 @@ struct ExploreView: View {
 
     private func recenter() {
         guard let city else { return }
-        camera = .region(MKCoordinateRegion(center: city.center.clLocation,
-                                            span: MKCoordinateSpan(latitudeDelta: 0.08, longitudeDelta: 0.08)))
+        let target = MKCoordinateRegion(center: city.center.clLocation,
+                                        span: MKCoordinateSpan(latitudeDelta: 0.08, longitudeDelta: 0.08))
+        camera = .region(target)
+        // The list has no map to report its region, so set it here too.
+        region = target
     }
 }
 
