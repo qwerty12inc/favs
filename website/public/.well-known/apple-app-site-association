@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["5CGZT89FJT.website.favs.app"],
+        "components": [
+          { "/": "/l", "comment": "Shared lists of places open in the app" },
+          { "/": "/l/*" }
+        ]
+      }
+    ]
+  }
+}
