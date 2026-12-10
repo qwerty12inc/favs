@@ -133,12 +133,41 @@ struct ExploreView: View {
     /// Places whose pins would overlap at the current zoom are merged into one pin with a count.
     private var groups: [PlaceGroup] {
         let span = region?.span ?? MKCoordinateSpan(latitudeDelta: 0.08, longitudeDelta: 0.08)
-        // A pin is ~44 pt on a map ~600 pt tall and ~400 pt wide.
-        let cellLat = max(span.latitudeDelta * 0.075, 1e-6), cellLon = max(span.longitudeDelta * 0.11, 1e-6)
-        let cells = Dictionary(grouping: places) { p in
-            "\(Int((p.coordinates.latitude / cellLat).rounded(.down))):\(Int((p.coordinates.longitude / cellLon).rounded(.down)))"
+        // A pin with its name is ~44 x 55 pt on a map ~600 pt tall and ~400 pt wide.
+        let cellLat = max(span.latitudeDelta * 0.09, 1e-6), cellLon = max(span.longitudeDelta * 0.11, 1e-6)
+        // Distance on screen, in pin sizes: below 1 the two pins would overlap.
+        func near(_ a: CLLocationCoordinate2D, _ b: CLLocationCoordinate2D) -> Bool {
+            let x = (a.longitude - b.longitude) / cellLon, y = (a.latitude - b.latitude) / cellLat
+            return x * x + y * y < 1
         }
-        return cells.values.map { PlaceGroup(places: $0.sorted { $0.name < $1.name }) }
+        // Seeds in a fixed order, so the same places at the same zoom always group the same way.
+        var groups: [[Place]] = []
+        var centers: [CLLocationCoordinate2D] = []
+        func center(_ g: [Place]) -> CLLocationCoordinate2D { PlaceGroup(places: g).center }
+        for p in places.sorted(by: { $0.id < $1.id }) {
+            if let i = centers.firstIndex(where: { near($0, p.coordinates.clLocation) }) {
+                groups[i].append(p)
+                centers[i] = center(groups[i])
+            } else {
+                groups.append([p])
+                centers.append(p.coordinates.clLocation)
+            }
+        }
+        // Grown groups can end up overlapping each other: merge until no two pins touch.
+        var merged = true
+        while merged {
+            merged = false
+            outer: for i in groups.indices {
+                for j in groups.indices where j > i && near(centers[i], centers[j]) {
+                    groups[i] += groups.remove(at: j)
+                    centers.remove(at: j)
+                    centers[i] = center(groups[i])
+                    merged = true
+                    break outer
+                }
+            }
+        }
+        return groups.map { PlaceGroup(places: $0.sorted { $0.name < $1.name }) }
     }
 
     private func open(_ group: PlaceGroup) {
