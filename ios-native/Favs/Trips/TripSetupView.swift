@@ -136,3 +136,14 @@ struct TripSetupView: View {
     }
 }
 
+extension Place {
+    func matches(_ interests: Set<TravelPreferences.Interest>) -> Bool {
+        switch kind {
+        case "coffee_shop", "bakery": interests.contains(.coffee)
+        case "cafe": interests.contains(.coffee) || interests.contains(.food)
+        case "restaurant": interests.contains(.food)
+        case "bar": interests.contains(.bars)
+        default: true
+        }
+    }
+}
