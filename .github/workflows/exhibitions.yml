@@ -1,10 +1,12 @@
-# Once a week reads museums' sites and updates events/exhibitions.json in Firebase Storage.
+# Once a week reads museums' sites and updates gs://favs-85f44-events/exhibitions.json.
 # GitHub runs a schedule only from the default branch, so this file has to be there to run by itself.
 name: Exhibitions
 on:
   schedule:
     - cron: "0 5 * * 1"
   workflow_dispatch:
+  push: # trial run before the merge, to be removed
+    branches: [claude/exhibitions-bot]
 concurrency: exhibitions
 permissions:
   contents: read

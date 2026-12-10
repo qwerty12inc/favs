@@ -1,4 +1,4 @@
-// Reads museums' "current exhibitions" pages and publishes events/exhibitions.json for the app.
+// Reads museums' "current exhibitions" pages and publishes https://storage.googleapis.com/favs-85f44-events/exhibitions.json for the app.
 //   node update-exhibitions.mjs             read, extract, upload
 //   node update-exhibitions.mjs --dry-run   same, but writes ./exhibitions.json instead of uploading
 //   node update-exhibitions.mjs --check     only checks that the pages open; needs no keys
@@ -8,7 +8,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { Storage } from "@google-cloud/storage";
 import { merge, pageText, validate } from "./lib.mjs";
 
-const BUCKET = "favs-85f44.appspot.com", FILE = "events/exhibitions.json", MODEL = "claude-haiku-5-5", MAX_CHARS = 120_000;
+const BUCKET = "favs-85f44-events", FILE = "exhibitions.json", MODEL = "claude-haiku-5-5", MAX_CHARS = 120_000;
 const DRY = process.argv.includes("--dry-run"), CHECK = process.argv.includes("--check");
 const museums = JSON.parse(readFileSync(new URL("museums.json", import.meta.url), "utf8"));
 const now = new Date().toISOString(), today = now.slice(0, 10);
