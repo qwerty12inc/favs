@@ -30,7 +30,6 @@ struct FavsApp: App {
                 .environment(trips)
                 .task { await catalog.refresh() }
                 .task(id: auth.uid) { favorites.bind(uid: auth.uid) }
-                .onOpenURL { GIDSignIn.sharedInstance.handle($0) }
         }
     }
 }
@@ -38,6 +37,7 @@ struct FavsApp: App {
 struct RootView: View {
     @Environment(CatalogStore.self) private var catalog
     @AppStorage("root.tab") private var tab = "explore"
+    @State private var sharedList: SharedList?
 
     var body: some View {
         TabView(selection: $tab) {
@@ -60,5 +60,12 @@ struct RootView: View {
                 .tag("profile")
         }
         .onAppear { if tab == "about" { tab = "profile" } }
+        .onOpenURL { url in
+            // A shared list (Universal Link or favs://), otherwise Google Sign-In coming back.
+            if let list = SharedList(url: url) { sharedList = list } else { GIDSignIn.sharedInstance.handle(url) }
+        }
+        .sheet(item: $sharedList) { list in
+            SharedListView(list: list) { tab = "saved" }
+        }
     }
 }

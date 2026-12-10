@@ -81,6 +81,13 @@ struct TripView: View {
         .navigationTitle(cityName(trip))
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
+                let list = SharedList(name: "\(cityName(trip)) trip", cityID: trip.cityID,
+                                      placeIDs: trip.stops.sorted { ($0.day, $0.start) < ($1.day, $1.start) }.map(\.placeID))
+                ShareLink(item: list.url, subject: Text(list.name),
+                          message: Text("Places for my \(cityName(trip)) trip on Favs"))
+                    .disabled(trip.stops.isEmpty)
+            }
+            ToolbarItem(placement: .topBarTrailing) {
                 Menu {
                     Button("Plan again", systemImage: "arrow.triangle.2.circlepath") { replan(trip) }
                     Button("Delete trip", systemImage: "trash", role: .destructive) { confirmDelete = true }

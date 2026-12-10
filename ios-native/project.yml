@@ -36,6 +36,8 @@ targets:
       path: Favs/Resources/Favs.entitlements
       properties:
         com.apple.developer.applesignin: [Default]
+        # Shared lists: https://favs.website/l?… opens in the app.
+        com.apple.developer.associated-domains: ["applinks:favs.website"]
     info:
       path: Favs/Resources/Info.plist
       properties:
@@ -43,6 +45,9 @@ targets:
         CFBundleURLTypes:
           - CFBundleURLSchemes:
               - com.googleusercontent.apps.1076432211496-ef0k1uhpvbm84q6j250tgu5atbkhh29p
+          # favs://l?… from the shared-list web page ("Open in Favs").
+          - CFBundleURLSchemes:
+              - favs
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: website.favs.app

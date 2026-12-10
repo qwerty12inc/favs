@@ -17,6 +17,11 @@ struct SavedView: View {
             .sorted { $0.name < $1.name }
     }
 
+    private func share(_ group: (name: String, places: [Place])) -> SharedList {
+        SharedList(name: "\(group.name) favourites", cityID: group.places.first?.city,
+                   placeIDs: group.places.map(\.id))
+    }
+
     var body: some View {
         NavigationStack(path: $path) {
             List {
@@ -35,7 +40,16 @@ struct SavedView: View {
                                 .swipeActions { Button("Remove", role: .destructive) { favorites.toggle(place) } }
                         }
                     } header: {
-                        Text("\(group.name) · \(group.places.count)")
+                        HStack {
+                            Text("\(group.name) · \(group.places.count)")
+                            Spacer()
+                            ShareLink(item: share(group).url,
+                                      subject: Text(share(group).name),
+                                      message: Text("My \(group.name) places on Favs")) {
+                                Label("Share", systemImage: "square.and.arrow.up").labelStyle(.iconOnly)
+                            }
+                            .accessibilityLabel("Share \(group.name) list")
+                        }
                     }
                 }
             }
