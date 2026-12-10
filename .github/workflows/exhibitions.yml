@@ -1,0 +1,32 @@
+# Once a week reads museums' sites and updates gs://favs-85f44-events/exhibitions.json.
+# GitHub runs a schedule only from the default branch, so this file has to be there to run by itself.
+name: Exhibitions
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+concurrency: exhibitions
+permissions:
+  contents: read
+  id-token: write # short-lived Google access without a stored key
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ios-native/scripts/events
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: exhibitions-bot@favs-85f44.iam.gserviceaccount.com
+      - run: npm start
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.FAVS_CLAUDE }}
