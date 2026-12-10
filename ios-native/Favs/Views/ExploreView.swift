@@ -17,6 +17,8 @@ struct ExploreView: View {
     @State private var label: String?
     @State private var showMap = true
     @State private var selected: Place?
+    /// Pins that sit on top of each other, opened as a short list.
+    @State private var selectedGroup: PlaceGroup?
     @State private var camera: MapCameraPosition = .automatic
 
     private var city: City? { catalog.city(id: cityID) ?? catalog.cities.first }
@@ -85,6 +87,18 @@ struct ExploreView: View {
                 }
             }
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0) }
+            .sheet(item: $selectedGroup) { group in
+                NavigationStack {
+                    List(group.places) { place in
+                        NavigationLink(value: place) { PlaceRow(place: place) }
+                    }
+                    .listStyle(.plain)
+                    .navigationTitle("\(group.places.count) places here")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .navigationDestination(for: Place.self) { PlaceDetailView(place: $0) }
+                }
+                .presentationDetents([.medium, .large])
+            }
             .sheet(item: $selected) { place in
                 NavigationStack { PlaceDetailView(place: place) }
                     .presentationDetents([.medium, .large])
@@ -116,21 +130,56 @@ struct ExploreView: View {
         }
     }
 
+    /// Places whose pins would overlap at the current zoom are merged into one pin with a count.
+    private var groups: [PlaceGroup] {
+        let span = region?.span ?? MKCoordinateSpan(latitudeDelta: 0.08, longitudeDelta: 0.08)
+        // A pin is ~44 pt on a map ~600 pt tall and ~400 pt wide.
+        let cellLat = max(span.latitudeDelta * 0.075, 1e-6), cellLon = max(span.longitudeDelta * 0.11, 1e-6)
+        let cells = Dictionary(grouping: places) { p in
+            "\(Int((p.coordinates.latitude / cellLat).rounded(.down))):\(Int((p.coordinates.longitude / cellLon).rounded(.down)))"
+        }
+        return cells.values.map { PlaceGroup(places: $0.sorted { $0.name < $1.name }) }
+    }
+
+    private func open(_ group: PlaceGroup) {
+        if group.places.count == 1 { selected = group.places[0]; return }
+        // Already close in, or the places share a doorway: list them. Otherwise zoom in to split them.
+        if group.extentMeters < 40 || (region?.span.latitudeDelta ?? 1) < 0.004 {
+            selectedGroup = group
+        } else {
+            let span = max(group.latDelta, group.lonDelta) * 3
+            camera = .region(MKCoordinateRegion(center: group.center,
+                                                span: MKCoordinateSpan(latitudeDelta: max(span, 0.003),
+                                                                       longitudeDelta: max(span, 0.003))))
+        }
+    }
+
     private var map: some View {
         Map(position: $camera) {
-            ForEach(places) { place in
-                Annotation(place.name, coordinate: place.coordinates.clLocation) {
-                    Button { selected = place } label: {
-                        Image(systemName: PlaceCategory.icon(place.category))
-                            .font(.title2)
-                            .foregroundStyle(.white, Color.accentColor)
-                            .padding(6)
-                            .background(Circle().fill(Color.accentColor))
+            ForEach(groups) { group in
+                Annotation(group.places.count == 1 ? group.places[0].name : "",
+                           coordinate: group.center) {
+                    Button { open(group) } label: {
+                        if group.places.count == 1 {
+                            Image(systemName: PlaceCategory.icon(group.places[0].category))
+                                .font(.title2)
+                                .foregroundStyle(.white, Color.accentColor)
+                                .padding(6)
+                                .background(Circle().fill(Color.accentColor))
+                        } else {
+                            Text("\(group.places.count)")
+                                .font(.headline.monospacedDigit())
+                                .foregroundStyle(.white)
+                                .frame(minWidth: 40, minHeight: 40)
+                                .background(Circle().fill(Color.accentColor))
+                                .overlay(Circle().stroke(.white, lineWidth: 2))
+                        }
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(group.places.count == 1 ? group.places[0].name : "\(group.places.count) places")
                 }
             }
-            UserAnnotation()
+        UserAnnotation()
         }
         .mapControls { MapUserLocationButton(); MapCompass() }
         .onMapCameraChange(frequency: .onEnd) { context in
@@ -235,5 +284,28 @@ struct FilterBar: View {
                 .foregroundStyle(isOn ? .white : .primary)
         }
         .buttonStyle(.plain)
+    }
+}
+
+/// One pin on the map: a single place or several that would overlap.
+struct PlaceGroup: Identifiable {
+    let places: [Place]
+    var id: String { places.map(\.id).joined(separator: ",") }
+
+    private var lats: [Double] { places.map(\.coordinates.latitude) }
+    private var lons: [Double] { places.map(\.coordinates.longitude) }
+    var latDelta: Double { (lats.max() ?? 0) - (lats.min() ?? 0) }
+    var lonDelta: Double { (lons.max() ?? 0) - (lons.min() ?? 0) }
+
+    var center: CLLocationCoordinate2D {
+        .init(latitude: lats.reduce(0, +) / Double(max(places.count, 1)),
+              longitude: lons.reduce(0, +) / Double(max(places.count, 1)))
+    }
+
+    /// Rough size of the group on the ground.
+    var extentMeters: Double {
+        let dLat = latDelta * 111_000
+        let dLon = lonDelta * 111_000 * cos(center.latitude * .pi / 180)
+        return (dLat * dLat + dLon * dLon).squareRoot()
     }
 }
