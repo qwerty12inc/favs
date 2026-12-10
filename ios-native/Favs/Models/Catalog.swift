@@ -161,7 +161,8 @@ struct Exhibition: Decodable, Identifiable, Hashable {
     var placeId: String
     var title: String
     var titleEn: String?
-    var startDate: String
+    /// Missing when the museum only gives an end date: treated as already open.
+    var startDate: String?
     var endDate: String?
     var permanent: Bool?
     var url: URL?
@@ -175,7 +176,7 @@ struct Exhibition: Decodable, Identifiable, Hashable {
         return f
     }()
 
-    var start: Date? { Self.day.date(from: startDate) }
+    var start: Date? { startDate.flatMap(Self.day.date(from:)) }
     var end: Date? { endDate.flatMap(Self.day.date(from:)) }
     var isPermanent: Bool { permanent == true }
 
@@ -183,8 +184,8 @@ struct Exhibition: Decodable, Identifiable, Hashable {
     var displayTitle: String { titleEn ?? title }
 
     func isOn(_ today: Date) -> Bool {
-        guard let start, start <= today else { return false }
-        guard let end else { return true }
+        if let start, start > today { return false }
+        guard let end else { return isPermanent || start != nil }
         return Calendar.current.startOfDay(for: today) <= end
     }
 
@@ -195,7 +196,7 @@ struct Exhibition: Decodable, Identifiable, Hashable {
 
     /// "Until 10 Jan", "From 3 Feb to 1 Mar", "Permanent".
     var dates: String {
-        if isPermanent || (end == nil && start.map { $0 <= .now } == true) { return "Permanent collection" }
+        if isPermanent || end == nil { return "Permanent collection" }
         let f = Date.FormatStyle().day().month(.abbreviated)
         let today = Date.now
         if let start, start > today {
