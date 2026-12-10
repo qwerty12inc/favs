@@ -40,6 +40,8 @@ struct Place: Codable, Identifiable, Hashable {
     var name: String
     var city: String
     var category: String
+    /// Google place type: coffee_shop, cafe, restaurant, bakery, bar, other. Absent on older entries.
+    var kind: String?
     var labels: [String]
     var description: String?
     var address: String?
