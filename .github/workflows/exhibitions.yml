@@ -29,4 +29,4 @@ jobs:
           service_account: exhibitions-bot@favs-85f44.iam.gserviceaccount.com
       - run: npm start
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.FAVS_CLAUDE }}
