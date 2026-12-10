@@ -3,6 +3,7 @@ import MapKit
 
 struct PlaceDetailView: View {
     let place: Place
+    @Environment(CatalogStore.self) private var catalog
     @Environment(FavoritesStore.self) private var favorites
     @Environment(\.openURL) private var openURL
     @State private var showsCalendar = false
@@ -34,6 +35,7 @@ struct PlaceDetailView: View {
                     Text(text).font(.body)
                 }
                 actions
+                exhibitions
                 if let address = place.address, !address.isEmpty {
                     Label(address, systemImage: "mappin.and.ellipse").font(.subheadline)
                 }
@@ -59,6 +61,35 @@ struct PlaceDetailView: View {
             }
             ToolbarItem(placement: .topBarTrailing) {
                 ShareLink(item: shareText)
+            }
+        }
+    }
+
+    /// "Now on": exhibitions running now and starting within two months, from the weekly feed.
+    @ViewBuilder private var exhibitions: some View {
+        let items = catalog.exhibitions(for: place.id)
+        if !items.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                Label("Now on", systemImage: "sparkles.rectangle.stack").font(.subheadline.weight(.semibold))
+                ForEach(items) { e in
+                    let row = VStack(alignment: .leading, spacing: 2) {
+                        Text(e.displayTitle).font(.subheadline.weight(.medium)).multilineTextAlignment(.leading)
+                        HStack(spacing: 4) {
+                            Text(e.isUpcoming(.now) ? "Coming · \(e.dates)" : e.dates)
+                            if let note = e.venueNote, !note.isEmpty { Text("· \(note)") }
+                        }
+                        .font(.caption).foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    if let url = e.url {
+                        Link(destination: url) {
+                            HStack { row; Image(systemName: "arrow.up.right").font(.caption).foregroundStyle(.tertiary) }
+                        }
+                        .foregroundStyle(.primary)
+                    } else {
+                        row
+                    }
+                }
             }
         }
     }

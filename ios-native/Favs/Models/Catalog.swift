@@ -95,6 +95,12 @@ struct Badge: Codable, Hashable {
 
 /// Display name and map icon for a place category ("food", "drinks", "stay", "culture").
 enum PlaceCategory {
+    /// Map icon for a place: its kind first (museum), then its category.
+    static func icon(for place: Place) -> String {
+        if place.kind?.lowercased() == "museum" { return "building.columns.fill" }
+        return icon(place.category)
+    }
+
     static func icon(_ category: String) -> String {
         switch category.lowercased() {
         case "drinks": "wineglass.fill"
@@ -126,4 +132,77 @@ struct Guide: Codable, Identifiable, Hashable {
     var endDate: String?
     var body: String?
     var placeIDs: [String]
+}
+
+/// Exhibitions file published weekly next to the catalog (events/exhibitions.json).
+struct ExhibitionFeed: Decodable {
+    var version: Int
+    var updatedAt: String?
+    var exhibitions: [Exhibition]
+
+    enum CodingKeys: String, CodingKey { case version, updatedAt, exhibitions }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        version = (try? c.decode(Int.self, forKey: .version)) ?? 0
+        updatedAt = try? c.decode(String.self, forKey: .updatedAt)
+        // Skip any malformed entry instead of losing the whole feed.
+        exhibitions = ((try? c.decode([Lenient<Exhibition>].self, forKey: .exhibitions)) ?? []).compactMap(\.value)
+    }
+}
+
+struct Lenient<T: Decodable>: Decodable {
+    let value: T?
+    init(from decoder: Decoder) throws { value = try? T(from: decoder) }
+}
+
+struct Exhibition: Decodable, Identifiable, Hashable {
+    var id: String
+    var placeId: String
+    var title: String
+    var titleEn: String?
+    var startDate: String
+    var endDate: String?
+    var permanent: Bool?
+    var url: URL?
+    var venueNote: String?
+
+    private static let day: DateFormatter = {
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM-dd"
+        return f
+    }()
+
+    var start: Date? { Self.day.date(from: startDate) }
+    var end: Date? { endDate.flatMap(Self.day.date(from:)) }
+    var isPermanent: Bool { permanent == true }
+
+    /// Display title: English when the feed has it, otherwise the original.
+    var displayTitle: String { titleEn ?? title }
+
+    func isOn(_ today: Date) -> Bool {
+        guard let start, start <= today else { return false }
+        guard let end else { return true }
+        return Calendar.current.startOfDay(for: today) <= end
+    }
+
+    func isUpcoming(_ today: Date, within days: Int = 60) -> Bool {
+        guard let start, start > today else { return false }
+        return start <= Calendar.current.date(byAdding: .day, value: days, to: today)!
+    }
+
+    /// "Until 10 Jan", "From 3 Feb to 1 Mar", "Permanent".
+    var dates: String {
+        if isPermanent || (end == nil && start.map { $0 <= .now } == true) { return "Permanent collection" }
+        let f = Date.FormatStyle().day().month(.abbreviated)
+        let today = Date.now
+        if let start, start > today {
+            if let end { return "\(start.formatted(f)) – \(end.formatted(f))" }
+            return "From \(start.formatted(f))"
+        }
+        if let end { return "Until \(end.formatted(f))" }
+        return ""
+    }
 }

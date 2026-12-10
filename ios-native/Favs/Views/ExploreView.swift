@@ -190,7 +190,7 @@ struct ExploreView: View {
                            coordinate: group.center) {
                     Button { open(group) } label: {
                         if group.places.count == 1 {
-                            Image(systemName: PlaceCategory.icon(group.places[0].category))
+                            Image(systemName: PlaceCategory.icon(for: group.places[0]))
                                 .font(.title2)
                                 .foregroundStyle(.white, Color.accentColor)
                                 .padding(6)
