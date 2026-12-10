@@ -44,8 +44,7 @@ struct SavedView: View {
                             Text("\(group.name) · \(group.places.count)")
                             Spacer()
                             ShareLink(item: share(group).url,
-                                      subject: Text(share(group).name),
-                                      message: Text("My \(group.name) places on Favs")) {
+                                      subject: Text(share(group).name)) {
                                 Label("Share", systemImage: "square.and.arrow.up").labelStyle(.iconOnly)
                             }
                             .accessibilityLabel("Share \(group.name) list")
