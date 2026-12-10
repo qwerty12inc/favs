@@ -57,6 +57,13 @@ struct Place: Codable, Identifiable, Hashable {
     /// 1 (cheap) to 4 (expensive). Optional.
     var priceLevel: Int?
 
+    /// `kind` as a reader sees it: "coffee_shop" → "Coffee shop"; nothing for "other".
+    var kindTitle: String? {
+        guard let k = kind?.trimmingCharacters(in: .whitespaces), !k.isEmpty, k != "other" else { return nil }
+        let words = k.replacingOccurrences(of: "_", with: " ")
+        return words.prefix(1).uppercased() + words.dropFirst()
+    }
+
     var instagramURL: URL? {
         guard var handle = instagram?.trimmingCharacters(in: .whitespaces), !handle.isEmpty else { return nil }
         if handle.hasPrefix("http") { return URL(string: handle) }

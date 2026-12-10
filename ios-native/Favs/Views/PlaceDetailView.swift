@@ -13,7 +13,7 @@ struct PlaceDetailView: View {
                 photos
                 VStack(alignment: .leading, spacing: 6) {
                     Text(place.name).font(.title.bold())
-                    let subtitle = [place.kind].compactMap { $0 } + (place.cuisines ?? []) + place.labels
+                    let subtitle = [place.kindTitle].compactMap { $0 } + (place.cuisines ?? []) + place.labels
                     if !subtitle.isEmpty {
                         Text(subtitle.joined(separator: " · "))
                             .font(.subheadline).foregroundStyle(.secondary)
