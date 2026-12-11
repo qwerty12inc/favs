@@ -1,0 +1,18 @@
+<!-- A list of places on Favs | Coffee, food and city spots picked by locals. Open the list in the Favs app. -->
+<main class="doc" style="text-align:center">
+<h1 id="l-title">A list of places</h1>
+<p id="l-sub">Someone shared their places with you on Favs.</p>
+<p><a class="btn" id="l-open" href="favs://l">Open in Favs</a> <a class="btn ghost" href="https://apps.apple.com/app/id6479067740">Get Favs on the App Store</a></p>
+<script>
+(function () {
+  // The list lives in the link itself (?n=name&c=city&p=ids). Pass it to the app unchanged.
+  var q = new URLSearchParams(location.search);
+  var name = q.get('n');
+  if (name) { document.getElementById('l-title').textContent = name; document.title = name + ' on Favs'; }
+  var packed = q.get('p') || '';
+  var count = Math.floor(packed.length / 22) + (q.get('ids') ? q.get('ids').split(',').length : 0);
+  if (count > 0) document.getElementById('l-sub').textContent = count + (count === 1 ? ' place' : ' places') + ' shared with you on Favs.';
+  document.getElementById('l-open').href = 'favs://l' + location.search;
+})();
+</script>
+</main>
