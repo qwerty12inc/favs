@@ -3,8 +3,10 @@ import MapKit
 
 struct PlaceDetailView: View {
     let place: Place
+    @Environment(CatalogStore.self) private var catalog
     @Environment(FavoritesStore.self) private var favorites
     @Environment(\.openURL) private var openURL
+    @State private var showsCalendar = false
 
     var body: some View {
         ScrollView {
@@ -12,15 +14,28 @@ struct PlaceDetailView: View {
                 photos
                 VStack(alignment: .leading, spacing: 6) {
                     Text(place.name).font(.title.bold())
-                    if !place.labels.isEmpty {
-                        Text(place.labels.joined(separator: " · "))
+                    let subtitle = [place.kindTitle].compactMap { $0 } + (place.cuisines ?? []) + place.labels
+                    if !subtitle.isEmpty {
+                        Text(subtitle.joined(separator: " · "))
                             .font(.subheadline).foregroundStyle(.secondary)
+                    }
+                    let badges = (place.badges ?? []).filter { !$0.source.isEmpty }
+                    if !badges.isEmpty {
+                        HStack(spacing: 6) {
+                            ForEach(badges, id: \.self) { b in
+                                Label(b.title, systemImage: "rosette")
+                                    .font(.caption.weight(.medium))
+                                    .padding(.horizontal, 10).padding(.vertical, 5)
+                                    .background(Capsule().fill(Color(.secondarySystemBackground)))
+                            }
+                        }
                     }
                 }
                 if let text = place.description, !text.isEmpty {
                     Text(text).font(.body)
                 }
                 actions
+                exhibitions
                 if let address = place.address, !address.isEmpty {
                     Label(address, systemImage: "mappin.and.ellipse").font(.subheadline)
                 }
@@ -34,6 +49,9 @@ struct PlaceDetailView: View {
             .padding()
         }
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $showsCalendar) {
+            AddToCalendarSheet(place: place).ignoresSafeArea()
+        }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { favorites.toggle(place) } label: {
@@ -43,6 +61,35 @@ struct PlaceDetailView: View {
             }
             ToolbarItem(placement: .topBarTrailing) {
                 ShareLink(item: shareText)
+            }
+        }
+    }
+
+    /// "Now on": exhibitions running now and starting within two months, from the weekly feed.
+    @ViewBuilder private var exhibitions: some View {
+        let items = catalog.exhibitions(for: place.id)
+        if !items.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                Label("Now on", systemImage: "sparkles.rectangle.stack").font(.subheadline.weight(.semibold))
+                ForEach(items) { e in
+                    let row = VStack(alignment: .leading, spacing: 2) {
+                        Text(e.displayTitle).font(.subheadline.weight(.medium)).multilineTextAlignment(.leading)
+                        HStack(spacing: 4) {
+                            Text(e.isUpcoming(.now) ? "Coming · \(e.dates)" : e.dates)
+                            if let note = e.venueNote, !note.isEmpty { Text("· \(note)") }
+                        }
+                        .font(.caption).foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    if let url = e.url {
+                        Link(destination: url) {
+                            HStack { row; Image(systemName: "arrow.up.right").font(.caption).foregroundStyle(.tertiary) }
+                        }
+                        .foregroundStyle(.primary)
+                    } else {
+                        row
+                    }
+                }
             }
         }
     }
@@ -64,6 +111,7 @@ struct PlaceDetailView: View {
     private var actions: some View {
         HStack(spacing: 10) {
             ActionButton(title: "Route", icon: "arrow.triangle.turn.up.right.diamond") { openRoute() }
+            ActionButton(title: "Calendar", icon: "calendar.badge.plus") { showsCalendar = true }
             if let site = place.website {
                 ActionButton(title: "Website", icon: "safari") { openURL(site) }
             }

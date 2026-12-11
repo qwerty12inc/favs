@@ -4,10 +4,17 @@ options:
   deploymentTarget:
     iOS: "17.0"
   createIntermediateGroups: true
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    from: 13.0.0
+  GoogleSignIn:
+    url: https://github.com/google/GoogleSignIn-iOS
+    from: 10.0.0
 settings:
   base:
-    MARKETING_VERSION: "1.1.0"
-    CURRENT_PROJECT_VERSION: "102"
+    MARKETING_VERSION: "1.2.0"
+    CURRENT_PROJECT_VERSION: "204"
     SWIFT_VERSION: "5.0"
     DEVELOPMENT_TEAM: "5CGZT89FJT"
 targets:
@@ -16,6 +23,31 @@ targets:
     platform: iOS
     sources:
       - path: Favs
+    dependencies:
+      - package: Firebase
+        product: FirebaseAuth
+      - package: Firebase
+        product: FirebaseFirestore
+      - package: GoogleSignIn
+        product: GoogleSignIn
+      - package: GoogleSignIn
+        product: GoogleSignInSwift
+    entitlements:
+      path: Favs/Resources/Favs.entitlements
+      properties:
+        com.apple.developer.applesignin: [Default]
+        # Shared lists: https://favs.website/l?… opens in the app.
+        com.apple.developer.associated-domains: ["applinks:favs.website"]
+    info:
+      path: Favs/Resources/Info.plist
+      properties:
+        # Google Sign-In returns to the app through this URL scheme (REVERSED_CLIENT_ID in GoogleService-Info.plist).
+        CFBundleURLTypes:
+          - CFBundleURLSchemes:
+              - com.googleusercontent.apps.1076432211496-ef0k1uhpvbm84q6j250tgu5atbkhh29p
+          # favs://l?… from the shared-list web page ("Open in Favs").
+          - CFBundleURLSchemes:
+              - favs
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: website.favs.app
@@ -31,4 +63,7 @@ targets:
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Favs uses your location to show places near you."
+        INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription: "Favs adds the places of your trip to your calendar."
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        # Apple Intelligence (Ask tab) exists only on iOS 26+; the app still runs on iOS 17.
+        OTHER_LDFLAGS: ["$(inherited)", "-weak_framework", "FoundationModels"]

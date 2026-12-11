@@ -49,12 +49,75 @@ struct Place: Codable, Identifiable, Hashable {
     var googleMapsURL: URL?
     var openingHours: [String]?
     var photos: [URL]?
+    /// Finer type inside the category, e.g. "wine bar", "bookshop", "coffee_shop".
+    var kind: String?
+    /// Cuisines, e.g. "italian", "uzbek". Optional.
+    var cuisines: [String]?
+    var badges: [Badge]?
+    /// 1 (cheap) to 4 (expensive). Optional.
+    var priceLevel: Int?
+
+    /// `kind` as a reader sees it: "coffee_shop" → "Coffee shop"; nothing for "other".
+    var kindTitle: String? {
+        guard let k = kind?.trimmingCharacters(in: .whitespaces), !k.isEmpty, k != "other" else { return nil }
+        let words = k.replacingOccurrences(of: "_", with: " ")
+        return words.prefix(1).uppercased() + words.dropFirst()
+    }
 
     var instagramURL: URL? {
         guard var handle = instagram?.trimmingCharacters(in: .whitespaces), !handle.isEmpty else { return nil }
         if handle.hasPrefix("http") { return URL(string: handle) }
         handle = handle.replacingOccurrences(of: "@", with: "")
         return URL(string: "https://instagram.com/\(handle)")
+    }
+}
+
+/// An outside recognition: Michelin, Slow, etc. Decoded leniently so one odd badge never breaks the catalog.
+struct Badge: Codable, Hashable {
+    var source: String
+    var value: String?
+    var year: Int?
+    var via: String?
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        source = (try? c.decode(String.self, forKey: .source)) ?? ""
+        value = try? c.decode(String.self, forKey: .value)
+        year = (try? c.decode(Int.self, forKey: .year)) ?? (try? c.decode(String.self, forKey: .year)).flatMap(Int.init)
+        via = try? c.decode(String.self, forKey: .via)
+    }
+
+    var title: String {
+        let name = source.prefix(1).uppercased() + source.dropFirst()
+        return [name, value, year.map(String.init)].compactMap { $0 }.joined(separator: " · ")
+    }
+}
+
+/// Display name and map icon for a place category ("food", "drinks", "stay", "culture").
+enum PlaceCategory {
+    /// Map icon for a place: its kind first (museum), then its category.
+    static func icon(for place: Place) -> String {
+        if place.kind?.lowercased() == "museum" { return "building.columns.fill" }
+        return icon(place.category)
+    }
+
+    static func icon(_ category: String) -> String {
+        switch category.lowercased() {
+        case "drinks": "wineglass.fill"
+        case "stay": "bed.double.fill"
+        case "culture": "book.fill"
+        default: "cup.and.saucer.fill"
+        }
+    }
+
+    static func title(_ category: String) -> String {
+        switch category.lowercased() {
+        case "food": "Food & coffee"
+        case "drinks": "Drinks"
+        case "stay": "Stay"
+        case "culture": "Culture"
+        default: category.prefix(1).uppercased() + category.dropFirst()
+        }
     }
 }
 
@@ -69,4 +132,78 @@ struct Guide: Codable, Identifiable, Hashable {
     var endDate: String?
     var body: String?
     var placeIDs: [String]
+}
+
+/// Exhibitions file published weekly next to the catalog (events/exhibitions.json).
+struct ExhibitionFeed: Decodable {
+    var version: Int
+    var updatedAt: String?
+    var exhibitions: [Exhibition]
+
+    enum CodingKeys: String, CodingKey { case version, updatedAt, exhibitions }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        version = (try? c.decode(Int.self, forKey: .version)) ?? 0
+        updatedAt = try? c.decode(String.self, forKey: .updatedAt)
+        // Skip any malformed entry instead of losing the whole feed.
+        exhibitions = ((try? c.decode([Lenient<Exhibition>].self, forKey: .exhibitions)) ?? []).compactMap(\.value)
+    }
+}
+
+struct Lenient<T: Decodable>: Decodable {
+    let value: T?
+    init(from decoder: Decoder) throws { value = try? T(from: decoder) }
+}
+
+struct Exhibition: Decodable, Identifiable, Hashable {
+    var id: String
+    var placeId: String
+    var title: String
+    var titleEn: String?
+    /// Missing when the museum only gives an end date: treated as already open.
+    var startDate: String?
+    var endDate: String?
+    var permanent: Bool?
+    var url: URL?
+    var venueNote: String?
+
+    private static let day: DateFormatter = {
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM-dd"
+        return f
+    }()
+
+    var start: Date? { startDate.flatMap(Self.day.date(from:)) }
+    var end: Date? { endDate.flatMap(Self.day.date(from:)) }
+    var isPermanent: Bool { permanent == true }
+
+    /// Display title: English when the feed has it, otherwise the original.
+    var displayTitle: String { titleEn ?? title }
+
+    func isOn(_ today: Date) -> Bool {
+        if let start, start > today { return false }
+        guard let end else { return isPermanent || start != nil }
+        return Calendar.current.startOfDay(for: today) <= end
+    }
+
+    func isUpcoming(_ today: Date, within days: Int = 60) -> Bool {
+        guard let start, start > today else { return false }
+        return start <= Calendar.current.date(byAdding: .day, value: days, to: today)!
+    }
+
+    /// "Until 10 Jan", "From 3 Feb to 1 Mar", "Permanent".
+    var dates: String {
+        if isPermanent { return "Permanent collection" }
+        let f = Date.FormatStyle().day().month(.abbreviated)
+        let today = Date.now
+        if let start, start > today {
+            if let end { return "\(start.formatted(f)) – \(end.formatted(f))" }
+            return "From \(start.formatted(f))"
+        }
+        if let end { return "Until \(end.formatted(f))" }
+        return "On now"
+    }
 }

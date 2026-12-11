@@ -5,41 +5,69 @@ import CoreLocation
 struct ExploreView: View {
     @Environment(CatalogStore.self) private var catalog
     @Environment(LocationProvider.self) private var location
-    /// The city whose places are shown: the one in view on the map, not a filter the user has to set.
+    /// Last city the map was in; only used to place the map on launch when location is unknown.
     @AppStorage("explore.cityID") private var cityID: String = ""
+    /// Set by the city list in About: the map flies there and clears it.
+    @AppStorage("explore.jumpCityID") private var jumpCityID: String = ""
+    /// What the map shows right now. Places come from this region, not from a chosen city.
+    @State private var region: MKCoordinateRegion?
     /// The user's position opens their city once per launch; after that the map decides.
     @State private var openedAtUserLocation = false
-    @State private var filter: String?
+    @State private var category: String?
+    @State private var label: String?
     @State private var showMap = true
     @State private var selected: Place?
+    /// Pins that sit on top of each other, opened as a short list.
+    @State private var selectedGroup: PlaceGroup?
     @State private var camera: MapCameraPosition = .automatic
 
     private var city: City? { catalog.city(id: cityID) ?? catalog.cities.first }
 
-    private var places: [Place] {
-        guard let city else { return [] }
-        let all = catalog.places(in: city.id)
-        guard let filter else { return all }
-        return all.filter { usesCategories ? $0.category == filter : $0.labels.contains(filter) }
+    /// Too far zoomed out, pins would be a blur: show none and ask to zoom in.
+    private var zoomedOut: Bool { (region?.span.latitudeDelta ?? 0) > 1.0 }
+
+    /// Places inside the visible map region (with a small margin); before the map reports one, the last city's.
+    private var cityPlaces: [Place] {
+        guard let region else { return city.map { catalog.places(in: $0.id) } ?? [] }
+        guard !zoomedOut else { return [] }
+        let lat = region.span.latitudeDelta * 0.6, lon = region.span.longitudeDelta * 0.6
+        return catalog.allPlaces.filter {
+            abs($0.coordinates.latitude - region.center.latitude) < lat
+                && abs($0.coordinates.longitude - region.center.longitude) < lon
+        }
     }
 
-    /// Categories are a useful filter only when the city has several of them; otherwise filter by label.
-    private var usesCategories: Bool { (city?.categories.count ?? 0) > 1 }
+    private var places: [Place] {
+        cityPlaces.filter { p in
+            (category == nil || p.category == category) && (label == nil || p.labels.contains(label!))
+        }
+    }
 
-    /// Chips above the map: the city's categories, or its most common labels.
-    private var filters: [String] {
-        guard let city else { return [] }
-        if usesCategories { return city.categories.map(\.name) }
-        let counts = Dictionary(catalog.places(in: city.id).flatMap(\.labels).map { ($0, 1) }, uniquingKeysWith: +)
+    /// Category chips appear only when the city has more than one category.
+    private var categories: [String] {
+        let present = Set(cityPlaces.map(\.category))
+        guard present.count > 1 else { return [] }
+        let order = ["food", "drinks", "stay", "culture"]
+        return present.sorted { (order.firstIndex(of: $0) ?? 99, $0) < (order.firstIndex(of: $1) ?? 99, $1) }
+    }
+
+    /// Label chips: the most common labels among places of the chosen category.
+    private var labels: [String] {
+        let pool = cityPlaces.filter { category == nil || $0.category == category }
+        let counts = Dictionary(pool.flatMap(\.labels).map { ($0, 1) }, uniquingKeysWith: +)
         return counts.sorted { $0.value != $1.value ? $0.value > $1.value : $0.key < $1.key }.prefix(8).map(\.key)
     }
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                let filters = filters
-                if !filters.isEmpty {
-                    FilterBar(filters: filters, selected: $filter)
+                let categories = categories
+                if !categories.isEmpty {
+                    FilterBar(filters: categories, title: PlaceCategory.title, selected: $category)
+                }
+                let labels = labels
+                if !labels.isEmpty {
+                    FilterBar(filters: labels, selected: $label)
                 }
                 if showMap {
                     map
@@ -47,10 +75,10 @@ struct ExploreView: View {
                     PlaceList(places: places)
                 }
             }
-            .navigationTitle(city?.name ?? "Favs")
+            .navigationTitle(titleCity?.name ?? "Favs")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) { cityMenu }
+                ToolbarItem(placement: .principal) { cityMenu }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showMap.toggle() } label: {
                         Image(systemName: showMap ? "list.bullet" : "map")
@@ -59,62 +87,171 @@ struct ExploreView: View {
                 }
             }
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0) }
+            .sheet(item: $selectedGroup) { group in
+                NavigationStack {
+                    List(group.places) { place in
+                        NavigationLink(value: place) { PlaceRow(place: place) }
+                    }
+                    .listStyle(.plain)
+                    .navigationTitle("\(group.places.count) places here")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .navigationDestination(for: Place.self) { PlaceDetailView(place: $0) }
+                }
+                .presentationDetents([.medium, .large])
+            }
             .sheet(item: $selected) { place in
                 NavigationStack { PlaceDetailView(place: place) }
                     .presentationDetents([.medium, .large])
             }
             .overlay {
+                if showMap && zoomedOut && !catalog.cities.isEmpty {
+                    Text("Zoom in to see places")
+                        .font(.subheadline.weight(.medium))
+                        .padding(.horizontal, 14).padding(.vertical, 8)
+                        .background(Capsule().fill(.regularMaterial))
+                }
                 if catalog.cities.isEmpty {
                     ContentUnavailableView("No places yet", systemImage: "cup.and.saucer",
                                            description: Text("Check your connection and try again."))
                 }
             }
-            .onChange(of: cityID) { filter = nil }
+            .onChange(of: titleCity?.id) { category = nil; label = nil }
+            .onChange(of: jumpCityID) { handleJump() }
+            .onChange(of: category) { label = nil }
             .onChange(of: location.location) { openUserCity() }
             .onChange(of: catalog.cities.count) { openUserCity() }
             .onAppear {
                 location.request()
-                recenter()
-                openUserCity()
+                if !handleJump() {
+                    recenter()
+                    openUserCity()
+                }
             }
+        }
+    }
+
+    /// Places whose pins would overlap at the current zoom are merged into one pin with a count.
+    private var groups: [PlaceGroup] {
+        let span = region?.span ?? MKCoordinateSpan(latitudeDelta: 0.08, longitudeDelta: 0.08)
+        // A pin with its name is ~44 x 55 pt on a map ~600 pt tall and ~400 pt wide.
+        let cellLat = max(span.latitudeDelta * 0.09, 1e-6), cellLon = max(span.longitudeDelta * 0.11, 1e-6)
+        // Distance on screen, in pin sizes: below 1 the two pins would overlap.
+        func near(_ a: CLLocationCoordinate2D, _ b: CLLocationCoordinate2D) -> Bool {
+            let x = (a.longitude - b.longitude) / cellLon, y = (a.latitude - b.latitude) / cellLat
+            return x * x + y * y < 1
+        }
+        // Seeds in a fixed order, so the same places at the same zoom always group the same way.
+        var groups: [[Place]] = []
+        var centers: [CLLocationCoordinate2D] = []
+        func center(_ g: [Place]) -> CLLocationCoordinate2D { PlaceGroup(places: g).center }
+        for p in places.sorted(by: { $0.id < $1.id }) {
+            if let i = centers.firstIndex(where: { near($0, p.coordinates.clLocation) }) {
+                groups[i].append(p)
+                centers[i] = center(groups[i])
+            } else {
+                groups.append([p])
+                centers.append(p.coordinates.clLocation)
+            }
+        }
+        // Grown groups can end up overlapping each other: merge until no two pins touch.
+        var merged = true
+        while merged {
+            merged = false
+            outer: for i in groups.indices {
+                for j in groups.indices where j > i && near(centers[i], centers[j]) {
+                    groups[i] += groups.remove(at: j)
+                    centers.remove(at: j)
+                    centers[i] = center(groups[i])
+                    merged = true
+                    break outer
+                }
+            }
+        }
+        return groups.map { PlaceGroup(places: $0.sorted { $0.name < $1.name }) }
+    }
+
+    private func open(_ group: PlaceGroup) {
+        if group.places.count == 1 { selected = group.places[0]; return }
+        // Already close in, or the places share a doorway: list them. Otherwise zoom in to split them.
+        if group.extentMeters < 40 || (region?.span.latitudeDelta ?? 1) < 0.004 {
+            selectedGroup = group
+        } else {
+            let span = max(group.latDelta, group.lonDelta) * 3
+            camera = .region(MKCoordinateRegion(center: group.center,
+                                                span: MKCoordinateSpan(latitudeDelta: max(span, 0.003),
+                                                                       longitudeDelta: max(span, 0.003))))
         }
     }
 
     private var map: some View {
         Map(position: $camera) {
-            ForEach(places) { place in
-                Annotation(place.name, coordinate: place.coordinates.clLocation) {
-                    Button { selected = place } label: {
-                        Image(systemName: place.category.lowercased().contains("eat") ? "fork.knife.circle.fill" : "cup.and.saucer.fill")
-                            .font(.title2)
-                            .foregroundStyle(.white, Color.accentColor)
-                            .padding(6)
-                            .background(Circle().fill(Color.accentColor))
+            ForEach(groups) { group in
+                Annotation(group.places.count == 1 ? group.places[0].name : "",
+                           coordinate: group.center) {
+                    Button { open(group) } label: {
+                        if group.places.count == 1 {
+                            Image(systemName: PlaceCategory.icon(for: group.places[0]))
+                                .font(.title2)
+                                .foregroundStyle(.white, Color.accentColor)
+                                .padding(6)
+                                .background(Circle().fill(Color.accentColor))
+                        } else {
+                            Text("\(group.places.count)")
+                                .font(.headline.monospacedDigit())
+                                .foregroundStyle(.white)
+                                .frame(minWidth: 40, minHeight: 40)
+                                .background(Circle().fill(Color.accentColor))
+                                .overlay(Circle().stroke(.white, lineWidth: 2))
+                        }
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(group.places.count == 1 ? group.places[0].name : "\(group.places.count) places")
                 }
             }
-            UserAnnotation()
+        UserAnnotation()
         }
         .mapControls { MapUserLocationButton(); MapCompass() }
         .onMapCameraChange(frequency: .onEnd) { context in
-            // Panning or the location button moved the map: show the city that is now in view.
-            let center = context.region.center
-            if let c = nearestCity(to: CLLocation(latitude: center.latitude, longitude: center.longitude),
-                                   within: 40_000), c.id != cityID {
-                cityID = c.id
-            }
+            // Panning, zooming or the location button moved the map: places follow what is on screen.
+            region = context.region
+            if let c = titleCity, c.id != cityID { cityID = c.id }
         }
     }
 
+    /// Title in the middle of the bar: the city in view; tapping it lists all cities to fly to.
     private var cityMenu: some View {
         Menu {
-            ForEach(catalog.cities) { c in
-                Button(c.name) { jump(to: c) }
+            ForEach(catalog.cities.sorted { $0.name < $1.name }) { c in
+                Button { jump(to: c) } label: {
+                    if c.id == titleCity?.id { Label(c.name, systemImage: "checkmark") } else { Text(c.name) }
+                }
             }
         } label: {
-            Label(city?.name ?? "City", systemImage: "building.2")
+            HStack(spacing: 4) {
+                Text(titleCity?.name ?? "Choose a city").font(.headline)
+                Image(systemName: "chevron.down").font(.caption.weight(.semibold))
+            }
+            .foregroundStyle(.primary)
         }
+        .accessibilityLabel("City: \(titleCity?.name ?? "none"). Choose a city")
+    }
+
+    /// The city in view, for the title. Nil when the map shows somewhere we have no city.
+    private var titleCity: City? {
+        guard let region else { return city }
+        guard !zoomedOut else { return nil }
+        return nearestCity(to: CLLocation(latitude: region.center.latitude, longitude: region.center.longitude),
+                           within: 40_000)
+    }
+
+    /// Flies to the city picked in About, if any. Returns whether it did.
+    @discardableResult
+    private func handleJump() -> Bool {
+        guard !jumpCityID.isEmpty, let c = catalog.city(id: jumpCityID) else { return false }
+        jumpCityID = ""
+        openedAtUserLocation = true
+        jump(to: c)
+        return true
     }
 
     /// Moves the map to the city the user is in (within 60 km), once per launch.
@@ -133,7 +270,7 @@ struct ExploreView: View {
         return nearest
     }
 
-    /// The city menu is a shortcut: it moves the map, and the map picks the places.
+    /// Moves the map to a city; the map then picks the places.
     private func jump(to c: City) {
         cityID = c.id
         recenter()
@@ -141,13 +278,17 @@ struct ExploreView: View {
 
     private func recenter() {
         guard let city else { return }
-        camera = .region(MKCoordinateRegion(center: city.center.clLocation,
-                                            span: MKCoordinateSpan(latitudeDelta: 0.08, longitudeDelta: 0.08)))
+        let target = MKCoordinateRegion(center: city.center.clLocation,
+                                        span: MKCoordinateSpan(latitudeDelta: 0.08, longitudeDelta: 0.08))
+        camera = .region(target)
+        // The list has no map to report its region, so set it here too.
+        region = target
     }
 }
 
 struct FilterBar: View {
     let filters: [String]
+    var title: (String) -> String = { $0.prefix(1).uppercased() + $0.dropFirst() }
     @Binding var selected: String?
 
     var body: some View {
@@ -155,7 +296,7 @@ struct FilterBar: View {
             HStack(spacing: 8) {
                 chip("All", isOn: selected == nil) { selected = nil }
                 ForEach(filters, id: \.self) { f in
-                    chip(f.prefix(1).uppercased() + f.dropFirst(), isOn: selected == f) { selected = f }
+                    chip(title(f), isOn: selected == f) { selected = f }
                 }
             }
             .padding(.horizontal)
@@ -172,5 +313,28 @@ struct FilterBar: View {
                 .foregroundStyle(isOn ? .white : .primary)
         }
         .buttonStyle(.plain)
+    }
+}
+
+/// One pin on the map: a single place or several that would overlap.
+struct PlaceGroup: Identifiable {
+    let places: [Place]
+    var id: String { places.map(\.id).joined(separator: ",") }
+
+    private var lats: [Double] { places.map(\.coordinates.latitude) }
+    private var lons: [Double] { places.map(\.coordinates.longitude) }
+    var latDelta: Double { (lats.max() ?? 0) - (lats.min() ?? 0) }
+    var lonDelta: Double { (lons.max() ?? 0) - (lons.min() ?? 0) }
+
+    var center: CLLocationCoordinate2D {
+        .init(latitude: lats.reduce(0, +) / Double(max(places.count, 1)),
+              longitude: lons.reduce(0, +) / Double(max(places.count, 1)))
+    }
+
+    /// Rough size of the group on the ground.
+    var extentMeters: Double {
+        let dLat = latDelta * 111_000
+        let dLon = lonDelta * 111_000 * cos(center.latitude * .pi / 180)
+        return (dLat * dLat + dLon * dLon).squareRoot()
     }
 }

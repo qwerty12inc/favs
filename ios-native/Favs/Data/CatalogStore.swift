@@ -9,6 +9,14 @@ final class CatalogStore {
 
     private(set) var catalog: Catalog = .empty
     private(set) var isRefreshing = false
+    /// Current and upcoming exhibitions, by place id. Empty until the feed loads.
+    private(set) var exhibitionsByPlace: [String: [Exhibition]] = [:]
+
+    static let exhibitionsURL = URL(string: "https://storage.googleapis.com/favs-85f44-events/exhibitions.json")!
+    private let exhibitionsCacheURL: URL = {
+        let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
+        return dir.appendingPathComponent("exhibitions.json")
+    }()
 
     private let cacheURL: URL = {
         let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
@@ -17,10 +25,12 @@ final class CatalogStore {
 
     init() {
         catalog = Self.load(from: cacheURL) ?? Self.loadBundled() ?? .empty
+        if let data = try? Data(contentsOf: exhibitionsCacheURL) { applyExhibitions(data) }
     }
 
     var cities: [City] { catalog.cities }
     var guides: [Guide] { catalog.guides }
+    var allPlaces: [Place] { catalog.places }
 
     func places(in cityID: String) -> [Place] {
         catalog.places.filter { $0.city == cityID }
@@ -38,7 +48,34 @@ final class CatalogStore {
         catalog.cities.first { $0.id == id }
     }
 
+    /// Exhibitions on now first (ending soonest first), then upcoming ones by start date.
+    func exhibitions(for placeID: String, today: Date = .now) -> [Exhibition] {
+        let all = exhibitionsByPlace[placeID] ?? []
+        let on = all.filter { $0.isOn(today) }
+            .sorted { ($0.end ?? .distantFuture, $0.displayTitle) < ($1.end ?? .distantFuture, $1.displayTitle) }
+        let next = all.filter { $0.isUpcoming(today) }.sorted { ($0.start ?? .distantFuture) < ($1.start ?? .distantFuture) }
+        return on + next
+    }
+
+    func refreshExhibitions() async {
+        var request = URLRequest(url: Self.exhibitionsURL)
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+        request.timeoutInterval = 15
+        guard let (data, response) = try? await URLSession.shared.data(for: request),
+              (response as? HTTPURLResponse)?.statusCode == 200,
+              applyExhibitions(data) else { return }
+        try? data.write(to: exhibitionsCacheURL, options: .atomic)
+    }
+
+    @discardableResult
+    private func applyExhibitions(_ data: Data) -> Bool {
+        guard let feed = try? JSONDecoder().decode(ExhibitionFeed.self, from: data) else { return false }
+        exhibitionsByPlace = Dictionary(grouping: feed.exhibitions, by: \.placeId)
+        return true
+    }
+
     func refresh() async {
+        Task { await refreshExhibitions() }
         guard !isRefreshing else { return }
         isRefreshing = true
         defer { isRefreshing = false }
