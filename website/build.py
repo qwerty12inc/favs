@@ -57,6 +57,10 @@ def main():
         path = "/" if name == "index" else ("" if name == "404" else f"/{name}")
         (OUT / f.name).write_text(LAYOUT.format(title=title, desc=desc, path=path, body=text[m.end():]))
         print("built", f.name)
+    # The home page is the Tilda design (exported from Tilda, text updated): copied as is.
+    # Its CSS, JS, images, fonts and city photos live in public/t/.
+    (OUT / "index.html").write_text((ROOT / "tilda" / "index.html").read_text())
+    print("copied tilda/index.html")
 
 
 if __name__ == "__main__":

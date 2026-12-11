@@ -1,88 +1,448 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Favs: specialty coffee and local places in European cities</title>
-<meta name="description" content="Favs is a guide to specialty coffee, food and good places in European cities, picked by locals.">
-<meta property="og:title" content="Favs: specialty coffee and local places in European cities">
-<meta property="og:description" content="Favs is a guide to specialty coffee, food and good places in European cities, picked by locals.">
-<meta property="og:image" content="https://favs.website/assets/screen-map.webp">
-<meta property="og:url" content="https://favs.website/">
-<link rel="canonical" href="https://favs.website/">
-<link rel="icon" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css">
-<script src="/assets/consent.js" defer></script>
-</head>
-<body>
-<header class="top"><div class="wrap">
-  <a class="brand" href="/"><img src="/assets/icon.png" alt="">Favs</a>
-  <nav class="top"><a href="/#features">Features</a><a href="/#cities">Cities</a><a href="/contacts">Contacts</a></nav>
-</div></header>
-<main>
-<section class="hero"><div class="wrap">
-  <div>
-    <h1>Specialty coffee and local places in the best European cities</h1>
-    <p class="lead">Favs is a map of cafes, bars and spots picked by locals, plus guides for the events nobody writes guides for.</p>
-    <div class="cta">
-      <span class="btn" aria-disabled="true">Coming soon to the App Store</span>
-      <a class="btn ghost" href="https://www.instagram.com/favs.club">Follow on Instagram</a>
-    </div>
-    <p class="note">The iPhone app is free. No account needed.</p>
-  </div>
-  <div class="phones">
-    <img src="/assets/screen-map.webp" alt="Favs map of Amsterdam with coffee places" width="421" height="900">
-    <img src="/assets/screen-place.webp" alt="Place card for a coffee shop in Amsterdam" width="421" height="900">
-  </div>
-</div></section>
-
-<section id="features" class="band"><div class="wrap">
-  <h2>What's inside</h2>
-  <div class="grid">
-    <div class="card"><div class="ic">🗺️</div><h3>A map of good places</h3><p>Specialty coffee, food and bars on one map, with a card for every place: hours, address, website and Instagram.</p></div>
-    <div class="card"><div class="ic">🧭</div><h3>One tap to get there</h3><p>Build a route to any place in Apple Maps or Google Maps right from its card.</p></div>
-    <div class="card"><div class="ic">📍</div><h3>Near you</h3><p>Favs opens the city you are in and shows what is around you.</p></div>
-    <div class="card"><div class="ic">❤️</div><h3>Save your favs</h3><p>Keep the places you want to visit. Sign in with Apple or Google to sync them across devices, or don't sign in at all.</p></div>
-    <div class="card"><div class="ic">🎟️</div><h3>Event guides</h3><p>Design weeks, festivals and big events: where to eat, drink and rest between the things you came for. Coming soon.</p></div>
-    <div class="card"><div class="ic">☕</div><h3>Picked by locals</h3><p>Places are chosen by people who live in the city, not by ads or ratings.</p></div>
-  </div>
-</div></section>
-
-<section id="cities"><div class="wrap">
-  <h2>1,200+ places in 24 cities</h2>
-  <div class="cities">
-    <span>Amsterdam</span><span>Barcelona</span><span>Belgrade</span><span>Berlin</span><span>Bucharest</span><span>Budapest</span><span>Dresden</span><span>Frankfurt</span><span>Hamburg</span><span>Istanbul</span><span>Kyiv</span><span>Leipzig</span><span>Limassol</span><span>London</span><span>Madrid</span><span>Milan</span><span>Munich</span><span>Nicosia</span><span>Paris</span><span>Prague</span><span>Rome</span><span>Sofia</span><span>Vienna</span><span>Warsaw</span>
-  </div>
-</div></section>
-
-<section id="subscribe"><div class="wrap">
-  <div class="card" style="max-width:640px">
-    <h3>Be the first to know</h3>
-    <p>New cities, event guides and the app launch. Only useful news, unsubscribe any time.</p>
-    <form class="sub" action="/api/subscribe" method="post">
-      <input type="email" name="email" required placeholder="you@example.com" aria-label="Email">
-      <input type="text" name="company" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-      <button class="btn" type="submit">Subscribe</button>
-    </form>
-    <p class="fine">By subscribing you agree to receive emails from Favs. See our <a href="/privacy">Privacy Policy</a>.</p>
-    <p class="msg" hidden></p>
-  </div>
-</div></section>
-
-<section class="band"><div class="wrap split">
-  <div class="card"><h3>Own a place?</h3><p>We are happy to add new places and appreciate owners who reach out. Write to <a href="mailto:info@favs.club">info@favs.club</a>.</p></div>
-  <div class="card"><h3>Know a spot we missed?</h3><p>Suggest it from the app or email us at <a href="mailto:info@favs.club">info@favs.club</a>.</p></div>
-</div></section>
-</main>
-
-<footer><div class="wrap">
-  <nav><a href="/support">Support</a><a href="/delete">Delete account</a><a href="/eula">EULA</a><a href="/terms">Terms</a><a href="/privacy">Privacy Policy</a><a href="/cookie">Cookie Policy</a><a href="/refund">Refund Policy</a><a href="/contacts">Contacts</a><a href="#" onclick="return favsCookieSettings()">Cookie settings</a></nav>
-  <span>&copy; 2024&ndash;2026 qwerty12, Inc.</span>
-</div></footer>
-<div id="consent" role="dialog" aria-label="Cookies">
-  <p>We use cookies to keep the site working and, with your consent, the Meta Pixel to measure our ads. <a href="/cookie">Cookie Policy</a></p>
+<!DOCTYPE html><html><head><meta charset="utf-8" /><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!--metatextblock--><title>Favs: Coffee &amp; City Guide to 24 European cities</title><meta property="og:url" content="https://favs.website" /><meta property="og:title" content="Favs: Coffee &amp; City Guide to 24 European cities" /><meta property="og:description" content="Favs is an iPhone guide to specialty coffee, food, bars, hotels and culture in 24 European cities: 1,200+ hand-picked places on one map." /><meta property="og:type" content="website" /><meta property="og:image" content="https://favs.website/t/images/tild3436-3662-4265-b061-393034303266__facebook_post_-_1.png" /><link rel="canonical" href="https://favs.website"><!--/metatextblock--><meta name="format-detection" content="telephone=no" /><meta http-equiv="x-dns-prefetch-control" content="on"><link rel="shortcut icon" href="/t/images/tild3935-3761-4733-b331-383232623832__shooting-star_1f320.png" type="image/x-icon" /><!-- Assets --><link rel="stylesheet" href="/t/css/tilda-grid-3.0.min.css" type="text/css" media="all" onerror="this.loaderr='y';"/><link rel="stylesheet" href="/t/css/tilda-blocks-page44240697.min.css?t=1722063061" type="text/css" media="all" onerror="this.loaderr='y';" /><link rel="stylesheet" href="/t/css/tilda-popup-1.1.min.css" type="text/css" media="print" onload="this.media='all';" onerror="this.loaderr='y';" /><noscript><link rel="stylesheet" href="/t/css/tilda-popup-1.1.min.css" type="text/css" media="all" /></noscript><link rel="stylesheet" href="/t/css/tilda-forms-1.0.min.css" type="text/css" media="all" onerror="this.loaderr='y';" /><link rel="stylesheet" href="/t/css/tilda-cards-1.0.min.css" type="text/css" media="all" onerror="this.loaderr='y';" /><link rel="stylesheet" href="/t/css/tilda-cover-1.0.min.css" type="text/css" media="all" onerror="this.loaderr='y';" /><link rel="stylesheet" href="/t/fonts/archivo.css" type="text/css" /><script nomodule src="/t/js/tilda-polyfill-1.0.min.js" charset="utf-8"></script><script type="text/javascript">function t_onReady(func) {
+if (document.readyState != 'loading') {
+func();
+} else {
+document.addEventListener('DOMContentLoaded', func);
+}
+}
+function t_onFuncLoad(funcName, okFunc, time) {
+if (typeof window[funcName] === 'function') {
+okFunc();
+} else {
+setTimeout(function() {
+t_onFuncLoad(funcName, okFunc, time);
+},(time || 100));
+}
+}</script><script src="/t/js/jquery-1.10.2.min.js" charset="utf-8" onerror="this.loaderr='y';"></script> <script src="/t/js/tilda-scripts-3.0.min.js" charset="utf-8" defer onerror="this.loaderr='y';"></script><script src="/t/js/tilda-blocks-page44240697.min.js?t=1722063061" charset="utf-8" async onerror="this.loaderr='y';"></script><script src="/t/js/lazyload-1.3.min.export.js" charset="utf-8" async onerror="this.loaderr='y';"></script><script src="/t/js/tilda-popup-1.0.min.js" charset="utf-8" async onerror="this.loaderr='y';"></script><script src="/t/js/tilda-cards-1.0.min.js" charset="utf-8" async onerror="this.loaderr='y';"></script><script src="/t/js/tilda-cover-1.0.min.js" charset="utf-8" async onerror="this.loaderr='y';"></script><script src="/t/js/tilda-events-1.0.min.js" charset="utf-8" async onerror="this.loaderr='y';"></script><script type="text/javascript">window.dataLayer = window.dataLayer || [];</script><script type="text/javascript">(function () {
+if((/bot|google|yandex|baidu|bing|msn|duckduckbot|teoma|slurp|crawler|spider|robot|crawling|facebook/i.test(navigator.userAgent))===false && typeof(sessionStorage)!='undefined' && sessionStorage.getItem('visited')!=='y' && document.visibilityState){
+var style=document.createElement('style');
+style.type='text/css';
+style.innerHTML='@media screen and (min-width: 980px) {.t-records {opacity: 0;}.t-records_animated {-webkit-transition: opacity ease-in-out .2s;-moz-transition: opacity ease-in-out .2s;-o-transition: opacity ease-in-out .2s;transition: opacity ease-in-out .2s;}.t-records.t-records_visible {opacity: 1;}}';
+document.getElementsByTagName('head')[0].appendChild(style);
+function t_setvisRecs(){
+var alr=document.querySelectorAll('.t-records');
+Array.prototype.forEach.call(alr, function(el) {
+el.classList.add("t-records_animated");
+});
+setTimeout(function () {
+Array.prototype.forEach.call(alr, function(el) {
+el.classList.add("t-records_visible");
+});
+sessionStorage.setItem("visited", "y");
+}, 400);
+} 
+document.addEventListener('DOMContentLoaded', t_setvisRecs);
+}
+})();</script><style>@media screen and (min-width:1200px){#rec716318515 .t-cover__carrier{background-size:1600px 600px!important;background-position:calc(50% + 90px) center!important}#rec720369439 .t-cover__carrier{background-size:auto 100%!important;background-position:calc(50% - 95px) center!important;background-color:#f3ede6}#rec759745107 .favs-cities-card{padding-bottom:85%}#rec759745107 .favs-cities-card .t940__image{background-size:100% auto;background-position:center top}}#rec710336563 .t692__blockimg{border-radius:40px;overflow:hidden}</style></head><body class="t-body" style="margin:0;"><!--allrecords--><div id="allrecords" data-tilda-export="yes" class="t-records" data-hook="blocks-collection-content-node" data-tilda-project-id="8698105" data-tilda-page-id="44240697" data-tilda-formskey="c5a29958f39aba0a16c907e098698105" data-tilda-cookie="no" data-tilda-lazy="yes" data-tilda-root-zone="com" data-tilda-ts="y"><div id="rec710329358" class="r t-rec t-rec_pt_120 t-rec_pb_45" style="padding-top:120px;padding-bottom:45px;background-color:#f3ede6; " data-record-type="60" data-bg-color="#f3ede6"><!-- T050 --><div class="t050"><div class="t-container t-align_center"><div class="t-col t-col_10 t-prefix_1"><div class="t050__title t-title t-title_xxl" field="title"><div style="font-size: 72px;" data-customstyle="yes">Specialty ☕️ coffee <br /><span style="font-family: ClashDisplay;">and good places</span></div></div><div class="t-descr t-descr_xl" style="margin:28px auto 0;max-width:820px;">1,200+ hand-picked places: specialty coffee, food, bars, hotels and culture on one map. Look around, follow the badges, or ask for a place in plain words and Favs finds it.</div> </div></div></div><style> #rec710329358 .t050__uptitle { text-transform: uppercase; }</style></div><div id="rec727269598" class="r t-rec t-rec_pt_45 t-rec_pb_15" style="padding-top:45px;padding-bottom:15px;background-color:#f3ede6; " data-record-type="1075" data-bg-color="#f3ede6"><!-- t1075 --><div class="t1075"><div class="t-container"><div class="t-col t-col_8 t-prefix_2"><div class="t1075__row t1075__row_center"><a
+class="t1075__link js-click-stat"
+href="#popup:app"
+target="" data-tilda-event-name="/tilda/click/rec727269598/button1"
+><div class="t-btn t-btn_md" style="color:#ffffff;background-color:#050505;border-radius:30px; -moz-border-radius:30px; -webkit-border-radius:30px;font-weight:500;" data-buttonfieldset="li_button" data-lid="5624887658640"
+><div class="t1075__btn-img-wrapper"><img src="/t/images/tild3434-6131-4539-b364-356166303265__ios.svg" class="t1075__btn-img t-img" style="width:25px;"/></div><div class="t1075__btn-text" style="font-weight:500">Coming soon to the App Store</div></div></a></div> </div></div></div></div><div id="rec720137891" class="r t-rec" style=" " data-animationappear="off" data-record-type="1014" ><style>#rec720137891 input::-webkit-input-placeholder {
+color:#000000; opacity: 0.5;
+}
+#rec720137891 input::-moz-placeholder {
+color:#000000; opacity: 0.5;
+}
+#rec720137891 input:-moz-placeholder {
+color:#000000; opacity: 0.5;
+}
+#rec720137891 input:-ms-input-placeholder {
+color:#000000; opacity: 0.5;
+}</style><div class="t1014"><div
+class="t-popup" data-tooltip-hook="#popup:app"
+role="dialog"
+aria-modal="true"
+tabindex="-1"
+aria-label="Download app" style="background-color: rgba(0,0,0,0.60);"><div class="t-popup__close t-popup__block-close"><button
+type="button"
+class="t-popup__close-wrapper t-popup__block-close-button"
+aria-label="Закрыть диалоговое окно"
+><svg role="presentation" class="t-popup__close-icon" width="23px" height="23px" viewBox="0 0 23 23" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="#ffffff" fill-rule="evenodd"><rect transform="translate(11.313708, 11.313708) rotate(-45.000000) translate(-11.313708, -11.313708) " x="10.3137085" y="-3.6862915" width="2" height="30"></rect><rect transform="translate(11.313708, 11.313708) rotate(-315.000000) translate(-11.313708, -11.313708) " x="10.3137085" y="-3.6862915" width="2" height="30"></rect></g></svg></button></div><style>@media screen and (max-width: 560px) {
+#rec720137891 .t-popup__close-icon g {
+fill: #ffffff !important;
+}
+}</style><div class="t-popup__container t-width t-width_6" style="background-color:#ffffff;"><div class="t1014__wrapper t-align_left" style="background-color:#ffffff;"><div class="t1014__title t-title t-title_xxs" id="popuptitle_720137891">Get the link</div><div class="t1014__descr t-descr t-descr_xs">Favs is coming to the App Store soon. Leave your email and we'll send you the link on launch day</div><form 
+id="form720137891" name='form720137891' role="form" action='' method='POST' data-formactiontype="2" data-inputbox=".t-input-group" data-success-url="https://favs.website/thankyou" 
+class="t-form js-form-proccess t-form_inputs-total_1 " data-success-callback="t1014_onSuccess" ><input type="hidden" name="formservices[]" value="ddfdec3a9239078d437a4aad72f561f4" class="js-formaction-services"><div class="js-successbox t-form__successbox t-text t-text_md" 
+aria-live="polite" 
+style="display:none;"
+></div><div class="t-form__inputsbox"><div
+class="t-input-group t-input-group_em " data-input-lid="8444719165590" data-field-type="em"
+><div class="t-input-block " style="border-radius: 4px; -moz-border-radius: 4px; -webkit-border-radius: 4px;"><input type="email"
+autocomplete="email"
+name="Email"
+id="input_8444719165590"
+class="t-input js-tilda-rule "
+value=""
+placeholder="Your Email" data-tilda-req="1" aria-required="true" data-tilda-rule="email"
+aria-describedby="error_8444719165590"
+style="color:#000000;background-color:#e6e6e6;border-radius: 4px; -moz-border-radius: 4px; -webkit-border-radius: 4px;"
+><div class="t-input-error" aria-live="polite" id="error_8444719165590"></div></div></div><div class="t-form__errorbox-middle"><!--noindex--><div 
+class="js-errorbox-all t-form__errorbox-wrapper" 
+style="display:none;" data-nosnippet 
+tabindex="-1" 
+aria-label="Ошибки при заполнении формы"
+><ul 
+role="list" 
+class="t-form__errorbox-text t-text t-text_md"
+><li class="t-form__errorbox-item js-rule-error js-rule-error-all"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-req"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-email"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-name"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-phone"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-minlength"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-string"></li></ul></div><!--/noindex--> </div><div class="t-form__submit"><button
+type="submit"
+class="t-submit"
+style="color:#ffffff;border:1px solid #ff5e00;background-color:#ff5e00;border-radius:30px; -moz-border-radius:30px; -webkit-border-radius:30px;" data-field="buttontitle" data-buttonfieldset="button"
+>Send </button></div></div><div class="t-form__errorbox-bottom"><!--noindex--><div 
+class="js-errorbox-all t-form__errorbox-wrapper" 
+style="display:none;" data-nosnippet 
+tabindex="-1" 
+aria-label="Ошибки при заполнении формы"
+><ul 
+role="list" 
+class="t-form__errorbox-text t-text t-text_md"
+><li class="t-form__errorbox-item js-rule-error js-rule-error-all"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-req"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-email"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-name"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-phone"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-minlength"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-string"></li></ul></div><!--/noindex--> </div></form><style>#rec720137891 input::-webkit-input-placeholder {color:#000000; opacity: 0.5;}
+#rec720137891 input::-moz-placeholder {color:#000000; opacity: 0.5;}
+#rec720137891 input:-moz-placeholder {color:#000000; opacity: 0.5;}
+#rec720137891 input:-ms-input-placeholder {color:#000000; opacity: 0.5;}
+#rec720137891 textarea::-webkit-input-placeholder {color:#000000; opacity: 0.5;}
+#rec720137891 textarea::-moz-placeholder {color:#000000; opacity: 0.5;}
+#rec720137891 textarea:-moz-placeholder {color:#000000; opacity: 0.5;}
+#rec720137891 textarea:-ms-input-placeholder {color:#000000; opacity: 0.5;}</style></div></div></div></div><script type="text/javascript">t_onReady(function(){
+t_onFuncLoad('t1014_initPopup', function(){
+t1014_initPopup('720137891');
+});
+});</script></div><div id="rec759745107" class="r t-rec t-rec_pt_60 t-rec_pb_30" style="padding-top:60px;padding-bottom:30px;background-color:#f3ede6; " data-animationappear="off" data-record-type="940" data-bg-color="#f3ede6"><!-- t940 --><div class="t940"><div class="t-card__container t940__container t-container_100 "><div class="t940__row t940__row_indent-20px t-row"><div class="t940__features-wrap"><div class="t940__item t940__item_indent-20px t-item" ><div class="t940__card t940__card_boxed t-card__col t-card__col_withoutbtn "><div class="t940__content t940__animation_slow "><div class="t-card__title t-name t-name_lg" field="li_title__2222008718310"><span style="color: rgb(51, 51, 51);">Everything on one map</span></div><div class="t-card__descr t-text t-text_sm" field="li_descr__2222008718310"><span style="color: rgb(51, 51, 51);">Coffee, food, bars, hotels and culture: move the map and Favs shows the places in view. Each place has a card with hours, address, website and Instagram.</span></div><style> #rec759745107 .t-card__title { color: #333333; } #rec759745107 .t-card__descr { color: #000000; }</style></div><div
+class="t940__overlay t940__animation_slow"
+style="background-image: -moz-linear-gradient(top, rgba(255,255,255,0), rgba(243,237,230,0.9)); background-image: -webkit-linear-gradient(top, rgba(255,255,255,0), rgba(243,237,230,0.9)); background-image: -o-linear-gradient(top, rgba(255,255,255,0), rgba(243,237,230,0.9)); background-image: -ms-linear-gradient(top, rgba(255,255,255,0), rgba(243,237,230,0.9));"
+></div><div class="t940__image t-bgimg t940__animation_slow" data-original="/t/images/tild3963-3164-4661-a561-323235623537__26.svg" 
+bgimgfield="li_img__2222008718310" 
+style="background-image:url('/t/images/tild3963-3164-4661-a561-323235623537__26.svg'); background-color: #f3ede6;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/images/tild3963-3164-4661-a561-323235623537__26.svg"></div></div></div><div class="t940__item t940__item_indent-20px t-item" ><div class="t940__card t940__card_half favs-cities-card t-card__col t-card__col_withoutbtn "><div class="t940__content t940__animation_slow "><div class="t-card__title t-name t-name_lg" field="li_title__2222008718311">24 cities, 1,200+ places</div><div class="t-card__descr t-text t-text_sm" field="li_descr__2222008718311">From Paris, London and Prague to Belgrade and Limassol. Favs opens the city you are in, and the list keeps growing.</div><style> #rec759745107 .t-card__title { color: #333333; } #rec759745107 .t-card__descr { color: #000000; }</style></div><div class="t940__image t-bgimg t940__animation_slow" data-original="/t/images/favs-cities.svg" 
+bgimgfield="li_img__2222008718311" 
+style="background-image:url('/t/images/favs-cities.svg'); background-color: #f3ede6;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content=""></div></div></div></div><div class="t940__features-wrap"><div class="t940__item t940__item_indent-20px t-item" ><div class="t940__card t940__card_half t-card__col t-card__col_withoutbtn "><div class="t940__content t940__animation_slow "><div class="t-card__title t-name t-name_lg" field="li_title__2222008718312">Event guides</div><div class="t-card__descr t-text t-text_sm" field="li_descr__2222008718312">Design weeks, festivals and big events: where to eat, drink and rest between the things you came for. Coming soon.</div><style> #rec759745107 .t-card__title { color: #333333; } #rec759745107 .t-card__descr { color: #000000; }</style></div><div class="t940__image t-bgimg t940__animation_slow" data-original="" 
+bgimgfield="li_img__2222008718312" 
+style="background-image:url(''); background-color: #f3ede6;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content=""></div></div></div><div class="t940__item t940__item_indent-20px t-item" ><div class="t940__card t940__card_boxed t-card__col t-card__col_withoutbtn "><div class="t940__content t940__animation_slow "><div class="t-card__title t-name t-name_lg" field="li_title__2222008718313">Curated, not ranked by ads</div><div class="t-card__descr t-text t-text_sm" field="li_descr__2222008718313">We start from people who know each city and from well-known specialty coffee, food and slow travel guides. No place pays to be in Favs.</div><style> #rec759745107 .t-card__title { color: #333333; } #rec759745107 .t-card__descr { color: #000000; }</style></div><div
+class="t940__overlay t940__animation_slow"
+style="background-image: -moz-linear-gradient(top, rgba(255,255,255,0), rgba(243,237,230,0.9)); background-image: -webkit-linear-gradient(top, rgba(255,255,255,0), rgba(243,237,230,0.9)); background-image: -o-linear-gradient(top, rgba(255,255,255,0), rgba(243,237,230,0.9)); background-image: -ms-linear-gradient(top, rgba(255,255,255,0), rgba(243,237,230,0.9));"
+></div><div class="t940__image t-bgimg t940__animation_slow" data-original="/t/images/tild6338-6636-4632-b434-613736323334__curated.svg" 
+bgimgfield="li_img__2222008718313" 
+style="background-image:url('/t/images/tild6338-6636-4632-b434-613736323334__curated.svg'); background-color: #f3ede6;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/images/tild6338-6636-4632-b434-613736323334__curated.svg"></div></div></div></div><div class="t940__features-wrap"><div class="t940__item t940__item_indent-20px t-item" ><div class="t940__card t940__card_half t-card__col t-card__col_withoutbtn "><div class="t940__content t940__animation_slow "><div class="t-card__title t-name t-name_lg" field="li_title__2222008718314"><span style="color: rgb(51, 51, 51);">Save your favs</span></div><div class="t-card__descr t-text t-text_sm" field="li_descr__2222008718314"><span style="color: rgb(51, 51, 51);">Keep the places you want to visit. Sign in with Apple or Google to sync them across devices, or skip sign-in entirely.</span></div><style> #rec759745107 .t-card__title { color: #333333; } #rec759745107 .t-card__descr { color: #000000; }</style></div><div
+class="t940__overlay t940__animation_slow"
+style="background-image: -moz-linear-gradient(top, rgba(255,255,255,0), rgba(243,237,230,0.9)); background-image: -webkit-linear-gradient(top, rgba(255,255,255,0), rgba(243,237,230,0.9)); background-image: -o-linear-gradient(top, rgba(255,255,255,0), rgba(243,237,230,0.9)); background-image: -ms-linear-gradient(top, rgba(255,255,255,0), rgba(243,237,230,0.9));"
+></div><div class="t940__image t-bgimg t940__animation_slow" data-original="/t/images/tild3337-3735-4531-a131-626331316338__24.svg" 
+bgimgfield="li_img__2222008718314" 
+style="background-image:url('/t/images/tild3337-3735-4531-a131-626331316338__24.svg'); background-color: #f3ede6;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/images/tild3337-3735-4531-a131-626331316338__24.svg"></div></div></div></div></div><div class="t940__row t940__row_indent-20px t-row"><div class="t940__features-wrap"><div class="t940__item t940__item_indent-20px t-item" ><div class="t940__card t940__card_2span t-card__col t-card__col_withoutbtn "><div class="t940__content t940__animation_slow "><div class="t-card__title t-name t-name_lg" field="li_title__1717863420968">Badges you can trust</div><div class="t-card__descr t-text t-text_sm" field="li_descr__1717863420968">See at a glance which places are recognised by respected food and coffee guides.</div><style> #rec759745107 .t-card__title { color: #333333; } #rec759745107 .t-card__descr { color: #000000; }</style></div><div
+class="t940__overlay t940__animation_slow"
+style="background-image: -moz-linear-gradient(top, rgba(255,255,255,0), rgba(243,237,230,0.9)); background-image: -webkit-linear-gradient(top, rgba(255,255,255,0), rgba(243,237,230,0.9)); background-image: -o-linear-gradient(top, rgba(255,255,255,0), rgba(243,237,230,0.9)); background-image: -ms-linear-gradient(top, rgba(255,255,255,0), rgba(243,237,230,0.9));"
+></div><div class="t940__image t-bgimg t940__animation_slow" data-original="/t/images/tild6437-6330-4162-b563-373337346232__30.svg" 
+bgimgfield="li_img__1717863420968" 
+style="background-image:url('/t/images/tild6437-6330-4162-b563-373337346232__30.svg'); background-color: #f3ede6;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/images/tild6437-6330-4162-b563-373337346232__30.svg"></div></div></div><div class="t940__item t940__item_indent-20px t-item" ><div class="t940__card t-card__col t-card__col_withoutbtn "><div class="t940__content t940__animation_slow "><div class="t-card__title t-name t-name_lg" field="li_title__1717863453198">Checked and kept fresh</div><div class="t-card__descr t-text t-text_sm" field="li_descr__1717863453198">We check places against Google Maps for address and opening hours. Places that close are removed, so you don’t walk to a shut door.</div><style> #rec759745107 .t-card__title { color: #333333; } #rec759745107 .t-card__descr { color: #000000; }</style></div><div class="t940__image t-bgimg t940__animation_slow" data-original="" 
+bgimgfield="li_img__1717863453198" 
+style="background-image:url(''); background-color: #f3ede6;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content=""></div></div></div></div><div class="t940__features-wrap"><div class="t940__item t940__item_indent-20px t-item" ><div class="t940__card t-card__col t-card__col_withoutbtn "><div class="t940__content t940__animation_slow "><div class="t-card__title t-name t-name_lg" field="li_title__1717863463253">One tap to get there</div><div class="t-card__descr t-text t-text_sm" field="li_descr__1717863463253">Open a route in Apple Maps or Google Maps right from the place card.</div><style> #rec759745107 .t-card__title { color: #333333; } #rec759745107 .t-card__descr { color: #000000; }</style></div><div class="t940__image t-bgimg t940__animation_slow" data-original="" 
+bgimgfield="li_img__1717863463253" 
+style="background-image:url(''); background-color: #f3ede6;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content=""></div></div></div><div class="t940__item t940__item_indent-20px t-item" ><div class="t940__card t940__card_2span t-card__col t-card__col_withoutbtn "><div class="t940__content t940__animation_slow "><div class="t-card__title t-name t-name_lg" field="li_title__1717863429669">Ask in plain words</div><div class="t-card__descr t-text t-text_sm" field="li_descr__1717863429669">“Quiet cafe with wifi near me” or “good filter coffee open now”: the Ask tab picks matching places from our catalog. It never makes places up.</div><style> #rec759745107 .t-card__title { color: #333333; } #rec759745107 .t-card__descr { color: #000000; }</style></div><div
+class="t940__overlay t940__animation_slow"
+style="background-image: -moz-linear-gradient(top, rgba(255,255,255,0), rgba(243,237,230,0.9)); background-image: -webkit-linear-gradient(top, rgba(255,255,255,0), rgba(243,237,230,0.9)); background-image: -o-linear-gradient(top, rgba(255,255,255,0), rgba(243,237,230,0.9)); background-image: -ms-linear-gradient(top, rgba(255,255,255,0), rgba(243,237,230,0.9));"
+></div><div class="t940__image t-bgimg t940__animation_slow" data-original="/t/images/tild3939-3133-4437-a137-366366366231__31.svg" 
+bgimgfield="li_img__1717863429669" 
+style="background-image:url('/t/images/tild3939-3133-4437-a137-366366366231__31.svg'); background-color: #f3ede6;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/images/tild3939-3133-4437-a137-366366366231__31.svg"></div></div></div></div></div></div></div><script type="text/javascript">t_onReady(function() {
+t_onFuncLoad('t940_init', function () {
+t940_init('759745107');
+});
+});</script></div><div id="rec710336563" class="r t-rec t-rec_pt_0 t-rec_pb_60" style="padding-top:0px;padding-bottom:60px;background-color:#f3ede6; " data-animationappear="off" data-record-type="692" data-bg-color="#f3ede6"><!-- T692 --><div class="t692"><div class="t-section__container t-container t-container_flex"><div class="t-col t-col_12 "><div 
+class="t-section__title t-title t-title_xs t-align_center t-margin_auto"
+field="btitle"
+><div style="font-size: 62px; line-height: 60px;" data-customstyle="yes"></div></div></div></div><style>.t-section__descr {max-width: 560px;}#rec710336563 .t-section__title {margin-bottom: 90px;}#rec710336563 .t-section__descr {}@media screen and (max-width: 960px) {#rec710336563 .t-section__title {margin-bottom: 60px;}}</style><div class="t-container t-card__container"><div class="t-card__col t-card__col_withoutbtn t692__col t-col t-col_3 t-align_center t-item"><div class="t692__blockimg t692__blockimg_2-3 t-bgimg" data-original="/t/images/tild6131-3765-4462-b439-363139393833__paris.png" 
+bgimgfield="li_img__7594208995101" 
+style="background: url('/t/images/tild6131-3765-4462-b439-363139393833__-__resizeb__20x__paris.png') center center no-repeat; background-size:cover;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/images/tild6131-3765-4462-b439-363139393833__paris.png"> </div><div class="t692__textwrapper "><div class="t-card__title t-heading t-heading_sm" field="li_title__7594208995101">Paris</div><div class="t-card__descr t-descr t-descr_xs" field="li_descr__7594208995101"><span style="font-family: Archivo;">France</span></div></div></div><div class="t-card__col t-card__col_withoutbtn t692__col t-col t-col_3 t-align_center t-item"><div class="t692__blockimg t692__blockimg_2-3 t-bgimg" data-original="/t/images/tild3833-6238-4933-a535-323662316339__milan.png" 
+bgimgfield="li_img__1708632809775" 
+style="background: url('/t/images/tild3833-6238-4933-a535-323662316339__-__resizeb__20x__milan.png') center center no-repeat; background-size:cover;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/images/tild3833-6238-4933-a535-323662316339__milan.png"> </div><div class="t692__textwrapper "><div class="t-card__title t-heading t-heading_sm" field="li_title__1708632809775">Milan</div><div class="t-card__descr t-descr t-descr_xs" field="li_descr__1708632809775"><span style="font-family: Archivo;">Italy</span></div></div></div><div class="t-card__col t-card__col_withoutbtn t692__col t-col t-col_3 t-align_center t-item"><div class="t692__blockimg t692__blockimg_2-3 t-bgimg" data-original="/t/images/tild6239-6530-4436-b966-306635306264__amsterdam.png" 
+bgimgfield="li_img__7594208995100" 
+style="background: url('/t/images/tild6239-6530-4436-b966-306635306264__-__resizeb__20x__amsterdam.png') center center no-repeat; background-size:cover;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/images/tild6239-6530-4436-b966-306635306264__amsterdam.png"> </div><div class="t692__textwrapper "><div class="t-card__title t-heading t-heading_sm" field="li_title__7594208995100">Amsterdam</div><div class="t-card__descr t-descr t-descr_xs" field="li_descr__7594208995100"><span style="font-family: Archivo;">Netherlands</span></div></div></div><div class="t-card__col t-card__col_withoutbtn t692__col t-col t-col_3 t-align_center t-item"><div class="t692__blockimg t692__blockimg_2-3 t-bgimg" data-original="/t/cities/london.jpg" 
+bgimgfield="li_img__990000" 
+style="background: url('/t/cities/london.jpg') center center no-repeat; background-size:cover;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/cities/london.jpg"> </div><div class="t692__textwrapper "><div class="t-card__title t-heading t-heading_sm" field="li_title__990000">London</div><div class="t-card__descr t-descr t-descr_xs" field="li_descr__990000"><span style="font-family: Archivo;">United Kingdom</span></div></div></div><div class="t-card__col t-card__col_withoutbtn t692__col t-col t-col_3 t-align_center t-item"><div class="t692__blockimg t692__blockimg_2-3 t-bgimg" data-original="/t/cities/prague.jpg" 
+bgimgfield="li_img__990001" 
+style="background: url('/t/cities/prague.jpg') center center no-repeat; background-size:cover;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/cities/prague.jpg"> </div><div class="t692__textwrapper "><div class="t-card__title t-heading t-heading_sm" field="li_title__990001">Prague</div><div class="t-card__descr t-descr t-descr_xs" field="li_descr__990001"><span style="font-family: Archivo;">Czechia</span></div></div></div><div class="t-card__col t-card__col_withoutbtn t692__col t-col t-col_3 t-align_center t-item"><div class="t692__blockimg t692__blockimg_2-3 t-bgimg" data-original="/t/cities/berlin.jpg" 
+bgimgfield="li_img__990002" 
+style="background: url('/t/cities/berlin.jpg') center center no-repeat; background-size:cover;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/cities/berlin.jpg"> </div><div class="t692__textwrapper "><div class="t-card__title t-heading t-heading_sm" field="li_title__990002">Berlin</div><div class="t-card__descr t-descr t-descr_xs" field="li_descr__990002"><span style="font-family: Archivo;">Germany</span></div></div></div><div class="t-card__col t-card__col_withoutbtn t692__col t-col t-col_3 t-align_center t-item"><div class="t692__blockimg t692__blockimg_2-3 t-bgimg" data-original="/t/cities/budapest.jpg" 
+bgimgfield="li_img__990003" 
+style="background: url('/t/cities/budapest.jpg') center center no-repeat; background-size:cover;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/cities/budapest.jpg"> </div><div class="t692__textwrapper "><div class="t-card__title t-heading t-heading_sm" field="li_title__990003">Budapest</div><div class="t-card__descr t-descr t-descr_xs" field="li_descr__990003"><span style="font-family: Archivo;">Hungary</span></div></div></div><div class="t-card__col t-card__col_withoutbtn t692__col t-col t-col_3 t-align_center t-item"><div class="t692__blockimg t692__blockimg_2-3 t-bgimg" data-original="/t/cities/bucharest.jpg" 
+bgimgfield="li_img__990004" 
+style="background: url('/t/cities/bucharest.jpg') center center no-repeat; background-size:cover;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/cities/bucharest.jpg"> </div><div class="t692__textwrapper "><div class="t-card__title t-heading t-heading_sm" field="li_title__990004">Bucharest</div><div class="t-card__descr t-descr t-descr_xs" field="li_descr__990004"><span style="font-family: Archivo;">Romania</span></div></div></div><div class="t-card__col t-card__col_withoutbtn t692__col t-col t-col_3 t-align_center t-item"><div class="t692__blockimg t692__blockimg_2-3 t-bgimg" data-original="/t/cities/barcelona.jpg" 
+bgimgfield="li_img__990005" 
+style="background: url('/t/cities/barcelona.jpg') center center no-repeat; background-size:cover;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/cities/barcelona.jpg"> </div><div class="t692__textwrapper "><div class="t-card__title t-heading t-heading_sm" field="li_title__990005">Barcelona</div><div class="t-card__descr t-descr t-descr_xs" field="li_descr__990005"><span style="font-family: Archivo;">Spain</span></div></div></div><div class="t-card__col t-card__col_withoutbtn t692__col t-col t-col_3 t-align_center t-item"><div class="t692__blockimg t692__blockimg_2-3 t-bgimg" data-original="/t/cities/madrid.jpg" 
+bgimgfield="li_img__990006" 
+style="background: url('/t/cities/madrid.jpg') center center no-repeat; background-size:cover;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/cities/madrid.jpg"> </div><div class="t692__textwrapper "><div class="t-card__title t-heading t-heading_sm" field="li_title__990006">Madrid</div><div class="t-card__descr t-descr t-descr_xs" field="li_descr__990006"><span style="font-family: Archivo;">Spain</span></div></div></div><div class="t-card__col t-card__col_withoutbtn t692__col t-col t-col_3 t-align_center t-item"><div class="t692__blockimg t692__blockimg_2-3 t-bgimg" data-original="/t/cities/warsaw.jpg" 
+bgimgfield="li_img__990007" 
+style="background: url('/t/cities/warsaw.jpg') center center no-repeat; background-size:cover;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/cities/warsaw.jpg"> </div><div class="t692__textwrapper "><div class="t-card__title t-heading t-heading_sm" field="li_title__990007">Warsaw</div><div class="t-card__descr t-descr t-descr_xs" field="li_descr__990007"><span style="font-family: Archivo;">Poland</span></div></div></div><div class="t-card__col t-card__col_withoutbtn t692__col t-col t-col_3 t-align_center t-item"><div class="t692__blockimg t692__blockimg_2-3 t-bgimg" data-original="/t/cities/vienna.jpg" 
+bgimgfield="li_img__990008" 
+style="background: url('/t/cities/vienna.jpg') center center no-repeat; background-size:cover;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/cities/vienna.jpg"> </div><div class="t692__textwrapper "><div class="t-card__title t-heading t-heading_sm" field="li_title__990008">Vienna</div><div class="t-card__descr t-descr t-descr_xs" field="li_descr__990008"><span style="font-family: Archivo;">Austria</span></div></div></div><div class="t-card__col t-card__col_withoutbtn t692__col t-col t-col_3 t-align_center t-item"><div class="t692__blockimg t692__blockimg_2-3 t-bgimg" data-original="/t/cities/kyiv.jpg" 
+bgimgfield="li_img__990009" 
+style="background: url('/t/cities/kyiv.jpg') center center no-repeat; background-size:cover;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/cities/kyiv.jpg"> </div><div class="t692__textwrapper "><div class="t-card__title t-heading t-heading_sm" field="li_title__990009">Kyiv</div><div class="t-card__descr t-descr t-descr_xs" field="li_descr__990009"><span style="font-family: Archivo;">Ukraine</span></div></div></div><div class="t-card__col t-card__col_withoutbtn t692__col t-col t-col_3 t-align_center t-item"><div class="t692__blockimg t692__blockimg_2-3 t-bgimg" data-original="/t/cities/istanbul.jpg" 
+bgimgfield="li_img__990010" 
+style="background: url('/t/cities/istanbul.jpg') center center no-repeat; background-size:cover;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/cities/istanbul.jpg"> </div><div class="t692__textwrapper "><div class="t-card__title t-heading t-heading_sm" field="li_title__990010">Istanbul</div><div class="t-card__descr t-descr t-descr_xs" field="li_descr__990010"><span style="font-family: Archivo;">Türkiye</span></div></div></div><div class="t-card__col t-card__col_withoutbtn t692__col t-col t-col_3 t-align_center t-item"><div class="t692__blockimg t692__blockimg_2-3 t-bgimg" data-original="/t/cities/hamburg.jpg" 
+bgimgfield="li_img__990011" 
+style="background: url('/t/cities/hamburg.jpg') center center no-repeat; background-size:cover;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/cities/hamburg.jpg"> </div><div class="t692__textwrapper "><div class="t-card__title t-heading t-heading_sm" field="li_title__990011">Hamburg</div><div class="t-card__descr t-descr t-descr_xs" field="li_descr__990011"><span style="font-family: Archivo;">Germany</span></div></div></div><div class="t-card__col t-card__col_withoutbtn t692__col t-col t-col_3 t-align_center t-item"><div class="t692__blockimg t692__blockimg_2-3 t-bgimg" data-original="/t/cities/munich.jpg" 
+bgimgfield="li_img__990012" 
+style="background: url('/t/cities/munich.jpg') center center no-repeat; background-size:cover;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/cities/munich.jpg"> </div><div class="t692__textwrapper "><div class="t-card__title t-heading t-heading_sm" field="li_title__990012">Munich</div><div class="t-card__descr t-descr t-descr_xs" field="li_descr__990012"><span style="font-family: Archivo;">Germany</span></div></div></div><div class="t-card__col t-card__col_withoutbtn t692__col t-col t-col_3 t-align_center t-item"><div class="t692__blockimg t692__blockimg_2-3 t-bgimg" data-original="/t/cities/frankfurt.jpg" 
+bgimgfield="li_img__990013" 
+style="background: url('/t/cities/frankfurt.jpg') center center no-repeat; background-size:cover;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/cities/frankfurt.jpg"> </div><div class="t692__textwrapper "><div class="t-card__title t-heading t-heading_sm" field="li_title__990013">Frankfurt</div><div class="t-card__descr t-descr t-descr_xs" field="li_descr__990013"><span style="font-family: Archivo;">Germany</span></div></div></div><div class="t-card__col t-card__col_withoutbtn t692__col t-col t-col_3 t-align_center t-item"><div class="t692__blockimg t692__blockimg_2-3 t-bgimg" data-original="/t/cities/sofia.jpg" 
+bgimgfield="li_img__990014" 
+style="background: url('/t/cities/sofia.jpg') center center no-repeat; background-size:cover;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/cities/sofia.jpg"> </div><div class="t692__textwrapper "><div class="t-card__title t-heading t-heading_sm" field="li_title__990014">Sofia</div><div class="t-card__descr t-descr t-descr_xs" field="li_descr__990014"><span style="font-family: Archivo;">Bulgaria</span></div></div></div><div class="t-card__col t-card__col_withoutbtn t692__col t-col t-col_3 t-align_center t-item"><div class="t692__blockimg t692__blockimg_2-3 t-bgimg" data-original="/t/cities/belgrade.jpg" 
+bgimgfield="li_img__990015" 
+style="background: url('/t/cities/belgrade.jpg') center center no-repeat; background-size:cover;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/cities/belgrade.jpg"> </div><div class="t692__textwrapper "><div class="t-card__title t-heading t-heading_sm" field="li_title__990015">Belgrade</div><div class="t-card__descr t-descr t-descr_xs" field="li_descr__990015"><span style="font-family: Archivo;">Serbia</span></div></div></div><div class="t-card__col t-card__col_withoutbtn t692__col t-col t-col_3 t-align_center t-item"><div class="t692__blockimg t692__blockimg_2-3 t-bgimg" data-original="/t/cities/nicosia.jpg" 
+bgimgfield="li_img__990016" 
+style="background: url('/t/cities/nicosia.jpg') center center no-repeat; background-size:cover;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/cities/nicosia.jpg"> </div><div class="t692__textwrapper "><div class="t-card__title t-heading t-heading_sm" field="li_title__990016">Nicosia</div><div class="t-card__descr t-descr t-descr_xs" field="li_descr__990016"><span style="font-family: Archivo;">Cyprus</span></div></div></div><div class="t-card__col t-card__col_withoutbtn t692__col t-col t-col_3 t-align_center t-item"><div class="t692__blockimg t692__blockimg_2-3 t-bgimg" data-original="/t/cities/leipzig.jpg" 
+bgimgfield="li_img__990017" 
+style="background: url('/t/cities/leipzig.jpg') center center no-repeat; background-size:cover;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/cities/leipzig.jpg"> </div><div class="t692__textwrapper "><div class="t-card__title t-heading t-heading_sm" field="li_title__990017">Leipzig</div><div class="t-card__descr t-descr t-descr_xs" field="li_descr__990017"><span style="font-family: Archivo;">Germany</span></div></div></div><div class="t-card__col t-card__col_withoutbtn t692__col t-col t-col_3 t-align_center t-item"><div class="t692__blockimg t692__blockimg_2-3 t-bgimg" data-original="/t/cities/rome.jpg" 
+bgimgfield="li_img__990018" 
+style="background: url('/t/cities/rome.jpg') center center no-repeat; background-size:cover;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/cities/rome.jpg"> </div><div class="t692__textwrapper "><div class="t-card__title t-heading t-heading_sm" field="li_title__990018">Rome</div><div class="t-card__descr t-descr t-descr_xs" field="li_descr__990018"><span style="font-family: Archivo;">Italy</span></div></div></div><div class="t-card__col t-card__col_withoutbtn t692__col t-col t-col_3 t-align_center t-item"><div class="t692__blockimg t692__blockimg_2-3 t-bgimg" data-original="/t/cities/limassol.jpg" 
+bgimgfield="li_img__990019" 
+style="background: url('/t/cities/limassol.jpg') center center no-repeat; background-size:cover;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/cities/limassol.jpg"> </div><div class="t692__textwrapper "><div class="t-card__title t-heading t-heading_sm" field="li_title__990019">Limassol</div><div class="t-card__descr t-descr t-descr_xs" field="li_descr__990019"><span style="font-family: Archivo;">Cyprus</span></div></div></div><div class="t-card__col t-card__col_withoutbtn t692__col t-col t-col_3 t-align_center t-item"><div class="t692__blockimg t692__blockimg_2-3 t-bgimg" data-original="/t/cities/dresden.jpg" 
+bgimgfield="li_img__990020" 
+style="background: url('/t/cities/dresden.jpg') center center no-repeat; background-size:cover;"
+itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/cities/dresden.jpg"> </div><div class="t692__textwrapper "><div class="t-card__title t-heading t-heading_sm" field="li_title__990020">Dresden</div><div class="t-card__descr t-descr t-descr_xs" field="li_descr__990020"><span style="font-family: Archivo;">Germany</span></div></div></div></div></div><script>t_onReady(function () {
+t_onFuncLoad('t692_init', function () {
+t692_init('710336563');
+});
+});</script></div><div id="rec716318515" class="r t-rec" style=" " data-animationappear="off" data-record-type="720" ><!-- t720 --><!-- cover --><div class="t-cover" id="recorddiv716318515"bgimgfield="img"style="height:600px;background-image:url('/t/images/tild3739-6234-4138-b930-306239343862__email.svg');"><div class="t-cover__carrier" id="coverCarry716318515"data-content-cover-id="716318515"data-content-cover-bg="/t/images/tild3739-6234-4138-b930-306239343862__email.svg"data-display-changed="true"data-content-cover-height="600px"data-content-cover-parallax=""style="height:600px;background-attachment:scroll; "itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/images/tild3739-6234-4138-b930-306239343862__email.svg"></div><div class="t-cover__filter" style="height:600px;background-image: -moz-linear-gradient(top, rgba(0,0,0,0.0), rgba(20,20,20,0.0));background-image: -webkit-linear-gradient(top, rgba(0,0,0,0.0), rgba(20,20,20,0.0));background-image: -o-linear-gradient(top, rgba(0,0,0,0.0), rgba(20,20,20,0.0));background-image: -ms-linear-gradient(top, rgba(0,0,0,0.0), rgba(20,20,20,0.0));background-image: linear-gradient(top, rgba(0,0,0,0.0), rgba(20,20,20,0.0));filter: progid:DXImageTransform.Microsoft.gradient(startColorStr='#fe000000', endColorstr='#fe141414');"></div><div class="t720"><div class="t-container"><div class="t-width t-width_10 t720__mainblock t-align_center"><div class="t-cover__wrapper t-valign_middle" style="height:600px; position: relative;z-index: 1;"><div class="t720__mainwrapper" data-hook-content="covercontent"><div class="t720__textwrapper"><div class="t720__title t-title t-title_sm t-margin_auto" field="title">Be the first to know</div> <div class="t720__descr t-descr t-descr_xl t-margin_auto" field="descr"><span style="font-family: Archivo;">New cities, event guides and the app launch. Only useful news, unsubscribe any time.</span></div> </div> <div><form 
+id="form716318515" name='form716318515' role="form" action='' method='POST' data-formactiontype="2" data-inputbox=".t-input-group" data-success-url="https://favs.website/thankyou" 
+class="t-form js-form-proccess t-form_inputs-total_1 " data-success-callback="t720_onSuccess" ><input type="hidden" name="formservices[]" value="ddfdec3a9239078d437a4aad72f561f4" class="js-formaction-services"><div class="js-successbox t-form__successbox t-text t-text_md" 
+aria-live="polite" 
+style="display:none;"
+></div><div class="t-form__inputsbox"><div
+class="t-input-group t-input-group_em " data-input-lid="3468216443620" data-field-type="em"
+><div class="t-input-block " style="border-radius: 50px; -moz-border-radius: 50px; -webkit-border-radius: 50px;"><input type="email"
+autocomplete="email"
+name="Email"
+id="input_3468216443620"
+class="t-input js-tilda-rule "
+value=""
+placeholder="Your Email" data-tilda-rule="email"
+aria-describedby="error_3468216443620"
+style="color:#000000;background-color:#ffffff;border-radius: 50px; -moz-border-radius: 50px; -webkit-border-radius: 50px;"
+><div class="t-input-error" aria-live="polite" id="error_3468216443620"></div></div></div><div class="t-form__errorbox-middle"><!--noindex--><div 
+class="js-errorbox-all t-form__errorbox-wrapper" 
+style="display:none;" data-nosnippet 
+tabindex="-1" 
+aria-label="Ошибки при заполнении формы"
+><ul 
+role="list" 
+class="t-form__errorbox-text t-text t-text_md"
+><li class="t-form__errorbox-item js-rule-error js-rule-error-all"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-req"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-email"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-name"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-phone"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-minlength"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-string"></li></ul></div><!--/noindex--> </div><div class="t-form__submit"><button
+type="submit"
+class="t-submit"
+style="color:#ffffff;background-color:#1f5bff;border-radius:30px; -moz-border-radius:30px; -webkit-border-radius:30px;font-weight:500;" data-field="buttontitle" data-buttonfieldset="button"
+>Subscribe </button></div></div><div class="t-form__errorbox-bottom"><!--noindex--><div 
+class="js-errorbox-all t-form__errorbox-wrapper" 
+style="display:none;" data-nosnippet 
+tabindex="-1" 
+aria-label="Ошибки при заполнении формы"
+><ul 
+role="list" 
+class="t-form__errorbox-text t-text t-text_md"
+><li class="t-form__errorbox-item js-rule-error js-rule-error-all"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-req"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-email"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-name"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-phone"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-minlength"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-string"></li></ul></div><!--/noindex--> </div></form><style>#rec716318515 input::-webkit-input-placeholder {color:#000000; opacity: 0.5;}
+#rec716318515 input::-moz-placeholder {color:#000000; opacity: 0.5;}
+#rec716318515 input:-moz-placeholder {color:#000000; opacity: 0.5;}
+#rec716318515 input:-ms-input-placeholder {color:#000000; opacity: 0.5;}
+#rec716318515 textarea::-webkit-input-placeholder {color:#000000; opacity: 0.5;}
+#rec716318515 textarea::-moz-placeholder {color:#000000; opacity: 0.5;}
+#rec716318515 textarea:-moz-placeholder {color:#000000; opacity: 0.5;}
+#rec716318515 textarea:-ms-input-placeholder {color:#000000; opacity: 0.5;}</style></div></div></div></div></div></div></div><script type="text/javascript">if (typeof jQuery !== 'undefined') {
+$('#rec716318515').find('.js-form-proccess').on('tildaform:aftererror', function(e){
+e.preventDefault();
+t_onFuncLoad('t720_fixcontentheight', function(){t720_fixcontentheight('716318515');});
+});
+} else {
+var formBlock = document.querySelector('#rec716318515 .js-form-proccess');
+if (formBlock) {
+formBlock.addEventListener('tildaform:aftererror', function(e){
+e.preventDefault();
+t_onFuncLoad('t720_fixcontentheight', function(){t720_fixcontentheight('716318515');});
+});
+}
+}</script><style> #rec716318515 .t720__title { color: #000000; } #rec716318515 .t720__descr { color: #000000; max-width: 600px; }</style></div><div id="rec720369439" class="r t-rec" style=" " data-animationappear="off" data-record-type="581" ><!-- cover --><div class="t-cover" id="recorddiv720369439"bgimgfield="img"style="height:560px;background-image:url('/t/images/tild3736-3737-4432-a564-666265636266__owners.svg');"><div class="t-cover__carrier" id="coverCarry720369439"data-content-cover-id="720369439"data-content-cover-bg="/t/images/tild3736-3737-4432-a564-666265636266__owners.svg"data-display-changed="true"data-content-cover-height="560px"data-content-cover-parallax=""style="height:560px;background-attachment:scroll; "itemscope itemtype="http://schema.org/ImageObject"><meta itemprop="image" content="/t/images/tild3736-3737-4432-a564-666265636266__owners.svg"></div><div class="t-cover__filter" style="height:560px;background-image: -moz-linear-gradient(top, rgba(0,0,0,0.0), rgba(0,0,0,0.0));background-image: -webkit-linear-gradient(top, rgba(0,0,0,0.0), rgba(0,0,0,0.0));background-image: -o-linear-gradient(top, rgba(0,0,0,0.0), rgba(0,0,0,0.0));background-image: -ms-linear-gradient(top, rgba(0,0,0,0.0), rgba(0,0,0,0.0));background-image: linear-gradient(top, rgba(0,0,0,0.0), rgba(0,0,0,0.0));filter: progid:DXImageTransform.Microsoft.gradient(startColorStr='#fe000000', endColorstr='#fe000000');"></div><div class="t-container"><div class="t-col t-col_10 t-prefix_1 t-align_center"><div class="t-cover__wrapper t-valign_middle" style="height:560px; position: relative;z-index:1;"><div class="t581"><div data-hook-content="covercontent"><div class="t581__wrapper t-align_center"><div class="t581__title t-title t-title_sm t-margin_auto" field="title">Want to add a place?</div><div class="t581__descr t-descr t-descr_xl t-margin_auto" field="descr"><span style="font-family: Archivo;">We are happy to add new places and appreciate owners who reach out. Write to info@favs.club</span></div><div class="t581__buttons"><div class="t581__buttons-wrapper t-margin_auto"><div class="t581__buttons-flex"><a href="/contacts" target="" class="t581__btn t-btn t-btn_md " style="color:#ffffff;background-color:#1f5bff;border-radius:100px; -moz-border-radius:100px; -webkit-border-radius:100px;font-weight:500;" data-buttonfieldset="button"
+><table role="presentation" style="width:100%; height:100%;"><tr><td>Contact us</td></tr></table></a></div></div></div></div></div></div></div></div></div></div><style> #rec720369439 .t581__title { color: #000000; } #rec720369439 .t581__descr { color: #000000; max-width: 600px; }</style></div><div id="rec724470106" class="r t-rec" style=" " data-animationappear="off" data-record-type="1014" ><style>#rec724470106 input::-webkit-input-placeholder {
+color:#000000; opacity: 0.5;
+}
+#rec724470106 input::-moz-placeholder {
+color:#000000; opacity: 0.5;
+}
+#rec724470106 input:-moz-placeholder {
+color:#000000; opacity: 0.5;
+}
+#rec724470106 input:-ms-input-placeholder {
+color:#000000; opacity: 0.5;
+}</style><div class="t1014"><div
+class="t-popup" data-tooltip-hook="#popup:add"
+role="dialog"
+aria-modal="true"
+tabindex="-1"
+aria-label="Coming soon" style="background-color: rgba(0,0,0,0.60);"><div class="t-popup__close t-popup__block-close"><button
+type="button"
+class="t-popup__close-wrapper t-popup__block-close-button"
+aria-label="Закрыть диалоговое окно"
+><svg role="presentation" class="t-popup__close-icon" width="23px" height="23px" viewBox="0 0 23 23" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="#ffffff" fill-rule="evenodd"><rect transform="translate(11.313708, 11.313708) rotate(-45.000000) translate(-11.313708, -11.313708) " x="10.3137085" y="-3.6862915" width="2" height="30"></rect><rect transform="translate(11.313708, 11.313708) rotate(-315.000000) translate(-11.313708, -11.313708) " x="10.3137085" y="-3.6862915" width="2" height="30"></rect></g></svg></button></div><style>@media screen and (max-width: 560px) {
+#rec724470106 .t-popup__close-icon g {
+fill: #ffffff !important;
+}
+}</style><div class="t-popup__container t-width t-width_6" style="background-color:#ffffff;"><div class="t1014__wrapper t-align_left" style="background-color:#ffffff;"><div class="t1014__title t-title t-title_xxs" id="popuptitle_724470106">Coming soon</div><div class="t1014__descr t-descr t-descr_xs">Favs is coming to the App Store soon. Leave your email and we'll send you the link on launch day</div><form 
+id="form724470106" name='form724470106' role="form" action='' method='POST' data-formactiontype="2" data-inputbox=".t-input-group" 
+class="t-form js-form-proccess t-form_inputs-total_1 " data-success-callback="t1014_onSuccess" ><input type="hidden" name="formservices[]" value="ddfdec3a9239078d437a4aad72f561f4" class="js-formaction-services"><div class="js-successbox t-form__successbox t-text t-text_md" 
+aria-live="polite" 
+style="display:none;" data-success-message="Thx a lot!" ></div><div class="t-form__inputsbox"><div
+class="t-input-group t-input-group_em " data-input-lid="9077201378910" data-field-type="em"
+><div class="t-input-block " style="border-radius: 4px; -moz-border-radius: 4px; -webkit-border-radius: 4px;"><input type="email"
+autocomplete="email"
+name="Email"
+id="input_9077201378910"
+class="t-input js-tilda-rule "
+value=""
+placeholder="Your Email" data-tilda-req="1" aria-required="true" data-tilda-rule="email"
+aria-describedby="error_9077201378910"
+style="color:#000000;background-color:#e6e6e6;border-radius: 4px; -moz-border-radius: 4px; -webkit-border-radius: 4px;"
+><div class="t-input-error" aria-live="polite" id="error_9077201378910"></div></div></div><div class="t-form__errorbox-middle"><!--noindex--><div 
+class="js-errorbox-all t-form__errorbox-wrapper" 
+style="display:none;" data-nosnippet 
+tabindex="-1" 
+aria-label="Ошибки при заполнении формы"
+><ul 
+role="list" 
+class="t-form__errorbox-text t-text t-text_md"
+><li class="t-form__errorbox-item js-rule-error js-rule-error-all"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-req"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-email"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-name"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-phone"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-minlength"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-string"></li></ul></div><!--/noindex--> </div><div class="t-form__submit"><button
+type="submit"
+class="t-submit"
+style="color:#ffffff;border:1px solid #ff5e00;background-color:#ff5e00;border-radius:30px; -moz-border-radius:30px; -webkit-border-radius:30px;" data-field="buttontitle" data-buttonfieldset="button"
+>Send </button></div></div><div class="t-form__errorbox-bottom"><!--noindex--><div 
+class="js-errorbox-all t-form__errorbox-wrapper" 
+style="display:none;" data-nosnippet 
+tabindex="-1" 
+aria-label="Ошибки при заполнении формы"
+><ul 
+role="list" 
+class="t-form__errorbox-text t-text t-text_md"
+><li class="t-form__errorbox-item js-rule-error js-rule-error-all"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-req"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-email"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-name"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-phone"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-minlength"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-string"></li></ul></div><!--/noindex--> </div></form><style>#rec724470106 input::-webkit-input-placeholder {color:#000000; opacity: 0.5;}
+#rec724470106 input::-moz-placeholder {color:#000000; opacity: 0.5;}
+#rec724470106 input:-moz-placeholder {color:#000000; opacity: 0.5;}
+#rec724470106 input:-ms-input-placeholder {color:#000000; opacity: 0.5;}
+#rec724470106 textarea::-webkit-input-placeholder {color:#000000; opacity: 0.5;}
+#rec724470106 textarea::-moz-placeholder {color:#000000; opacity: 0.5;}
+#rec724470106 textarea:-moz-placeholder {color:#000000; opacity: 0.5;}
+#rec724470106 textarea:-ms-input-placeholder {color:#000000; opacity: 0.5;}</style></div></div></div></div><script type="text/javascript">t_onReady(function(){
+t_onFuncLoad('t1014_initPopup', function(){
+t1014_initPopup('724470106');
+});
+});</script></div><!--footer--><footer id="t-footer" class="t-records" data-hook="blocks-collection-content-node" data-tilda-project-id="8698105" data-tilda-page-id="45466023" data-tilda-page-alias="footer" data-tilda-formskey="c5a29958f39aba0a16c907e098698105" data-tilda-cookie="no" data-tilda-lazy="yes" data-tilda-root-zone="com" ><div id="rec720384038" class="r t-rec t-rec_pt_0 t-rec_pb_0" style="padding-top:0px;padding-bottom:0px;background-color:#333333; " data-animationappear="off" data-record-type="465" data-bg-color="#333333"><!-- T465 --><style>#rec720384038 .t465 .t-sociallinks__item {
+height:160px;
+}
+#rec720384038 .t465 .t-sociallinks__item a {
+height:160px !important;
+}</style><div class="t465"><div class="t-container__100 t465__container"><div class="t-sociallinks"><ul role="list" class="t-sociallinks__wrapper" aria-label="Social media links"><!-- new soclinks --><li class="t-sociallinks__item t-sociallinks__item_twitter"><a href="https://twitter.com/favs_club" target="_blank" rel="nofollow" aria-label="X" title="X" style="width: 50px; height: 50px;"><svg class="t-sociallinks__svg" role="presentation" xmlns="http://www.w3.org/2000/svg" width=50px height=50px viewBox="0 0 48 48"><path d="M27.0444 21.5498L38.9571 8H36.1341L25.7903 19.7651L17.5287 8H8L20.4931 25.791L8 40H10.8231L21.7465 27.5757L30.4713 40H40L27.0444 21.5498ZM23.1777 25.9476L21.9119 24.1761L11.8403 10.0795H16.1764L24.3043 21.4559L25.5702 23.2275L36.1354 38.0151H31.7994L23.1777 25.9476Z" fill="#fff"/></svg></a></li><li class="t-sociallinks__item t-sociallinks__item_instagram"><a href="https://www.instagram.com/favs.club" target="_blank" rel="nofollow" aria-label="instagram" title="instagram" style="width: 50px; height: 50px;"><svg class="t-sociallinks__svg" role="presentation" width=50px height=50px viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M66.9644 10H33.04C20.3227 10 10 20.3227 10 32.9573V67.1167C10 79.6816 20.3227 90 33.04 90H66.96C79.6816 90 90 79.6816 90 67.0384V32.9616C90.0044 20.3227 79.6816 10 66.9644 10ZM29.2 50.0022C29.2 38.5083 38.5257 29.2 50.0022 29.2C61.4786 29.2 70.8 38.5083 70.8 50.0022C70.8 61.4961 61.4743 70.8 50.0022 70.8C38.5257 70.8 29.2 61.4961 29.2 50.0022ZM72.8854 31.2027C70.2079 31.2027 68.0789 29.0824 68.0789 26.4049C68.0789 23.7273 70.2035 21.6027 72.8854 21.6027C75.5586 21.6027 77.6833 23.7273 77.6833 26.4049C77.6833 29.0824 75.5586 31.2027 72.8854 31.2027Z" fill="#fff"/><path d="M50.0022 36.4011C42.4659 36.4011 36.4011 42.4876 36.4011 50.0022C36.4011 57.5124 42.4659 63.6033 50.0022 63.6033C57.5429 63.6033 63.6033 57.5124 63.6033 50.0022C63.6033 42.492 57.4514 36.4011 50.0022 36.4011Z" fill="#fff"/></svg></a></li><!-- /new soclinks --></ul></div></div></div></div><div id="rec720373553" class="r t-rec t-rec_pt_60 t-rec_pb_75" style="padding-top:60px;padding-bottom:75px;background-color:#171717; " data-animationappear="off" data-record-type="457" data-bg-color="#171717"><!-- T457 --><div class="t457"><div class="t-container"><div class="t-col t-col_12"><ul class="t457__ul"><li class="t457__li"><a href="#appfooter" data-menu-item-number="1">Get the app</a></li><li class="t457__li"><a href="/eula" data-menu-item-number="2">EULA</a></li><li class="t457__li"><a href="/cookie" data-menu-item-number="3">Cookie policy</a></li><li class="t457__li"><a href="/terms" data-menu-item-number="4">Terms &amp; Conditions</a></li><li class="t457__li"><a href="/privacy" data-menu-item-number="5">Privacy Policy</a></li><li class="t457__li"><a href="/refund" data-menu-item-number="6">Refund policy</a></li><li class="t457__li"><a href="/contacts" data-menu-item-number="7">Contacts</a></li></ul></div><div class="t-col t-col_12"><div class="t457__copyright" field="text">© 2024–2026 All Rights Reserved. qwerty12, Inc.</div></div></div></div><style>#rec720373553 .t457__copyright {
+color: #ffffff;
+}</style><style> #rec720373553 .t457__link { font-size: 28px; color: #ffffff; font-weight: 600; } #rec720373553 .t457__li a { color: #ffffff; }</style><style> #rec720373553 .t457__logo { color: #ffffff; font-weight: 600; } @media screen and (min-width: 480px) { #rec720373553 .t457__logo { font-size: 28px; } }</style></div><div id="rec720375010" class="r t-rec" style=" " data-animationappear="off" data-record-type="1014" ><style>#rec720375010 input::-webkit-input-placeholder {
+color:#000000; opacity: 0.5;
+}
+#rec720375010 input::-moz-placeholder {
+color:#000000; opacity: 0.5;
+}
+#rec720375010 input:-moz-placeholder {
+color:#000000; opacity: 0.5;
+}
+#rec720375010 input:-ms-input-placeholder {
+color:#000000; opacity: 0.5;
+}</style><div class="t1014"><div
+class="t-popup" data-tooltip-hook="#appfooter"
+role="dialog"
+aria-modal="true"
+tabindex="-1"
+aria-label="Download app" style="background-color: rgba(0,0,0,0.60);"><div class="t-popup__close t-popup__block-close"><button
+type="button"
+class="t-popup__close-wrapper t-popup__block-close-button"
+aria-label="Закрыть диалоговое окно"
+><svg role="presentation" class="t-popup__close-icon" width="23px" height="23px" viewBox="0 0 23 23" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="#ffffff" fill-rule="evenodd"><rect transform="translate(11.313708, 11.313708) rotate(-45.000000) translate(-11.313708, -11.313708) " x="10.3137085" y="-3.6862915" width="2" height="30"></rect><rect transform="translate(11.313708, 11.313708) rotate(-315.000000) translate(-11.313708, -11.313708) " x="10.3137085" y="-3.6862915" width="2" height="30"></rect></g></svg></button></div><style>@media screen and (max-width: 560px) {
+#rec720375010 .t-popup__close-icon g {
+fill: #ffffff !important;
+}
+}</style><div class="t-popup__container t-width t-width_6" style="background-color:#ffffff;"><div class="t1014__wrapper t-align_left" style="background-color:#ffffff;"><div class="t1014__title t-title t-title_xxs" id="popuptitle_720375010">Get the link</div><div class="t1014__descr t-descr t-descr_xs">Favs is coming to the App Store soon. Leave your email and we'll send you the link on launch day</div><form 
+id="form720375010" name='form720375010' role="form" action='' method='POST' data-formactiontype="2" data-inputbox=".t-input-group" 
+class="t-form js-form-proccess t-form_inputs-total_1 " data-success-callback="t1014_onSuccess" ><input type="hidden" name="formservices[]" value="ddfdec3a9239078d437a4aad72f561f4" class="js-formaction-services"><div class="js-successbox t-form__successbox t-text t-text_md" 
+aria-live="polite" 
+style="display:none;" data-success-message="Thx a lot!" ></div><div class="t-form__inputsbox"><div
+class="t-input-group t-input-group_em " data-input-lid="8444719165590" data-field-type="em"
+><div class="t-input-block " style="border-radius: 4px; -moz-border-radius: 4px; -webkit-border-radius: 4px;"><input type="email"
+autocomplete="email"
+name="Email"
+id="input_8444719165590"
+class="t-input js-tilda-rule "
+value=""
+placeholder="Your Email" data-tilda-req="1" aria-required="true" data-tilda-rule="email"
+aria-describedby="error_8444719165590"
+style="color:#000000;background-color:#e6e6e6;border-radius: 4px; -moz-border-radius: 4px; -webkit-border-radius: 4px;"
+><div class="t-input-error" aria-live="polite" id="error_8444719165590"></div></div></div><div class="t-form__errorbox-middle"><!--noindex--><div 
+class="js-errorbox-all t-form__errorbox-wrapper" 
+style="display:none;" data-nosnippet 
+tabindex="-1" 
+aria-label="Ошибки при заполнении формы"
+><ul 
+role="list" 
+class="t-form__errorbox-text t-text t-text_md"
+><li class="t-form__errorbox-item js-rule-error js-rule-error-all"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-req"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-email"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-name"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-phone"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-minlength"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-string"></li></ul></div><!--/noindex--> </div><div class="t-form__submit"><button
+type="submit"
+class="t-submit"
+style="color:#ffffff;border:1px solid #ff5e00;background-color:#ff5e00;border-radius:30px; -moz-border-radius:30px; -webkit-border-radius:30px;" data-field="buttontitle" data-buttonfieldset="button"
+>Send </button></div></div><div class="t-form__errorbox-bottom"><!--noindex--><div 
+class="js-errorbox-all t-form__errorbox-wrapper" 
+style="display:none;" data-nosnippet 
+tabindex="-1" 
+aria-label="Ошибки при заполнении формы"
+><ul 
+role="list" 
+class="t-form__errorbox-text t-text t-text_md"
+><li class="t-form__errorbox-item js-rule-error js-rule-error-all"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-req"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-email"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-name"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-phone"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-minlength"></li><li class="t-form__errorbox-item js-rule-error js-rule-error-string"></li></ul></div><!--/noindex--> </div></form><style>#rec720375010 input::-webkit-input-placeholder {color:#000000; opacity: 0.5;}
+#rec720375010 input::-moz-placeholder {color:#000000; opacity: 0.5;}
+#rec720375010 input:-moz-placeholder {color:#000000; opacity: 0.5;}
+#rec720375010 input:-ms-input-placeholder {color:#000000; opacity: 0.5;}
+#rec720375010 textarea::-webkit-input-placeholder {color:#000000; opacity: 0.5;}
+#rec720375010 textarea::-moz-placeholder {color:#000000; opacity: 0.5;}
+#rec720375010 textarea:-moz-placeholder {color:#000000; opacity: 0.5;}
+#rec720375010 textarea:-ms-input-placeholder {color:#000000; opacity: 0.5;}</style></div></div></div></div><script type="text/javascript">t_onReady(function(){
+t_onFuncLoad('t1014_initPopup', function(){
+t1014_initPopup('720375010');
+});
+});</script></div></div><!--/allrecords--><div id="consent" role="dialog" aria-label="Cookies" style="font-family:Archivo,Arial,sans-serif">
+  <p>We use cookies to keep the site working and, with your consent, the Meta Pixel to measure our ads. <a href="/cookie" style="color:inherit">Cookie Policy</a></p>
   <div class="row"><button data-accept>Accept all</button><button class="alt" data-reject>Only necessary</button></div>
 </div>
-</body>
-</html>
+<style>#consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.15);padding:18px 20px;font-size:15px;line-height:1.45;display:none;color:#000}#consent p{margin:0 0 12px}#consent .row{display:flex;gap:10px;flex-wrap:wrap}#consent button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;background:#050505;color:#fff}#consent button.alt{background:#f3ede6;color:#000}</style>
+<script src="/assets/consent.js" defer></script>
+<script src="/t/favs-forms.js" defer></script>
+</body></html>
