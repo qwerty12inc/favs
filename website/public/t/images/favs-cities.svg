@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="800" viewBox="0 0 1600 800">
+<rect width="1600" height="800" fill="#f3ede6"/><g transform="translate(0 40)">
+<g stroke="#000" stroke-width="5" stroke-linejoin="round">
+  <!-- skyline -->
+  <rect x="520" y="200" width="150" height="170" fill="#ccccff"/>
+  <path d="M520 200 L595 140 L670 200 Z" fill="#ff6b35"/>
+  <rect x="670" y="150" width="120" height="220" fill="#fff9c4"/>
+  <rect x="790" y="230" width="170" height="140" fill="#11a044"/>
+  <path d="M790 230 Q875 150 960 230 Z" fill="#ffd600"/>
+  <rect x="960" y="120" width="110" height="250" fill="#ff6b35"/>
+  <path d="M1015 120 L1015 70" fill="none"/>
+  <rect x="1070" y="210" width="160" height="160" fill="#ccccff"/>
+  <rect x="1230" y="170" width="120" height="200" fill="#fff9c4"/>
+  <path d="M1230 170 L1290 120 L1350 170 Z" fill="#11a044"/>
+  <path d="M470 370 L1400 370" fill="none"/>
+</g>
+<g fill="#000">
+  <rect x="550" y="230" width="28" height="36"/><rect x="612" y="230" width="28" height="36"/><rect x="550" y="300" width="28" height="36"/><rect x="612" y="300" width="28" height="36"/>
+  <rect x="700" y="180" width="22" height="30"/><rect x="740" y="180" width="22" height="30"/><rect x="700" y="240" width="22" height="30"/><rect x="740" y="240" width="22" height="30"/><rect x="700" y="300" width="22" height="30"/><rect x="740" y="300" width="22" height="30"/>
+  <path d="M850 370 L850 300 Q875 275 900 300 L900 370 Z"/>
+  <rect x="985" y="150" width="22" height="30"/><rect x="1025" y="150" width="22" height="30"/><rect x="985" y="210" width="22" height="30"/><rect x="1025" y="210" width="22" height="30"/><rect x="985" y="270" width="22" height="30"/><rect x="1025" y="270" width="22" height="30"/>
+  <rect x="1100" y="240" width="30" height="36"/><rect x="1170" y="240" width="30" height="36"/><rect x="1100" y="305" width="30" height="36"/><rect x="1170" y="305" width="30" height="36"/>
+  <rect x="1260" y="200" width="22" height="30"/><rect x="1300" y="200" width="22" height="30"/><rect x="1260" y="260" width="22" height="30"/><rect x="1300" y="260" width="22" height="30"/>
+</g>
+<!-- dotted route -->
+<path d="M400 150 C 520 40, 700 60, 830 110 S 1150 40, 1450 90" fill="none" stroke="#ff0000" stroke-width="5" stroke-dasharray="4 16" stroke-linecap="round"/>
+<!-- pins -->
+<g stroke="#000" stroke-width="5"><g transform="translate(400 150) scale(1)"><path d="M0 0 C -10 -25 -45 -45 -45 -80 A45 45 0 1 1 45 -80 C 45 -45 10 -25 0 0 Z" fill="#ff0000"/><circle cx="0" cy="-80" r="16" fill="#fff"/></g><g transform="translate(830 110) scale(0.85)"><path d="M0 0 C -10 -25 -45 -45 -45 -80 A45 45 0 1 1 45 -80 C 45 -45 10 -25 0 0 Z" fill="#1f5bff"/><circle cx="0" cy="-80" r="16" fill="#fff"/></g><g transform="translate(1450 90) scale(0.85)"><path d="M0 0 C -10 -25 -45 -45 -45 -80 A45 45 0 1 1 45 -80 C 45 -45 10 -25 0 0 Z" fill="#ff0000"/><circle cx="0" cy="-80" r="16" fill="#fff"/></g></g>
+</g></svg>
