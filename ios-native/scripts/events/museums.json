@@ -1,0 +1,15 @@
+[
+  {"placeId":"775c42ef-0956-5995-8350-ef8e4f64f72d","city":"paris","name":"Jeu de Paume","url":"https://jeudepaume.org/en/whatson/?type=exhibition"},
+  {"placeId":"758ce5dd-5284-5ea0-8c90-b980bb077302","city":"paris","name":"Musée Rodin","url":"https://www.musee-rodin.fr/en/musee/expositions"},
+  {"placeId":"1f370e31-1cd7-59b7-89ad-0021bfdee7cd","city":"london","name":"Design Museum","url":"https://designmuseum.org/exhibitions-and-displays"},
+  {"placeId":"c403303c-ea7d-5383-82f5-c199ea8358a5","city":"london","name":"Tate Modern","url":"https://www.tate.org.uk/whats-on?gallery_group=tate-modern&event_type=exhibition"},
+  {"placeId":"52456e5f-8e2b-5053-86c6-08b7def5ab19","city":"london","name":"The Photographers' Gallery","url":"https://thephotographersgallery.org.uk/whats-on"},
+  {"placeId":"91e8ead0-286b-51a3-855e-b52ff2381088","city":"berlin","name":"Gropius Bau","url":"https://www.berlinerfestspiele.de/en/gropius-bau/ausstellungen/aktuell-und-vorschau"},
+  {"placeId":"a74c0b9e-4cc1-5559-8296-5d6b74e4e3e2","city":"berlin","name":"C/O Berlin","url":"https://co-berlin.org/en/program/exhibitions"},
+  {"placeId":"3e13a8d3-cef0-5215-8c35-b750743c7677","city":"berlin","name":"Berlinische Galerie","url":"https://berlinischegalerie.de/en/exhibitions/"},
+  {"placeId":"2c03fa4a-3fb6-54d9-8d24-83dcba9ebe79","city":"vienna","name":"mumok","url":"https://www.mumok.at/en/exhibitions/current"},
+  {"placeId":"b333a700-55b8-5a27-88a2-25a264182df7","city":"vienna","name":"Leopold Museum","url":"https://www.leopoldmuseum.org/en/exhibitions/current"},
+  {"placeId":"972b2242-6685-5f17-8253-6ae85c91ecad","city":"milan","name":"Triennale di Milano","url":"https://triennale.org/en/program/mostre"},
+  {"placeId":"91db22a1-a063-5a05-8990-f3685578f4ea","city":"warsaw","name":"Museum of Modern Art in Warsaw","url":"https://artmuseum.pl/en/program-1"},
+  {"placeId":"0c6f38f3-5feb-5129-880a-93b4866ad847","city":"warsaw","name":"Zachęta National Gallery of Art","url":"https://zacheta.art.pl/en/wystawy"}
+]
