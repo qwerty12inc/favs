@@ -93,7 +93,7 @@ struct Badge: Codable, Hashable {
     }
 }
 
-/// Display name and map icon for a place category ("food", "drinks", "stay", "culture").
+/// Display name and map icon for a place category ("food", "drinks", "stay", "culture", "shop").
 enum PlaceCategory {
     /// Map icon for a place: its kind first (museum), then its category.
     static func icon(for place: Place) -> String {
@@ -106,6 +106,7 @@ enum PlaceCategory {
         case "drinks": "wineglass.fill"
         case "stay": "bed.double.fill"
         case "culture": "book.fill"
+        case "shop": "bag.fill"
         default: "cup.and.saucer.fill"
         }
     }
@@ -116,6 +117,7 @@ enum PlaceCategory {
         case "drinks": "Drinks"
         case "stay": "Stay"
         case "culture": "Culture"
+        case "shop": "Shops"
         default: category.prefix(1).uppercased() + category.dropFirst()
         }
     }

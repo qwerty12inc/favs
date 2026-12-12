@@ -47,7 +47,7 @@ struct ExploreView: View {
     private var categories: [String] {
         let present = Set(cityPlaces.map(\.category))
         guard present.count > 1 else { return [] }
-        let order = ["food", "drinks", "stay", "culture"]
+        let order = ["food", "drinks", "stay", "culture", "shop"]
         return present.sorted { (order.firstIndex(of: $0) ?? 99, $0) < (order.firstIndex(of: $1) ?? 99, $1) }
     }
 
