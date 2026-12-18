@@ -23,9 +23,22 @@ final class CatalogStore {
         return dir.appendingPathComponent("catalog.json")
     }()
 
-    init() {
-        catalog = Self.load(from: cacheURL) ?? Self.loadBundled() ?? .empty
-        if let data = try? Data(contentsOf: exhibitionsCacheURL) { applyExhibitions(data) }
+    /// False until the cached or bundled catalog has been read. Reading it (about 1 MB of JSON) happens
+    /// off the main thread, so the first screen appears at once instead of after the decode.
+    private(set) var isLoaded = false
+
+    /// Reads the cached catalog (or the bundled seed) and cached exhibitions in the background.
+    func loadLocal() async {
+        guard !isLoaded else { return }
+        let cacheURL = cacheURL, exhibitionsCacheURL = exhibitionsCacheURL
+        let (local, feed) = await Task.detached(priority: .userInitiated) {
+            (Self.load(from: cacheURL) ?? Self.loadBundled(),
+             (try? Data(contentsOf: exhibitionsCacheURL)).flatMap(Self.decodeExhibitions))
+        }.value
+        // A fresher catalog from the network may have arrived meanwhile: keep the newest.
+        if let local, local.version >= catalog.version { catalog = local }
+        if let feed, exhibitionsByPlace.isEmpty { exhibitionsByPlace = Dictionary(grouping: feed.exhibitions, by: \.placeId) }
+        isLoaded = true
     }
 
     var cities: [City] { catalog.cities }
@@ -63,18 +76,18 @@ final class CatalogStore {
         request.timeoutInterval = 15
         guard let (data, response) = try? await URLSession.shared.data(for: request),
               (response as? HTTPURLResponse)?.statusCode == 200,
-              applyExhibitions(data) else { return }
+              let feed = await Task.detached(operation: { Self.decodeExhibitions(data) }).value
+        else { return }
+        exhibitionsByPlace = Dictionary(grouping: feed.exhibitions, by: \.placeId)
         try? data.write(to: exhibitionsCacheURL, options: .atomic)
     }
 
-    @discardableResult
-    private func applyExhibitions(_ data: Data) -> Bool {
-        guard let feed = try? JSONDecoder().decode(ExhibitionFeed.self, from: data) else { return false }
-        exhibitionsByPlace = Dictionary(grouping: feed.exhibitions, by: \.placeId)
-        return true
+    private nonisolated static func decodeExhibitions(_ data: Data) -> ExhibitionFeed? {
+        try? JSONDecoder().decode(ExhibitionFeed.self, from: data)
     }
 
     func refresh() async {
+        await loadLocal()
         Task { await refreshExhibitions() }
         guard !isRefreshing else { return }
         isRefreshing = true
@@ -85,7 +98,7 @@ final class CatalogStore {
             request.timeoutInterval = 15
             let (data, response) = try await URLSession.shared.data(for: request)
             guard (response as? HTTPURLResponse)?.statusCode == 200 else { return }
-            let fresh = try JSONDecoder().decode(Catalog.self, from: data)
+            let fresh = try await Task.detached { try JSONDecoder().decode(Catalog.self, from: data) }.value
             guard fresh.version >= catalog.version, !fresh.places.isEmpty else { return }
             catalog = fresh
             try? data.write(to: cacheURL, options: .atomic)
@@ -94,12 +107,12 @@ final class CatalogStore {
         }
     }
 
-    private static func loadBundled() -> Catalog? {
+    private nonisolated static func loadBundled() -> Catalog? {
         guard let url = Bundle.main.url(forResource: "catalog", withExtension: "json") else { return nil }
         return load(from: url)
     }
 
-    private static func load(from url: URL) -> Catalog? {
+    private nonisolated static func load(from url: URL) -> Catalog? {
         guard let data = try? Data(contentsOf: url) else { return nil }
         return try? JSONDecoder().decode(Catalog.self, from: data)
     }

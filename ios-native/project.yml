@@ -48,6 +48,11 @@ targets:
           # favs://l?… from the shared-list web page ("Open in Favs").
           - CFBundleURLSchemes:
               - favs
+        # Launch screen: the logo on the brand cream, so launch never looks like a blank (black in dark mode) screen.
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+          UIImageName: LaunchLogo
+          UIImageRespectsSafeAreaInsets: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: website.favs.app
@@ -59,7 +64,6 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: Favs
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.travel
-        INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Favs uses your location to show places near you."

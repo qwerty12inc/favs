@@ -13,6 +13,8 @@ struct ExploreView: View {
     @State private var region: MKCoordinateRegion?
     /// The user's position opens their city once per launch; after that the map decides.
     @State private var openedAtUserLocation = false
+    /// The map has been put on a city after the catalog loaded.
+    @State private var placedMap = false
     @State private var category: String?
     @State private var label: String?
     @State private var showMap = true
@@ -110,7 +112,7 @@ struct ExploreView: View {
                         .padding(.horizontal, 14).padding(.vertical, 8)
                         .background(Capsule().fill(.regularMaterial))
                 }
-                if catalog.cities.isEmpty {
+                if catalog.isLoaded && catalog.cities.isEmpty {
                     ContentUnavailableView("No places yet", systemImage: "cup.and.saucer",
                                            description: Text("Check your connection and try again."))
                 }
@@ -119,13 +121,11 @@ struct ExploreView: View {
             .onChange(of: jumpCityID) { handleJump() }
             .onChange(of: category) { label = nil }
             .onChange(of: location.location) { openUserCity() }
-            .onChange(of: catalog.cities.count) { openUserCity() }
+            .onChange(of: catalog.cities.count) { placeMap() }
             .onAppear {
                 location.request()
-                if !handleJump() {
-                    recenter()
-                    openUserCity()
-                }
+                placedMap = false
+                placeMap()
             }
         }
     }
@@ -246,6 +246,17 @@ struct ExploreView: View {
 
     /// Flies to the city picked in About, if any. Returns whether it did.
     @discardableResult
+    /// Puts the map on a city once the catalog is there (it is read in the background at launch).
+    private func placeMap() {
+        guard !catalog.cities.isEmpty else { return }
+        if !placedMap {
+            placedMap = true
+            if handleJump() { return }
+            recenter()
+        }
+        openUserCity()
+    }
+
     private func handleJump() -> Bool {
         guard !jumpCityID.isEmpty, let c = catalog.city(id: jumpCityID) else { return false }
         jumpCityID = ""
