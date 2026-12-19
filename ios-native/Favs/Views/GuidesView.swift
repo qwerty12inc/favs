@@ -14,6 +14,7 @@ struct GuidesView: View {
                 }
                 .padding()
             }
+            .background(Color.favsCanvas)
             .navigationTitle("Guides")
             .navigationDestination(for: Guide.self) { GuideDetailView(guide: $0) }
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0) }
@@ -27,25 +28,27 @@ struct GuidesView: View {
     }
 }
 
+/// Wise-like cover: the guide title in huge caps on a bright color (design system v0.1).
 struct GuideCard: View {
     let guide: Guide
     let city: City?
     var body: some View {
-        ZStack(alignment: .bottomLeading) {
-            RemoteImage(url: guide.coverURL ?? city?.imageURL)
-                .frame(height: 200)
-                .clipped()
-            LinearGradient(colors: [.clear, .black.opacity(0.7)], startPoint: .center, endPoint: .bottom)
-            VStack(alignment: .leading, spacing: 4) {
-                Text(guide.title).font(.title2.bold())
-                if let sub = guide.subtitle { Text(sub).font(.subheadline) }
-            }
-            .foregroundStyle(.white)
-            .padding()
-        }
-        .frame(height: 200)
-        .clipShape(RoundedRectangle(cornerRadius: 16))
+        GuideCover(title: guide.title, kicker: kicker, meta: "\(guide.placeIDs.count) places",
+                   tone: GuideCover.tone(for: guide.id))
     }
+
+    private var kicker: String? {
+        [guide.startDate.map { dates($0) }, city?.name].compactMap { $0 }.joined(separator: " · ").nilIfEmpty
+    }
+
+    private func dates(_ start: String) -> String {
+        guard let end = guide.endDate, end != start else { return start }
+        return "\(start) – \(end)"
+    }
+}
+
+private extension String {
+    var nilIfEmpty: String? { isEmpty ? nil : self }
 }
 
 struct GuideDetailView: View {
@@ -64,6 +67,7 @@ struct GuideDetailView: View {
                 }
             }
         }
+        .favsCanvasBackground()
         .navigationTitle(guide.title)
     }
 }

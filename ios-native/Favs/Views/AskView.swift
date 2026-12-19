@@ -46,6 +46,7 @@ struct AskView: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .safeAreaInset(edge: .bottom) { inputBar }
+            .background(Color.favsCanvas)
             .navigationTitle("Ask Favs")
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0) }

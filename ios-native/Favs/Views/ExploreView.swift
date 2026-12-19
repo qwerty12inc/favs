@@ -60,19 +60,14 @@ struct ExploreView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 0) {
-                let categories = categories
-                if !categories.isEmpty {
-                    FilterBar(filters: categories, title: PlaceCategory.title, selected: $category)
-                }
-                let labels = labels
-                if !labels.isEmpty {
-                    FilterBar(filters: labels, selected: $label)
-                }
+            Group {
                 if showMap {
-                    map
+                    // Chips float over the map on glass; the map runs under them.
+                    map.safeAreaInset(edge: .top, spacing: 0) { filters(onGlass: true) }
                 } else {
-                    PlaceList(places: places)
+                    PlaceList(places: places).safeAreaInset(edge: .top, spacing: 0) {
+                        filters(onGlass: false).background(Color.favsCanvas)
+                    }
                 }
             }
             .navigationTitle(titleCity?.name ?? "Favs")
@@ -108,7 +103,7 @@ struct ExploreView: View {
                     Text("Zoom in to see places")
                         .font(.subheadline.weight(.medium))
                         .padding(.horizontal, 14).padding(.vertical, 8)
-                        .background(Capsule().fill(.regularMaterial))
+                        .favsGlass()
                 }
                 if catalog.cities.isEmpty {
                     ContentUnavailableView("No places yet", systemImage: "cup.and.saucer",
@@ -125,6 +120,21 @@ struct ExploreView: View {
                 if !handleJump() {
                     recenter()
                     openUserCity()
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private func filters(onGlass: Bool) -> some View {
+        let categories = categories, labels = labels
+        if !categories.isEmpty || !labels.isEmpty {
+            VStack(spacing: 0) {
+                if !categories.isEmpty {
+                    FilterBar(filters: categories, title: PlaceCategory.title, dot: PlaceCategory.color,
+                              onGlass: onGlass, selected: $category)
+                }
+                if !labels.isEmpty {
+                    FilterBar(filters: labels, onGlass: onGlass, selected: $label)
                 }
             }
         }
@@ -190,18 +200,21 @@ struct ExploreView: View {
                            coordinate: group.center) {
                     Button { open(group) } label: {
                         if group.places.count == 1 {
+                            let color = PlaceCategory.color(group.places[0].category)
                             Image(systemName: PlaceCategory.icon(for: group.places[0]))
-                                .font(.title2)
-                                .foregroundStyle(.white, Color.accentColor)
-                                .padding(6)
-                                .background(Circle().fill(Color.accentColor))
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(.white)
+                                .frame(width: 34, height: 34)
+                                .background(Circle().fill(color))
+                                .overlay(Circle().stroke(.white, lineWidth: 2.5))
+                                .shadow(color: .black.opacity(0.15), radius: 3, y: 2)
                         } else {
                             Text("\(group.places.count)")
                                 .font(.headline.monospacedDigit())
-                                .foregroundStyle(.white)
                                 .frame(minWidth: 40, minHeight: 40)
-                                .background(Circle().fill(Color.accentColor))
-                                .overlay(Circle().stroke(.white, lineWidth: 2))
+                                .background(Circle().fill(Color.favsInverse))
+                                .overlay(Circle().stroke(.white, lineWidth: 2.5))
+                                .foregroundStyle(Color.favsTextInverse)
                         }
                     }
                     .buttonStyle(.plain)
@@ -289,30 +302,23 @@ struct ExploreView: View {
 struct FilterBar: View {
     let filters: [String]
     var title: (String) -> String = { $0.prefix(1).uppercased() + $0.dropFirst() }
+    /// Category dot color, if the filters are categories.
+    var dot: ((String) -> Color)?
+    /// Chips over the map get a glass background.
+    var onGlass = false
     @Binding var selected: String?
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                chip("All", isOn: selected == nil) { selected = nil }
+                FavsChip(title: "All", isOn: selected == nil, onGlass: onGlass) { selected = nil }
                 ForEach(filters, id: \.self) { f in
-                    chip(title(f), isOn: selected == f) { selected = f }
+                    FavsChip(title: title(f), dot: dot?(f), isOn: selected == f, onGlass: onGlass) { selected = f }
                 }
             }
             .padding(.horizontal)
-            .padding(.vertical, 8)
+            .padding(.vertical, 6)
         }
-    }
-
-    private func chip(_ title: String, isOn: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Text(title)
-                .font(.subheadline.weight(.medium))
-                .padding(.horizontal, 14).padding(.vertical, 7)
-                .background(Capsule().fill(isOn ? Color.accentColor : Color(.secondarySystemBackground)))
-                .foregroundStyle(isOn ? .white : .primary)
-        }
-        .buttonStyle(.plain)
     }
 }
 
