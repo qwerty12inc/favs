@@ -22,15 +22,6 @@ struct PlaceDetailView: View {
                         }
                     }
                     Text(place.name).font(.title.bold()).foregroundStyle(Color.favsTextPrimary)
-                    if let rating = place.ratingText {
-                        HStack(alignment: .firstTextBaseline, spacing: 4) {
-                            Image(systemName: "star.fill").font(.footnote).foregroundStyle(Color.favsAccent)
-                            Text(rating).font(.subheadline.weight(.semibold)).foregroundStyle(Color.favsTextPrimary)
-                            Text([place.ratingCountText, "Google Maps"].compactMap { $0 }.joined(separator: " · "))
-                                .font(.subheadline).foregroundStyle(Color.favsTextSecondary)
-                        }
-                        .accessibilityElement(children: .combine)
-                    }
                     let subtitle = [place.kindTitle].compactMap { $0 } + (place.cuisines ?? []) + place.labels
                     if !subtitle.isEmpty {
                         HStack(alignment: .firstTextBaseline, spacing: 6) {

@@ -53,11 +53,10 @@ struct PlaceRow: View {
         .padding(.vertical, 4)
     }
 
-    /// Rating, kind or first labels, then distance: "★ 4.7 · Specialty coffee · 350 m".
+    /// Kind or first labels, then distance: "Specialty coffee · 350 m".
     private var meta: String {
         let what = place.kindTitle ?? place.labels.prefix(2).joined(separator: " · ")
-        return [place.ratingText.map { "★ \($0)" }, what, distanceText]
-            .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
+        return [what, distanceText].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
     }
 
     private var distanceText: String? {

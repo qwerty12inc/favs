@@ -32,7 +32,7 @@ final class CatalogStore {
         guard !isLoaded else { return }
         let cacheURL = cacheURL, exhibitionsCacheURL = exhibitionsCacheURL
         let (local, feed) = await Task.detached(priority: .userInitiated) {
-            ((Self.load(from: cacheURL) ?? Self.loadBundled()).map(Self.withRatings),
+            (Self.load(from: cacheURL) ?? Self.loadBundled(),
              (try? Data(contentsOf: exhibitionsCacheURL)).flatMap(Self.decodeExhibitions))
         }.value
         // A fresher catalog from the network may have arrived meanwhile: keep the newest.
@@ -117,33 +117,11 @@ final class CatalogStore {
             guard (response as? HTTPURLResponse)?.statusCode == 200 else { return }
             let fresh = try await Task.detached { try JSONDecoder().decode(Catalog.self, from: data) }.value
             guard fresh.version >= catalog.version, !fresh.places.isEmpty else { return }
-            catalog = Self.withRatings(fresh)
+            catalog = fresh
             try? data.write(to: cacheURL, options: .atomic)
         } catch {
             // Offline or not published yet: keep what we have.
         }
-    }
-
-    /// Google ratings bundled in `ratings.json` (place id → rating), for places the catalog gives none.
-    /// Lets the app show ratings before the published catalog carries them.
-    private nonisolated static let bundledRatings: [String: BundledRating] = {
-        guard let url = Bundle.main.url(forResource: "ratings", withExtension: "json"),
-              let data = try? Data(contentsOf: url),
-              let file = try? JSONDecoder().decode(RatingsFile.self, from: data) else { return [:] }
-        return file.ratings
-    }()
-
-    private struct RatingsFile: Decodable { var ratings: [String: BundledRating] }
-    private struct BundledRating: Decodable { var rating: Double; var ratingCount: Int? }
-
-    private nonisolated static func withRatings(_ catalog: Catalog) -> Catalog {
-        var catalog = catalog
-        for i in catalog.places.indices where catalog.places[i].rating == nil {
-            guard let r = bundledRatings[catalog.places[i].id] else { continue }
-            catalog.places[i].rating = r.rating
-            catalog.places[i].ratingCount = r.ratingCount
-        }
-        return catalog
     }
 
     private nonisolated static func loadBundled() -> Catalog? {
