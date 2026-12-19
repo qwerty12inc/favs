@@ -1,0 +1,42 @@
+# Once a day reads the latest posts of the places' Instagram accounts and updates gs://favs-85f44-events/instagram.json.
+# GitHub runs a schedule only from the default branch, so this file has to be there to run by itself.
+name: Instagram
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Read at most this many accounts (empty: all that fit in the run)"
+        required: false
+concurrency: instagram
+permissions:
+  contents: read
+  id-token: write # short-lived Google access without a stored key
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    defaults:
+      run:
+        working-directory: ios-native/scripts/instagram
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: exhibitions-bot@favs-85f44.iam.gserviceaccount.com
+      - run: node update-instagram.mjs ${{ inputs.limit && format('--limit {0}', inputs.limit) || '' }}
+        env:
+          FAVS_META_TOKEN: ${{ secrets.FAVS_META_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: instagram-broken
+          path: ios-native/scripts/instagram/instagram-broken.csv
+          if-no-files-found: ignore
