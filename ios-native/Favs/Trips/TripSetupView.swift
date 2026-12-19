@@ -54,8 +54,8 @@ struct TripSetupView: View {
     private var form: some View {
         Form {
             if cities.isEmpty {
-                ContentUnavailableView("Save some places first", systemImage: "heart",
-                                       description: Text("Tap the heart on places you'd like to visit, then plan the trip here."))
+                ContentUnavailableView("Save some places first", systemImage: "bookmark",
+                                       description: Text("Tap the bookmark on places you'd like to visit, then plan the trip here."))
             } else {
                 Section {
                     Picker("City", selection: Binding(get: { cityID }, set: selectCity)) {

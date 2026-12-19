@@ -53,6 +53,7 @@ struct SavedView: View {
                 }
             }
             .listStyle(.plain)
+            .favsCanvasBackground()
             .navigationTitle("Saved")
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0) }
             .navigationDestination(for: TripRoute.self) { TripView(tripID: $0.id) }
@@ -68,8 +69,8 @@ struct SavedView: View {
             }
             .overlay {
                 if places.isEmpty && trips.trips.isEmpty {
-                    ContentUnavailableView("Nothing saved yet", systemImage: "heart",
-                                           description: Text("Tap the heart on a place to keep it here. Then plan a trip with your saved places."))
+                    ContentUnavailableView("Nothing saved yet", systemImage: "bookmark",
+                                           description: Text("Tap the bookmark on a place to keep it here. Then plan a trip with your saved places."))
                 }
             }
         }
@@ -82,10 +83,16 @@ private struct TripRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: "suitcase.fill")
-                .font(.title3).foregroundStyle(Color.accentColor)
-                .frame(width: 44, height: 44)
-                .background(RoundedRectangle(cornerRadius: 10).fill(Color.accentColor.opacity(0.12)))
+            // Date tile on lime, like the trip card in the design system.
+            VStack(spacing: 0) {
+                Text(trip.date(ofDay: 0)?.formatted(.dateTime.month(.abbreviated)).uppercased() ?? "")
+                    .font(.caption2.weight(.semibold))
+                Text(trip.date(ofDay: 0)?.formatted(.dateTime.day()) ?? "")
+                    .font(.favsDisplay(20))
+            }
+            .foregroundStyle(Color.favsTextOnHighlight)
+            .frame(width: 48, height: 48)
+            .background(Color.favsLime, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
             VStack(alignment: .leading, spacing: 2) {
                 Text(catalog.city(id: trip.cityID)?.name ?? trip.cityID.capitalized).font(.headline)
                 Text(dates).font(.caption).foregroundStyle(.secondary)

@@ -12,29 +12,33 @@ struct PlaceDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 photos
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(place.name).font(.title.bold())
-                    let subtitle = [place.kindTitle].compactMap { $0 } + (place.cuisines ?? []) + place.labels
-                    if !subtitle.isEmpty {
-                        Text(subtitle.joined(separator: " · "))
-                            .font(.subheadline).foregroundStyle(.secondary)
-                    }
+                VStack(alignment: .leading, spacing: 8) {
                     let badges = (place.badges ?? []).filter { !$0.source.isEmpty }
                     if !badges.isEmpty {
                         HStack(spacing: 6) {
-                            ForEach(badges, id: \.self) { b in
-                                Label(b.title, systemImage: "rosette")
-                                    .font(.caption.weight(.medium))
-                                    .padding(.horizontal, 10).padding(.vertical, 5)
-                                    .background(Capsule().fill(Color(.secondarySystemBackground)))
-                            }
+                            ForEach(badges, id: \.self) { FavsBadge(title: $0.title, tone: .sun) }
+                        }
+                    }
+                    Text(place.name).font(.title.bold()).foregroundStyle(Color.favsTextPrimary)
+                    let subtitle = [place.kindTitle].compactMap { $0 } + (place.cuisines ?? []) + place.labels
+                    if !subtitle.isEmpty {
+                        HStack(alignment: .firstTextBaseline, spacing: 6) {
+                            Circle().fill(PlaceCategory.color(place.category)).frame(width: 8, height: 8)
+                            Text(subtitle.joined(separator: " · "))
+                                .font(.subheadline).foregroundStyle(Color.favsTextSecondary)
                         }
                     }
                 }
-                if let text = place.description, !text.isEmpty {
-                    Text(text).font(.body)
-                }
                 actions
+                if let text = place.description, !text.isEmpty {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("WHY GO").font(.caption2.weight(.semibold)).foregroundStyle(Color.favsAccent)
+                        Text(text).font(.callout).foregroundStyle(Color.favsTextPrimary)
+                    }
+                    .padding(Spacing.md)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Color.favsAccentSoft, in: RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
+                }
                 exhibitions
                 if let address = place.address, !address.isEmpty {
                     Label(address, systemImage: "mappin.and.ellipse").font(.subheadline)
@@ -48,6 +52,7 @@ struct PlaceDetailView: View {
             }
             .padding()
         }
+        .background(Color.favsCanvas)
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showsCalendar) {
             AddToCalendarSheet(place: place).ignoresSafeArea()
@@ -55,7 +60,7 @@ struct PlaceDetailView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { favorites.toggle(place) } label: {
-                    Image(systemName: favorites.contains(place) ? "heart.fill" : "heart")
+                    Image(systemName: favorites.contains(place) ? "bookmark.fill" : "bookmark")
                 }
                 .accessibilityLabel(favorites.contains(place) ? "Remove from saved" : "Save")
             }
@@ -104,21 +109,29 @@ struct PlaceDetailView: View {
             }
             .tabViewStyle(.page)
             .frame(height: 260)
-            .clipShape(RoundedRectangle(cornerRadius: 16))
+            .clipShape(RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
         }
     }
 
+    /// Capsule buttons: the route is the main action, the rest are tinted. Scrolls if they don't fit.
     private var actions: some View {
-        HStack(spacing: 10) {
-            ActionButton(title: "Route", icon: "arrow.triangle.turn.up.right.diamond") { openRoute() }
-            ActionButton(title: "Calendar", icon: "calendar.badge.plus") { showsCalendar = true }
-            if let site = place.website {
-                ActionButton(title: "Website", icon: "safari") { openURL(site) }
-            }
-            if let insta = place.instagramURL {
-                ActionButton(title: "Instagram", icon: "camera") { openURL(insta) }
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                Button { openRoute() } label: { Label("Route", systemImage: "arrow.triangle.turn.up.right.diamond.fill") }
+                    .buttonStyle(.favsPrimary)
+                Button { showsCalendar = true } label: { Label("Calendar", systemImage: "calendar.badge.plus") }
+                    .buttonStyle(.favsTinted)
+                if let insta = place.instagramURL {
+                    Button { openURL(insta) } label: { Label("Instagram", systemImage: "camera") }
+                        .buttonStyle(.favsTinted)
+                }
+                if let site = place.website {
+                    Button { openURL(site) } label: { Label("Website", systemImage: "safari") }
+                        .buttonStyle(.favsTinted)
+                }
             }
         }
+        .scrollClipDisabled()
     }
 
     private var shareText: String {
@@ -135,23 +148,5 @@ struct PlaceDetailView: View {
         let item = MKMapItem(placemark: MKPlacemark(coordinate: place.coordinates.clLocation))
         item.name = place.name
         item.openInMaps(launchOptions: [MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeWalking])
-    }
-}
-
-struct ActionButton: View {
-    let title: String
-    let icon: String
-    let action: () -> Void
-    var body: some View {
-        Button(action: action) {
-            VStack(spacing: 4) {
-                Image(systemName: icon).font(.title3)
-                Text(title).font(.caption)
-            }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 10)
-            .background(RoundedRectangle(cornerRadius: 12).fill(Color(.secondarySystemBackground)))
-        }
-        .buttonStyle(.plain)
     }
 }

@@ -42,7 +42,24 @@ final class CatalogStore {
     }
 
     var cities: [City] { catalog.cities }
-    var guides: [Guide] { catalog.guides }
+    var guides: [Guide] { catalog.guides + Self.testGuides }
+
+    /// Sample guides shown only in TestFlight and debug builds, so the Guides tab can be
+    /// tried before real guides are published. App Store builds never load them.
+    static let testGuides: [Guide] = {
+        guard isTestBuild,
+              let url = Bundle.main.url(forResource: "test-guides", withExtension: "json"),
+              let data = try? Data(contentsOf: url) else { return [] }
+        return (try? JSONDecoder().decode([Guide].self, from: data)) ?? []
+    }()
+
+    static var isTestBuild: Bool {
+        #if DEBUG
+        return true
+        #else
+        return Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
+        #endif
+    }
     var allPlaces: [Place] { catalog.places }
 
     func places(in cityID: String) -> [Place] {

@@ -18,6 +18,7 @@ struct ProfileView: View {
                 }
                 AboutSections()
             }
+            .favsCanvasBackground()
             .navigationTitle("Profile")
             .disabled(auth.isWorking)
             .overlay { if auth.isWorking { ProgressView() } }
