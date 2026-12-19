@@ -17,6 +17,8 @@ struct ExploreView: View {
     @State private var placedMap = false
     @State private var category: String?
     @State private var label: String?
+    /// "Open now" chip: only places whose hours say they are open at this moment.
+    @State private var openNow = false
     @State private var showMap = true
     @State private var selected: Place?
     /// Pins that sit on top of each other, opened as a short list.
@@ -42,6 +44,7 @@ struct ExploreView: View {
     private var places: [Place] {
         cityPlaces.filter { p in
             (category == nil || p.category == category) && (label == nil || p.labels.contains(label!))
+                && (!openNow || isOpenNow(p))
         }
     }
 
@@ -131,10 +134,11 @@ struct ExploreView: View {
             VStack(spacing: 0) {
                 if !categories.isEmpty {
                     FilterBar(filters: categories, title: PlaceCategory.title, dot: PlaceCategory.color,
-                              onGlass: onGlass, selected: $category)
+                              onGlass: onGlass, openNow: $openNow, selected: $category)
                 }
                 if !labels.isEmpty {
-                    FilterBar(filters: labels, onGlass: onGlass, selected: $label)
+                    FilterBar(filters: labels, onGlass: onGlass, openNow: categories.isEmpty ? $openNow : nil,
+                              selected: $label)
                 }
             }
         }
@@ -317,11 +321,18 @@ struct FilterBar: View {
     var dot: ((String) -> Color)?
     /// Chips over the map get a glass background.
     var onGlass = false
+    /// When set, an "Open now" chip comes first.
+    var openNow: Binding<Bool>?
     @Binding var selected: String?
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
+                if let openNow {
+                    FavsChip(title: "Open now", dot: .green, isOn: openNow.wrappedValue, onGlass: onGlass) {
+                        openNow.wrappedValue.toggle()
+                    }
+                }
                 FavsChip(title: "All", isOn: selected == nil, onGlass: onGlass) { selected = nil }
                 ForEach(filters, id: \.self) { f in
                     FavsChip(title: title(f), dot: dot?(f), isOn: selected == f, onGlass: onGlass) { selected = f }
@@ -331,6 +342,11 @@ struct FilterBar: View {
             .padding(.vertical, 6)
         }
     }
+}
+
+private func isOpenNow(_ place: Place) -> Bool {
+    if case .open = PlaceMatcher.openState(place.openingHours, at: .now) { return true }
+    return false
 }
 
 /// One pin on the map: a single place or several that would overlap.

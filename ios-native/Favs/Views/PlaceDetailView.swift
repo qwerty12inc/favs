@@ -7,7 +7,8 @@ struct PlaceDetailView: View {
     @Environment(FavoritesStore.self) private var favorites
     @Environment(\.openURL) private var openURL
     @State private var showsCalendar = false
-    @State private var googlePhotos: [GooglePlacePhotos.Photo] = []
+    @State private var google: GooglePlaceDetails.Info?
+    private var googlePhotos: [GooglePlaceDetails.Photo] { google?.photos ?? [] }
     @State private var photoIndex = 0
 
     var body: some View {
@@ -22,6 +23,7 @@ struct PlaceDetailView: View {
                         }
                     }
                     Text(place.name).font(.title.bold()).foregroundStyle(Color.favsTextPrimary)
+                    rating
                     let subtitle = [place.kindTitle].compactMap { $0 } + (place.cuisines ?? []) + place.labels
                     if !subtitle.isEmpty {
                         HStack(alignment: .firstTextBaseline, spacing: 6) {
@@ -56,7 +58,7 @@ struct PlaceDetailView: View {
         }
         .background(Color.favsCanvas)
         .navigationBarTitleDisplayMode(.inline)
-        .task(id: place.id) { await loadGooglePhotos() }
+        .task(id: place.id) { await loadGoogle() }
         .sheet(isPresented: $showsCalendar) {
             AddToCalendarSheet(place: place).ignoresSafeArea()
         }
@@ -106,7 +108,7 @@ struct PlaceDetailView: View {
         let urls = place.photos ?? []
         if !urls.isEmpty {
             VStack(alignment: .leading, spacing: 4) {
-                gallery(urls.map { ($0, nil as GooglePlacePhotos.Photo?) })
+                gallery(urls.map { ($0, nil as GooglePlaceDetails.Photo?) })
                 if let credit = place.photoCredit, !credit.isEmpty {
                     Text("Photo: \(credit)").font(.caption2).foregroundStyle(.secondary).lineLimit(2)
                 }
@@ -119,7 +121,7 @@ struct PlaceDetailView: View {
         }
     }
 
-    private func gallery(_ items: [(URL, GooglePlacePhotos.Photo?)]) -> some View {
+    private func gallery(_ items: [(URL, GooglePlaceDetails.Photo?)]) -> some View {
         TabView(selection: $photoIndex) {
             ForEach(Array(items.enumerated()), id: \.offset) { i, item in
                 RemoteImage(url: item.0).tag(i)
@@ -147,10 +149,30 @@ struct PlaceDetailView: View {
         .font(.caption2).foregroundStyle(.secondary).lineLimit(1)
     }
 
-    private func loadGooglePhotos() async {
-        guard (place.photos ?? []).isEmpty, let id = place.googlePlaceId, !id.isEmpty,
-              GooglePlacePhotos.isAvailable else { return }
-        googlePhotos = await GooglePlacePhotos.photos(for: id)
+    private func loadGoogle() async {
+        guard let id = place.googlePlaceId, !id.isEmpty, GooglePlaceDetails.isAvailable else { return }
+        google = await GooglePlaceDetails.info(for: id, withPhotos: (place.photos ?? []).isEmpty)
+    }
+
+    /// "★ 4,7 (1 284) · Google Maps", live from Google; tapping opens the place on Google Maps.
+    @ViewBuilder private var rating: some View {
+        if let value = google?.rating {
+            let label = HStack(spacing: 4) {
+                Image(systemName: "star.fill").foregroundStyle(Color.favsSun)
+                Text(value.formatted(.number.precision(.fractionLength(1)))).fontWeight(.semibold)
+                    .foregroundStyle(Color.favsTextPrimary)
+                if let count = google?.ratingCount {
+                    Text("(\(count.formatted(.number)))")
+                }
+                Text("· Google Maps")
+            }
+            .font(.subheadline).foregroundStyle(Color.favsTextSecondary)
+            if let url = google?.mapsURL {
+                Link(destination: url) { label }.accessibilityLabel("Google rating \(value), open in Google Maps")
+            } else {
+                label
+            }
+        }
     }
 
     /// Capsule buttons: the route is the main action, the rest are tinted. Scrolls if they don't fit.
@@ -159,6 +181,10 @@ struct PlaceDetailView: View {
             HStack(spacing: 8) {
                 Button { openRoute() } label: { Label("Route", systemImage: "arrow.triangle.turn.up.right.diamond.fill") }
                     .buttonStyle(.favsPrimary)
+                if let tel = google?.phoneURL {
+                    Button { openURL(tel) } label: { Label("Call", systemImage: "phone.fill") }
+                        .buttonStyle(.favsTinted)
+                }
                 Button { showsCalendar = true } label: { Label("Calendar", systemImage: "calendar.badge.plus") }
                     .buttonStyle(.favsTinted)
                 if let insta = place.instagramURL {
