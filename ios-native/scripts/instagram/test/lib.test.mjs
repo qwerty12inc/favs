@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { accounts, handle, merge, posts, queue } from "../lib.mjs";
+import { accounts, handle, kindByWords, merge, posts, queue } from "../lib.mjs";
 
 const NOW = Date.parse("2026-12-19T12:00:00Z");
 const m = (o) => ({ id: "1", permalink: "https://www.instagram.com/p/x/", timestamp: "2026-12-18T10:00:00+0000", media_type: "IMAGE", media_url: "https://cdn/x.jpg", caption: "Hi", ...o });
@@ -35,4 +35,11 @@ test("merge keeps unread accounts until their posts age out and drops accounts l
 test("queue: never read first, then the longest unread", () => {
   const list = [{ username: "a" }, { username: "b" }, { username: "c" }];
   assert.deepEqual(queue(list, { checked: { a: "2026-12-18", b: "2026-12-01" } }).map((x) => x.username), ["c", "b", "a"]);
+});
+test("news words in several languages", () => {
+  assert.equal(kindByWords("Hier eine kurze Übersicht zu unseren Öffnungszeiten an den Feiertagen"), "hours");
+  assert.equal(kindByWords("Na Vánoce zavíráme kavárnu a budeme se na vás zase těšit"), "closed");
+  assert.equal(kindByWords("Cupping this Saturday at 11"), "event");
+  assert.equal(kindByWords("Meet our new seasonal Ginger Pumpkin Soup"), "new");
+  assert.equal(kindByWords("A cup for the road"), null);
 });

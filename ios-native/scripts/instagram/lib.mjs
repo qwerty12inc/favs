@@ -60,3 +60,18 @@ export function queue(list, previous) {
   const at = previous?.checked || {};
   return [...list].sort((a, b) => (at[a.username] || "").localeCompare(at[b.username] || ""));
 }
+
+// Posts that are news for a visitor: changed hours, closing or moving, an event, something new.
+// Words in the main languages of the catalog's cities; a caption without them may still be asked of the model.
+export const KINDS = ["hours", "closed", "event", "new"];
+const WORDS = {
+  hours: /opening hours|holiday hours|open(ing)? (on|from|until)|we('| a)re open|horaires|ouvert(s)? (le|les|du)|öffnungszeiten|geöffnet|horario|abierto|orari|aperti|otevírací doba|otevřeno|godziny otwarcia|otwarte|nyitvatartás|nyitva|program de lucru|deschis|çalışma saatleri|açığız|години роботи|працюємо/i,
+  closed: /\bclosed\b|closing (for|on|down)|we('| a)re closing|last day|moving to|new address|fermé|fermeture|déménage|geschlossen|schließen|umzug|cerrado|cerramos|nos mudamos|chiuso|chiusi|trasloc|zavřeno|zavíráme|stěhujeme|zamknięte|nieczynne|przeprowadz|zárva|bezárunk|költözünk|închis|ne mutăm|kapalı|taşınıyoruz|зачинено|не працюємо|переїжджаємо/i,
+  event: /\bevent\b|tonight|this (friday|saturday|sunday|weekend)|workshop|tasting|cupping|live music|\bdj\b|pop[- ]?up|vernissage|soirée|atelier|dégustation|veranstaltung|verkostung|evento|taller|degustación|degustazione|serata|akce|ochutnávka|wydarzenie|degustacja|esemény|kóstoló|eveniment|degustare|etkinlik|tadım|подія|дегустація/i,
+  new: /\bnew (menu|season|seasonal|blend|coffee|dish|drink|location|shop|spot|opening)|now open|grand opening|just opened|launch|nouveau|nouvelle|nouveauté|ouverture|neu(e|er|es)? |neueröffnung|nuevo|nueva|novedad|apertura|nuovo|nuova|novità|nové|novinka|otevíráme|nowy|nowe|nowość|otwieramy|új |újdonság|megnyitottunk|nou |noua|yeni|açıldı|новий|нове|новинка|відкрилися/i,
+};
+export function kindByWords(caption) {
+  const c = caption || "";
+  for (const k of ["closed", "hours", "event", "new"]) if (WORDS[k].test(c)) return k;
+  return null;
+}
