@@ -56,6 +56,22 @@ struct Place: Codable, Identifiable, Hashable {
     var badges: [Badge]?
     /// 1 (cheap) to 4 (expensive). Optional.
     var priceLevel: Int?
+    /// Average Google Maps rating (1–5) and the number of reviews behind it. Optional.
+    var rating: Double?
+    var ratingCount: Int?
+
+    /// "4.7", or nothing when there is no rating.
+    var ratingText: String? {
+        guard let rating, rating > 0 else { return nil }
+        return rating.formatted(.number.precision(.fractionLength(1)))
+    }
+
+    /// "1.2K reviews", or nothing.
+    var ratingCountText: String? {
+        guard let ratingCount, ratingCount > 0 else { return nil }
+        let n = ratingCount.formatted(.number.notation(.compactName))
+        return ratingCount == 1 ? "1 review" : "\(n) reviews"
+    }
 
     /// `kind` as a reader sees it: "coffee_shop" → "Coffee shop"; nothing for "other".
     var kindTitle: String? {

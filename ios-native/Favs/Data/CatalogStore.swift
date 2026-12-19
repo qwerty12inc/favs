@@ -24,7 +24,7 @@ final class CatalogStore {
     }()
 
     init() {
-        catalog = Self.load(from: cacheURL) ?? Self.loadBundled() ?? .empty
+        catalog = Self.withRatings(Self.load(from: cacheURL) ?? Self.loadBundled() ?? .empty)
         if let data = try? Data(contentsOf: exhibitionsCacheURL) { applyExhibitions(data) }
     }
 
@@ -104,11 +104,33 @@ final class CatalogStore {
             guard (response as? HTTPURLResponse)?.statusCode == 200 else { return }
             let fresh = try JSONDecoder().decode(Catalog.self, from: data)
             guard fresh.version >= catalog.version, !fresh.places.isEmpty else { return }
-            catalog = fresh
+            catalog = Self.withRatings(fresh)
             try? data.write(to: cacheURL, options: .atomic)
         } catch {
             // Offline or not published yet: keep what we have.
         }
+    }
+
+    /// Google ratings bundled in `ratings.json` (place id → rating), for places the catalog gives none.
+    /// Lets the app show ratings before the published catalog carries them.
+    private static let bundledRatings: [String: BundledRating] = {
+        guard let url = Bundle.main.url(forResource: "ratings", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let file = try? JSONDecoder().decode(RatingsFile.self, from: data) else { return [:] }
+        return file.ratings
+    }()
+
+    private struct RatingsFile: Decodable { var ratings: [String: BundledRating] }
+    private struct BundledRating: Decodable { var rating: Double; var ratingCount: Int? }
+
+    private static func withRatings(_ catalog: Catalog) -> Catalog {
+        var catalog = catalog
+        for i in catalog.places.indices where catalog.places[i].rating == nil {
+            guard let r = bundledRatings[catalog.places[i].id] else { continue }
+            catalog.places[i].rating = r.rating
+            catalog.places[i].ratingCount = r.ratingCount
+        }
+        return catalog
     }
 
     private static func loadBundled() -> Catalog? {
