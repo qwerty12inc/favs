@@ -49,6 +49,11 @@ struct Place: Codable, Identifiable, Hashable {
     var googleMapsURL: URL?
     var openingHours: [String]?
     var photos: [URL]?
+    /// Where `photos` came from ("website", "wikimedia") and the credit to show under them ("author, licence").
+    var photoSource: String?
+    var photoCredit: String?
+    /// Google place id: used for live Google photos when the place has none of its own.
+    var googlePlaceId: String?
     /// Finer type inside the category, e.g. "wine bar", "bookshop", "coffee_shop".
     var kind: String?
     /// Cuisines, e.g. "italian", "uzbek". Optional.

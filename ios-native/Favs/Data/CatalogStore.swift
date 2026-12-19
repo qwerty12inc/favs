@@ -23,9 +23,22 @@ final class CatalogStore {
         return dir.appendingPathComponent("catalog.json")
     }()
 
-    init() {
-        catalog = Self.withRatings(Self.load(from: cacheURL) ?? Self.loadBundled() ?? .empty)
-        if let data = try? Data(contentsOf: exhibitionsCacheURL) { applyExhibitions(data) }
+    /// False until the cached or bundled catalog has been read. Reading it (about 1 MB of JSON) happens
+    /// off the main thread, so the first screen appears at once instead of after the decode.
+    private(set) var isLoaded = false
+
+    /// Reads the cached catalog (or the bundled seed) and cached exhibitions in the background.
+    func loadLocal() async {
+        guard !isLoaded else { return }
+        let cacheURL = cacheURL, exhibitionsCacheURL = exhibitionsCacheURL
+        let (local, feed) = await Task.detached(priority: .userInitiated) {
+            ((Self.load(from: cacheURL) ?? Self.loadBundled()).map(Self.withRatings),
+             (try? Data(contentsOf: exhibitionsCacheURL)).flatMap(Self.decodeExhibitions))
+        }.value
+        // A fresher catalog from the network may have arrived meanwhile: keep the newest.
+        if let local, local.version >= catalog.version { catalog = local }
+        if let feed, exhibitionsByPlace.isEmpty { exhibitionsByPlace = Dictionary(grouping: feed.exhibitions, by: \.placeId) }
+        isLoaded = true
     }
 
     var cities: [City] { catalog.cities }
@@ -80,18 +93,18 @@ final class CatalogStore {
         request.timeoutInterval = 15
         guard let (data, response) = try? await URLSession.shared.data(for: request),
               (response as? HTTPURLResponse)?.statusCode == 200,
-              applyExhibitions(data) else { return }
+              let feed = await Task.detached(operation: { Self.decodeExhibitions(data) }).value
+        else { return }
+        exhibitionsByPlace = Dictionary(grouping: feed.exhibitions, by: \.placeId)
         try? data.write(to: exhibitionsCacheURL, options: .atomic)
     }
 
-    @discardableResult
-    private func applyExhibitions(_ data: Data) -> Bool {
-        guard let feed = try? JSONDecoder().decode(ExhibitionFeed.self, from: data) else { return false }
-        exhibitionsByPlace = Dictionary(grouping: feed.exhibitions, by: \.placeId)
-        return true
+    private nonisolated static func decodeExhibitions(_ data: Data) -> ExhibitionFeed? {
+        try? JSONDecoder().decode(ExhibitionFeed.self, from: data)
     }
 
     func refresh() async {
+        await loadLocal()
         Task { await refreshExhibitions() }
         guard !isRefreshing else { return }
         isRefreshing = true
@@ -102,7 +115,7 @@ final class CatalogStore {
             request.timeoutInterval = 15
             let (data, response) = try await URLSession.shared.data(for: request)
             guard (response as? HTTPURLResponse)?.statusCode == 200 else { return }
-            let fresh = try JSONDecoder().decode(Catalog.self, from: data)
+            let fresh = try await Task.detached { try JSONDecoder().decode(Catalog.self, from: data) }.value
             guard fresh.version >= catalog.version, !fresh.places.isEmpty else { return }
             catalog = Self.withRatings(fresh)
             try? data.write(to: cacheURL, options: .atomic)
@@ -113,7 +126,7 @@ final class CatalogStore {
 
     /// Google ratings bundled in `ratings.json` (place id → rating), for places the catalog gives none.
     /// Lets the app show ratings before the published catalog carries them.
-    private static let bundledRatings: [String: BundledRating] = {
+    private nonisolated static let bundledRatings: [String: BundledRating] = {
         guard let url = Bundle.main.url(forResource: "ratings", withExtension: "json"),
               let data = try? Data(contentsOf: url),
               let file = try? JSONDecoder().decode(RatingsFile.self, from: data) else { return [:] }
@@ -123,7 +136,7 @@ final class CatalogStore {
     private struct RatingsFile: Decodable { var ratings: [String: BundledRating] }
     private struct BundledRating: Decodable { var rating: Double; var ratingCount: Int? }
 
-    private static func withRatings(_ catalog: Catalog) -> Catalog {
+    private nonisolated static func withRatings(_ catalog: Catalog) -> Catalog {
         var catalog = catalog
         for i in catalog.places.indices where catalog.places[i].rating == nil {
             guard let r = bundledRatings[catalog.places[i].id] else { continue }
@@ -133,12 +146,12 @@ final class CatalogStore {
         return catalog
     }
 
-    private static func loadBundled() -> Catalog? {
+    private nonisolated static func loadBundled() -> Catalog? {
         guard let url = Bundle.main.url(forResource: "catalog", withExtension: "json") else { return nil }
         return load(from: url)
     }
 
-    private static func load(from url: URL) -> Catalog? {
+    private nonisolated static func load(from url: URL) -> Catalog? {
         guard let data = try? Data(contentsOf: url) else { return nil }
         return try? JSONDecoder().decode(Catalog.self, from: data)
     }
