@@ -33,41 +33,86 @@ struct GuideCard: View {
     let guide: Guide
     let city: City?
     var body: some View {
-        GuideCover(title: guide.title, kicker: kicker, meta: "\(guide.placeIDs.count) places",
+        GuideCover(title: guide.title, kicker: guide.kicker(city: city), meta: "\(guide.placeIDs.count) places",
                    tone: GuideCover.tone(for: guide.id))
     }
+}
 
-    private var kicker: String? {
-        [guide.startDate.map { dates($0) }, city?.name].compactMap { $0 }.joined(separator: " · ").nilIfEmpty
+extension Guide {
+    /// "20–25 Apr · Milan": dates (if any) and the city name.
+    func kicker(city: City?) -> String? {
+        let parts = [dateRange, city?.name].compactMap { $0 }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
-    private func dates(_ start: String) -> String {
-        guard let end = guide.endDate, end != start else { return start }
-        return "\(start) – \(end)"
+    var dateRange: String? {
+        guard let start = startDate.flatMap(Self.parse) else { return startDate }
+        let end = endDate.flatMap(Self.parse) ?? start
+        if Calendar.current.isDate(start, inSameDayAs: end) {
+            return start.formatted(.dateTime.day().month(.abbreviated))
+        }
+        let sameMonth = Calendar.current.isDate(start, equalTo: end, toGranularity: .month)
+        let from = sameMonth ? start.formatted(.dateTime.day()) : start.formatted(.dateTime.day().month(.abbreviated))
+        return "\(from)–\(end.formatted(.dateTime.day().month(.abbreviated)))"
+    }
+
+    private static func parse(_ s: String) -> Date? {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM-dd"
+        return f.date(from: s)
     }
 }
 
-private extension String {
-    var nilIfEmpty: String? { isEmpty ? nil : self }
-}
-
+/// Guide page per Figma "03 Подборка": big cover, intro text, then numbered places.
 struct GuideDetailView: View {
     let guide: Guide
     @Environment(CatalogStore.self) private var catalog
 
     var body: some View {
-        List {
-            Section {
-                if let sub = guide.subtitle { Text(sub).font(.headline) }
-                if let body = guide.body { Text(body) }
-            }
-            Section("Places") {
-                ForEach(catalog.places(for: guide)) { place in
-                    NavigationLink(value: place) { PlaceRow(place: place) }
+        let places = catalog.places(for: guide)
+        ScrollView {
+            VStack(alignment: .leading, spacing: Spacing.lg) {
+                GuideCover(title: guide.title, kicker: guide.kicker(city: guide.city.flatMap(catalog.city(id:))),
+                           meta: "\(places.count) places", tone: GuideCover.tone(for: guide.id), height: 300)
+
+                if guide.subtitle != nil || guide.body != nil {
+                    VStack(alignment: .leading, spacing: Spacing.sm) {
+                        if let sub = guide.subtitle {
+                            Text(sub).font(.title3.weight(.bold)).foregroundStyle(Color.favsTextPrimary)
+                        }
+                        if let body = guide.body {
+                            Text(body).font(.body).foregroundStyle(Color.favsTextSecondary)
+                        }
+                    }
+                    .padding(.horizontal, Spacing.xs)
+                }
+
+                FavsSectionHeader(title: "Places")
+                VStack(spacing: Spacing.md) {
+                    ForEach(Array(places.enumerated()), id: \.element.id) { index, place in
+                        NavigationLink(value: place) {
+                            HStack(alignment: .center, spacing: Spacing.md) {
+                                Text("\(index + 1)")
+                                    .font(.favsDisplay(17))
+                                    .foregroundStyle(Color.favsTextOnHighlight)
+                                    .frame(width: 32, height: 32)
+                                    .background(Color.favsSun, in: Circle())
+                                PlaceRow(place: place)
+                                Image(systemName: "chevron.right")
+                                    .font(.footnote.weight(.semibold))
+                                    .foregroundStyle(Color.favsTextTertiary)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                    }
                 }
             }
+            .padding()
         }
-        .favsCanvasBackground()
+        .background(Color.favsCanvas)
         .navigationTitle(guide.title)
+        .navigationBarTitleDisplayMode(.inline)
     }
 }

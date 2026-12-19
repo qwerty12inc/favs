@@ -1,0 +1,71 @@
+[
+ {
+  "id": "test-milan-design-week",
+  "title": "Milan Design Week",
+  "subtitle": "Coffee stops between Brera and the Salone",
+  "city": "milan",
+  "startDate": "2027-04-20",
+  "endDate": "2027-04-25",
+  "body": "Test guide. A week of showrooms and long walks: here is where to refuel between Brera, Magenta and the fair. Start early at a roaster, keep the bakery for the afternoon.",
+  "placeIDs": [
+   "bddfcfd3-540c-4a66-8dcb-8adc7baacb11",
+   "0838e065-59d7-4d5c-9d59-871a153d4bd2",
+   "791fa42a-6d51-43d9-9a66-2a0707bc0625",
+   "44ca9f35-5396-4583-b956-9ba95a48711d",
+   "a42fc599-0a42-43d5-882c-bb77abbc78b0",
+   "c22a8874-09a9-4ed9-8ae7-18fae4557824",
+   "9cba978b-9a0d-495f-8998-be01c7e5ef56",
+   "ee514f65-0767-4a0a-88fb-6344f79dfae6"
+  ]
+ },
+ {
+  "id": "test-paris-coffee",
+  "title": "Best coffee in Paris",
+  "subtitle": "Eight cups worth crossing the city for",
+  "city": "paris",
+  "body": "Test guide. Our short list of specialty coffee in Paris, from the classics of the scene to small counters with a 100 Best Coffee Shops badge.",
+  "placeIDs": [
+   "f0a1d581-1697-472f-84c5-072be7df7601",
+   "2cd9c2c0-b117-4a0d-bc9a-2a4bc05ccd52",
+   "0451ab99-c3ca-4b8d-97a4-000211f35b66",
+   "0605e078-2d38-4cc7-aed0-e47e49a62172",
+   "50059ee7-9044-4921-a5de-a8e75c78b833",
+   "51f55b03-22bc-47a5-b088-4314b5158486",
+   "60145817-8f75-46d5-962d-eebad972ca6d",
+   "00b57c3c-46a6-4d17-9e25-65913bbf5d96"
+  ]
+ },
+ {
+  "id": "test-paris-brunch",
+  "title": "Sunday brunch",
+  "subtitle": "Pancakes, eggs and good filter coffee",
+  "city": "paris",
+  "body": "Test guide. Places for a slow weekend breakfast. Come before 10 or expect a queue.",
+  "placeIDs": [
+   "cdbbbe39-1b62-424f-b2ef-4a274252d40f",
+   "e19545ef-e11b-4866-9776-3161774052ea",
+   "154fd8e2-60f6-4d71-ac04-c4fcde68a2bd",
+   "29abdec1-5170-4866-8a35-b34eeffbd77c",
+   "5799d887-ce7d-4b93-9f6d-5084b2e3a8ea",
+   "1a00949c-041e-4112-8949-0adbe094fddb",
+   "c3ce8918-55fb-4567-8e83-9ebea7273e1e"
+  ]
+ },
+ {
+  "id": "test-berlin-coffee",
+  "title": "Berlin roasters",
+  "subtitle": "Where the city's coffee is roasted",
+  "city": "berlin",
+  "startDate": "2027-01-15",
+  "endDate": "2027-01-15",
+  "body": "Test guide. A one-day loop through Berlin roasteries and cafés with their own beans.",
+  "placeIDs": [
+   "0d7b72b2-5b43-4d13-b82e-1aa3ae0f9aca",
+   "0c1b7085-6eae-4814-a993-c6feb3bd629a",
+   "0982df3d-ae23-4910-82bd-c64f50228bb0",
+   "0b59ef03-a2b3-473b-8443-7729ed6dd7cd",
+   "11f1a4fa-1e65-48c6-8211-d8814f19cfba",
+   "1f13c0f5-3152-4c3e-be63-ab90ba6f1a06"
+  ]
+ }
+]
