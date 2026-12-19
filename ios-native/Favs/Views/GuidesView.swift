@@ -32,8 +32,9 @@ struct GuidesView: View {
 struct GuideCard: View {
     let guide: Guide
     let city: City?
+    @Environment(CatalogStore.self) private var catalog
     var body: some View {
-        GuideCover(title: guide.title, kicker: guide.kicker(city: city), meta: "\(guide.placeIDs.count) places",
+        GuideCover(title: guide.title, kicker: guide.kicker(city: city), meta: "\(catalog.places(for: guide).count) places",
                    tone: GuideCover.tone(for: guide.id))
     }
 }
@@ -45,15 +46,22 @@ extension Guide {
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
+    /// "Apr 20", "Apr 20–25" or "Apr 28–May 2".
     var dateRange: String? {
         guard let start = startDate.flatMap(Self.parse) else { return startDate }
         let end = endDate.flatMap(Self.parse) ?? start
-        if Calendar.current.isDate(start, inSameDayAs: end) {
-            return start.formatted(.dateTime.day().month(.abbreviated))
-        }
-        let sameMonth = Calendar.current.isDate(start, equalTo: end, toGranularity: .month)
-        let from = sameMonth ? start.formatted(.dateTime.day()) : start.formatted(.dateTime.day().month(.abbreviated))
-        return "\(from)–\(end.formatted(.dateTime.day().month(.abbreviated)))"
+        let cal = Calendar.current
+        let from = Self.format(start, "MMM d")
+        if cal.isDate(start, inSameDayAs: end) { return from }
+        let sameMonth = cal.isDate(start, equalTo: end, toGranularity: .month)
+        return "\(from)–\(Self.format(end, sameMonth ? "d" : "MMM d"))"
+    }
+
+    private static func format(_ date: Date, _ pattern: String) -> String {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US")
+        f.dateFormat = pattern
+        return f.string(from: date)
     }
 
     private static func parse(_ s: String) -> Date? {
