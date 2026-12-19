@@ -7,6 +7,8 @@ struct PlaceDetailView: View {
     @Environment(FavoritesStore.self) private var favorites
     @Environment(\.openURL) private var openURL
     @State private var showsCalendar = false
+    @State private var googlePhotos: [GooglePlacePhotos.Photo] = []
+    @State private var photoIndex = 0
 
     var body: some View {
         ScrollView {
@@ -54,6 +56,7 @@ struct PlaceDetailView: View {
         }
         .background(Color.favsCanvas)
         .navigationBarTitleDisplayMode(.inline)
+        .task(id: place.id) { await loadGooglePhotos() }
         .sheet(isPresented: $showsCalendar) {
             AddToCalendarSheet(place: place).ignoresSafeArea()
         }
@@ -101,16 +104,53 @@ struct PlaceDetailView: View {
 
     @ViewBuilder private var photos: some View {
         let urls = place.photos ?? []
-        if urls.isEmpty {
-            EmptyView()
-        } else {
-            TabView {
-                ForEach(urls, id: \.self) { RemoteImage(url: $0) }
+        if !urls.isEmpty {
+            VStack(alignment: .leading, spacing: 4) {
+                gallery(urls.map { ($0, nil as GooglePlacePhotos.Photo?) })
+                if let credit = place.photoCredit, !credit.isEmpty {
+                    Text("Photo: \(credit)").font(.caption2).foregroundStyle(.secondary).lineLimit(2)
+                }
             }
-            .tabViewStyle(.page)
-            .frame(height: 260)
-            .clipShape(RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
+        } else if !googlePhotos.isEmpty {
+            VStack(alignment: .leading, spacing: 4) {
+                gallery(googlePhotos.map { ($0.url, $0) })
+                googleAttribution
+            }
         }
+    }
+
+    private func gallery(_ items: [(URL, GooglePlacePhotos.Photo?)]) -> some View {
+        TabView(selection: $photoIndex) {
+            ForEach(Array(items.enumerated()), id: \.offset) { i, item in
+                RemoteImage(url: item.0).tag(i)
+            }
+        }
+        .tabViewStyle(.page)
+        .frame(height: 260)
+        .clipShape(RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
+    }
+
+    /// Google requires the photo's author and Google itself to be credited next to the photo.
+    @ViewBuilder private var googleAttribution: some View {
+        let photo = googlePhotos.indices.contains(photoIndex) ? googlePhotos[photoIndex] : googlePhotos.first
+        HStack(spacing: 4) {
+            if let author = photo?.author {
+                if let url = photo?.authorURL {
+                    Link("Photo: \(author)", destination: url)
+                } else {
+                    Text("Photo: \(author)")
+                }
+                Text("·")
+            }
+            Text("Google")
+        }
+        .font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+    }
+
+    private func loadGooglePhotos() async {
+        guard (place.photos ?? []).isEmpty, let id = place.googlePlaceId, !id.isEmpty,
+              GooglePlacePhotos.isAvailable else { return }
+        googlePhotos = await GooglePlacePhotos.photos(for: id)
     }
 
     /// Capsule buttons: the route is the main action, the rest are tinted. Scrolls if they don't fit.
