@@ -587,6 +587,16 @@
         }
       }
     },
+    "Added to your calendar.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавлено в календарь."
+          }
+        }
+      }
+    },
     "Address": {
       "localizations": {
         "ru": {
@@ -613,6 +623,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Все"
+          }
+        }
+      }
+    },
+    "All %lld": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Все %lld"
           }
         }
       }
@@ -1227,6 +1247,16 @@
         }
       }
     },
+    "Districts": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Районы"
+          }
+        }
+      }
+    },
     "Dog Friendly": {
       "localizations": {
         "ru": {
@@ -1353,6 +1383,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "События, уже добавленные в календарь, там и останутся."
+          }
+        }
+      }
+    },
+    "Favs can't add events: allow calendar access in Settings.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favs не может добавить событие: разрешите доступ к календарю в Настройках."
           }
         }
       }
@@ -2197,6 +2237,16 @@
         }
       }
     },
+    "Places": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Места"
+          }
+        }
+      }
+    },
     "Places · %lld of %lld": {
       "localizations": {
         "ru": {
@@ -2287,6 +2337,16 @@
         }
       }
     },
+    "Ready routes": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готовые маршруты"
+          }
+        }
+      }
+    },
     "Relaxed": {
       "localizations": {
         "ru": {
@@ -2353,6 +2413,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "Маршрут"
+          }
+        }
+      }
+    },
+    "Route for %lld days": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Route for %lld day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Route for %lld days"
+                }
+              }
+            }
+          }
+        },
+        "ru": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Маршрут на %lld день"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Маршрут на %lld дня"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Маршрут на %lld дней"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Маршрут на %lld дня"
+                }
+              }
+            }
           }
         }
       }

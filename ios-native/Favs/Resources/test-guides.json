@@ -23,7 +23,48 @@
         "subtitle": "Кофе между Брерой и Салоном",
         "body": "Тестовый гид. Неделя шоурумов и долгих прогулок: где подзарядиться между Брерой, Мадженту и выставкой. Начните пораньше у обжарщика, пекарню оставьте на после обеда."
       }
-    }
+    },
+    "districts": [
+      "Brera",
+      "Tortona",
+      "Isola",
+      "Porta Venezia",
+      "Rho Fiera"
+    ],
+    "days": [
+      {
+        "title": "Brera and design showrooms",
+        "placeIDs": [
+          "bddfcfd3-540c-4a66-8dcb-8adc7baacb11",
+          "0838e065-59d7-4d5c-9d59-871a153d4bd2",
+          "791fa42a-6d51-43d9-9a66-2a0707bc0625"
+        ],
+        "localized": {
+          "ru": "Брера и дизайн-шоурумы"
+        }
+      },
+      {
+        "title": "Tortona and evening parties",
+        "placeIDs": [
+          "44ca9f35-5396-4583-b956-9ba95a48711d",
+          "a42fc599-0a42-43d5-882c-bb77abbc78b0",
+          "c22a8874-09a9-4ed9-8ae7-18fae4557824"
+        ],
+        "localized": {
+          "ru": "Тортона и вечеринки"
+        }
+      },
+      {
+        "title": "Rho Fiera without queues",
+        "placeIDs": [
+          "9cba978b-9a0d-495f-8998-be01c7e5ef56",
+          "ee514f65-0767-4a0a-88fb-6344f79dfae6"
+        ],
+        "localized": {
+          "ru": "Ро Фиера без очередей"
+        }
+      }
+    ]
   },
   {
     "id": "test-paris-coffee",

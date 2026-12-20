@@ -1,4 +1,5 @@
 import SwiftUI
+import EventKit
 import MapKit
 import CoreLocation
 
@@ -296,6 +297,8 @@ extension Guide {
 /// author, intro, then the places as a numbered list, on a map, or as a walking route.
 struct GuideDetailView: View {
     let guide: Guide
+    /// Dated guides open as an event page (design 02) unless the full list was asked for.
+    var showsEventPage = true
     @Environment(CatalogStore.self) private var catalog
     @Environment(VisitsStore.self) private var visits
     @Environment(\.dismiss) private var dismiss
@@ -308,6 +311,14 @@ struct GuideDetailView: View {
     private var tone: GuideCover.Tone { GuideCover.tone(for: guide.id) }
 
     var body: some View {
+        if showsEventPage && guide.startDate != nil {
+            EventDetailView(guide: guide)
+        } else {
+            listPage
+        }
+    }
+
+    private var listPage: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 hero
@@ -491,3 +502,235 @@ struct GuideDetailView: View {
         return c.url
     }
 }
+
+/// Event page per Figma "02 Событие": lime hero with dates, title and the map walker, a ready
+/// N-day trip and an all-day calendar event, the event's districts, day routes and its places.
+struct EventDetailView: View {
+    let guide: Guide
+    @Environment(CatalogStore.self) private var catalog
+    @Environment(VisitsStore.self) private var visits
+    @Environment(TripsStore.self) private var trips
+    @Environment(PreferencesStore.self) private var preferences
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var trip: TripRoute?
+    @State private var calendarResult: String?
+
+    private var places: [Place] { catalog.places(for: guide) }
+    private var tone: GuideCover.Tone { .lime }
+
+    private var start: Date? { guide.startDate.flatMap(Self.parse) }
+    private var end: Date? { guide.endDate.flatMap(Self.parse) ?? start }
+    /// Days of the event, 1–7 (a trip can't be longer).
+    private var dayCount: Int {
+        guard let start, let end else { return 1 }
+        let days = (Calendar.current.dateComponents([.day], from: start, to: end).day ?? 0) + 1
+        return min(max(days, 1), 7)
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Spacing.lg) {
+                hero
+                actions
+                if let districts = guide.districts, !districts.isEmpty { districtsSection(districts) }
+                if let days = guide.days, !days.isEmpty { routesSection(days) }
+                placesSection
+            }
+            .padding(.bottom, 120)
+        }
+        .background(Color.favsCanvas)
+        .ignoresSafeArea(edges: .top)
+        .toolbar(.hidden, for: .navigationBar)
+        .overlay(alignment: .top) { navButtons }
+        .sheet(item: $trip) { route in
+            NavigationStack { TripView(tripID: route.id) }
+        }
+        .alert(calendarResult ?? "", isPresented: .init(get: { calendarResult != nil }, set: { if !$0 { calendarResult = nil } })) {
+            Button("OK", role: .cancel) {}
+        }
+    }
+
+    private var hero: some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            if let kicker = guide.kicker(city: guide.city.flatMap(catalog.city(id:))) {
+                Text(kicker.uppercased()).font(.caption2.weight(.semibold))
+            }
+            Text(guide.title.uppercased())
+                .font(.favsDisplay(56))
+                .lineSpacing(-6)
+                .minimumScaleFactor(0.5)
+                .lineLimit(4)
+                .accessibilityAddTraits(.isHeader)
+            if let text = guide.subtitle ?? guide.body {
+                Text(text).font(.callout).frame(maxWidth: 225, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .foregroundStyle(tone.foreground)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, Spacing.lg)
+        .padding(.top, 116)
+        .padding(.bottom, 28)
+        .background(alignment: .bottomTrailing) {
+            Image("MapWalker").resizable().scaledToFit().frame(height: 228)
+                .padding(.trailing, 4).padding(.bottom, 24)
+                .accessibilityHidden(true)
+        }
+        .background(tone.background, in: UnevenRoundedRectangle(bottomLeadingRadius: 40, bottomTrailingRadius: 40, style: .continuous))
+    }
+
+    private var navButtons: some View {
+        HStack {
+            FavsIconButton(systemImage: "chevron.left", label: "Back") { dismiss() }
+            Spacer()
+            ShareLink(item: SharedList(name: guide.title, cityID: guide.city, placeIDs: guide.placeIDs).url,
+                      subject: Text(guide.title)) {
+                Image(systemName: "square.and.arrow.up")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Color.favsTextPrimary)
+                    .frame(width: 44, height: 44)
+                    .favsGlass(in: Circle())
+            }
+            .accessibilityLabel("Share")
+            FavsIconButton(systemImage: visits.isSaved(guide) ? "heart.fill" : "heart",
+                           label: visits.isSaved(guide) ? "Remove from saved" : "Save guide") {
+                visits.toggleSaved(guide)
+            }
+        }
+        .padding(.horizontal, Spacing.md)
+    }
+
+    private var actions: some View {
+        HStack(spacing: Spacing.xs) {
+            Button { planTrip() } label: {
+                Label(String(localized: "Route for \(dayCount) days"), systemImage: "plus")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.favsPrimary)
+            .disabled(places.isEmpty || guide.city == nil)
+            Button("Add to calendar") { Task { await addToCalendar() } }
+                .buttonStyle(.favsTinted)
+        }
+        .padding(.horizontal, Spacing.md)
+    }
+
+    private func districtsSection(_ districts: [String]) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            FavsSectionHeader(title: String(localized: "Districts")).padding(.horizontal, Spacing.md)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: Spacing.xs) {
+                    ForEach(districts, id: \.self) { d in
+                        Text(d)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Color.favsTextPrimary)
+                            .padding(.horizontal, Spacing.sm).padding(.vertical, Spacing.xs)
+                            .background(Capsule().fill(Color.favsSurface).overlay(Capsule().strokeBorder(Color.favsBorder)))
+                    }
+                }
+                .padding(.horizontal, Spacing.md)
+            }
+        }
+    }
+
+    private func routesSection(_ days: [Guide.Day]) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            FavsSectionHeader(title: String(localized: "Ready routes")).padding(.horizontal, Spacing.md)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: Spacing.sm) {
+                    ForEach(Array(days.enumerated()), id: \.offset) { i, day in
+                        NavigationLink {
+                            GuideDetailView(guide: Guide(id: "\(guide.id)-day\(i + 1)", title: day.title, city: guide.city,
+                                                         placeIDs: day.placeIDs), showsEventPage: false)
+                        } label: {
+                            routeCard(index: i, day: day)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .padding(.horizontal, Spacing.md)
+            }
+        }
+    }
+
+    private func routeCard(index: Int, day: Guide.Day) -> some View {
+        let stops = day.placeIDs.compactMap(catalog.place(id:))
+        let meters = zip(stops, stops.dropFirst()).reduce(0.0) { $0 + $1.0.coordinates.location.distance(from: $1.1.coordinates.location) }
+        let km = meters * 1.3 / 1000
+        return VStack(alignment: .leading, spacing: Spacing.xs) {
+            Text(String(localized: "Day \(index + 1)").uppercased())
+                .font(.caption2.weight(.semibold)).foregroundStyle(Color.favsAccent)
+            Text(day.title).font(.title3.weight(.semibold)).foregroundStyle(Color.favsTextPrimary)
+                .lineLimit(2, reservesSpace: true).multilineTextAlignment(.leading)
+            Text(km >= 0.5
+                 ? String(localized: "\(stops.count) places") + " · " + km.formatted(.number.precision(.fractionLength(0))) + " km"
+                 : String(localized: "\(stops.count) places"))
+                .font(.footnote).foregroundStyle(Color.favsTextSecondary)
+        }
+        .padding(Spacing.md)
+        .frame(width: 220, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: Radius.lg, style: .continuous).fill(Color.favsSurface)
+            .overlay(RoundedRectangle(cornerRadius: Radius.lg, style: .continuous).strokeBorder(Color.favsBorder)))
+    }
+
+    private var placesSection: some View {
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("Places").font(.title2.bold()).foregroundStyle(Color.favsTextPrimary)
+                Spacer()
+                NavigationLink(String(localized: "All \(places.count)")) {
+                    GuideDetailView(guide: guide, showsEventPage: false)
+                }
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Color.favsAccent)
+            }
+            ForEach(places.prefix(3)) { place in
+                NavigationLink(value: place) { PlaceRow(place: place).padding(.vertical, 6) }
+                    .buttonStyle(.plain)
+            }
+        }
+        .padding(.horizontal, Spacing.md)
+    }
+
+    /// The guide's places spread over the event's days, saved as a trip and opened.
+    private func planTrip() {
+        guard let city = guide.city else { return }
+        let first = max(start ?? .now, Calendar.current.startOfDay(for: .now))
+        let plan = TripPlanner.plan(places: places, cityID: city, firstDay: first, dayCount: dayCount,
+                                    preferences: preferences.preferences)
+        trips.save(plan)
+        trip = TripRoute(id: plan.id)
+    }
+
+    /// One all-day event spanning the event's dates.
+    private func addToCalendar() async {
+        guard let start else { return }
+        let store = EKEventStore()
+        do {
+            guard try await store.requestWriteOnlyAccessToEvents() else {
+                calendarResult = String(localized: "Favs can't add events: allow calendar access in Settings.")
+                return
+            }
+            let event = EKEvent(eventStore: store)
+            event.title = guide.title
+            event.isAllDay = true
+            event.startDate = start
+            event.endDate = end ?? start
+            event.notes = guide.subtitle
+            event.calendar = store.defaultCalendarForNewEvents
+            try store.save(event, span: .thisEvent)
+            calendarResult = String(localized: "Added to your calendar.")
+        } catch {
+            calendarResult = error.localizedDescription
+        }
+    }
+
+    private static func parse(_ s: String) -> Date? {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM-dd"
+        return f.date(from: s)
+    }
+}
+
+extension TripRoute: Identifiable {}

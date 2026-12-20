@@ -171,8 +171,25 @@ struct Guide: Codable, Identifiable, Hashable {
     }
     var localized: [String: Texts]?
 
+    /// Ready-made day routes for an event guide (design 02): "Day 1 · Brera and design showrooms".
+    struct Day: Codable, Hashable {
+        var title: String
+        var placeIDs: [String]
+        var localized: [String: String]?
+    }
+    var days: [Day]?
+    /// Neighbourhoods worth knowing for an event ("Brera", "Tortona").
+    var districts: [String]?
+
     private enum CodingKeys: String, CodingKey {
-        case id, title, subtitle, city, coverURL, startDate, endDate, body, placeIDs, author, authorBio, localized
+        case id, title, subtitle, city, coverURL, startDate, endDate, body, placeIDs, author, authorBio, localized, days, districts
+    }
+
+    init(id: String, title: String, subtitle: String? = nil, city: String? = nil, startDate: String? = nil,
+         endDate: String? = nil, body: String? = nil, placeIDs: [String], author: String? = nil, authorBio: String? = nil) {
+        self.id = id; self.title = title; self.subtitle = subtitle; self.city = city
+        self.startDate = startDate; self.endDate = endDate; self.body = body; self.placeIDs = placeIDs
+        self.author = author; self.authorBio = authorBio
     }
 
     init(from decoder: Decoder) throws {
@@ -189,12 +206,17 @@ struct Guide: Codable, Identifiable, Hashable {
         author = try c.decodeIfPresent(String.self, forKey: .author)
         authorBio = try c.decodeIfPresent(String.self, forKey: .authorBio)
         localized = try c.decodeIfPresent([String: Texts].self, forKey: .localized)
+        districts = try c.decodeIfPresent([String].self, forKey: .districts)
+        days = try c.decodeIfPresent([Day].self, forKey: .days)
         // The app's language (the one it shows its UI in), e.g. "ru".
         if let lang = Bundle.main.preferredLocalizations.first?.prefix(2), let t = localized?[String(lang)] {
             title = t.title ?? title
             subtitle = t.subtitle ?? subtitle
             body = t.body ?? body
             authorBio = t.authorBio ?? authorBio
+        }
+        if let lang = Bundle.main.preferredLocalizations.first?.prefix(2) {
+            days = days?.map { d in var d = d; d.title = d.localized?[String(lang)] ?? d.title; return d }
         }
     }
 }
