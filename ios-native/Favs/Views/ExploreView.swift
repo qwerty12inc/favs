@@ -28,6 +28,9 @@ struct ExploreView: View {
     /// Pins that sit on top of each other, opened as a short list.
     @State private var selectedGroup: PlaceGroup?
     @State private var camera: MapCameraPosition = .automatic
+    /// Pin taps go through the map's own selection, so a pin MapKit has shrunk to a dot
+    /// (it overlaps another pin's name) still opens on the first tap.
+    @State private var pinSelection: String?
 
     private var city: City? { catalog.city(id: cityID) ?? catalog.cities.first }
 
@@ -265,11 +268,11 @@ struct ExploreView: View {
     }
 
     private var map: some View {
-        Map(position: $camera) {
+        Map(position: $camera, selection: $pinSelection) {
             ForEach(groups) { group in
                 Annotation(group.places.count == 1 && focused?.id != group.places[0].id ? group.places[0].name : "",
                            coordinate: group.center) {
-                    Button { open(group) } label: {
+                    Group {
                         if group.places.count == 1, focused?.id == group.places[0].id {
                             // Selected pin (design 05): dark capsule with the category dot and the name.
                             HStack(spacing: 6) {
@@ -301,13 +304,20 @@ struct ExploreView: View {
                                 .foregroundStyle(Color.favsTextInverse)
                         }
                     }
-                    .buttonStyle(.plain)
+                    .contentShape(Rectangle())
+                    .accessibilityAddTraits(.isButton)
                     .accessibilityLabel(group.places.count == 1 ? group.places[0].name : "\(group.places.count) places")
                 }
+                .tag(group.id)
             }
         UserAnnotation()
         }
         .mapControls { MapUserLocationButton(); MapCompass() }
+        .onChange(of: pinSelection) { _, id in
+            guard let id else { return }
+            pinSelection = nil
+            if let group = groups.first(where: { $0.id == id }) { open(group) }
+        }
         .onMapCameraChange(frequency: .onEnd) { context in
             // Panning, zooming or the location button moved the map: places follow what is on screen.
             region = context.region
