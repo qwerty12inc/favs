@@ -8,6 +8,7 @@ struct PlaceDetailView: View {
     let place: Place
     @Environment(CatalogStore.self) private var catalog
     @Environment(FavoritesStore.self) private var favorites
+    @Environment(VisitsStore.self) private var visits
     @Environment(LocationProvider.self) private var location
     @Environment(\.openURL) private var openURL
     @Environment(\.dismiss) private var dismiss
@@ -349,6 +350,12 @@ struct PlaceDetailView: View {
                 }
                 Button { showsCalendar = true } label: { Label("Add to calendar", systemImage: "calendar.badge.plus") }
                     .buttonStyle(.favsTinted)
+                Button { visits.toggleVisited(place) } label: {
+                    Label(visits.hasVisited(place) ? "Been here" : "I've been",
+                          systemImage: visits.hasVisited(place) ? "checkmark.circle.fill" : "checkmark.circle")
+                }
+                .buttonStyle(.favsTinted)
+                .accessibilityAddTraits(visits.hasVisited(place) ? .isSelected : [])
             }
             .padding(.horizontal, Spacing.md)
         }

@@ -355,6 +355,57 @@ struct FavsListDivider: View {
     var body: some View { Divider().padding(.leading, 52) }
 }
 
+/// Capsule segmented control from the design (Хочу / Был / Списки, Список / Карта / Маршрут).
+struct FavsSegmented<Option: Hashable>: View {
+    let options: [Option]
+    @Binding var selection: Option
+    let title: (Option) -> LocalizedStringKey
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(options, id: \.self) { option in
+                let on = option == selection
+                Button { withAnimation(.snappy) { selection = option } } label: {
+                    Text(title(option))
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(on ? Color.favsTextPrimary : Color.favsTextSecondary)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background {
+                            if on { Capsule().fill(Color.favsSurface).shadow(color: .black.opacity(0.08), radius: 3, y: 2) }
+                        }
+                        .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(on ? .isSelected : [])
+            }
+        }
+        .padding(3)
+        .frame(height: 36)
+        .background(Color.favsSurfaceSecondary, in: Capsule())
+    }
+}
+
+/// The local who made a guide: avatar, name, a line about them.
+struct FavsAuthorRow: View {
+    let name: String
+    var bio: String?
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Circle()
+                .fill(LinearGradient(colors: [.favsSun, .favsAccent], startPoint: .topLeading, endPoint: .bottomTrailing))
+                .frame(width: 36, height: 36)
+                .overlay(Text(name.prefix(1)).font(.subheadline.weight(.bold)).foregroundStyle(.white))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 0) {
+                Text(name).font(.subheadline.weight(.semibold)).foregroundStyle(Color.favsTextPrimary)
+                if let bio { Text(bio).font(.footnote).foregroundStyle(Color.favsTextSecondary) }
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
 #Preview("Design system") {
     ScrollView {
         VStack(alignment: .leading, spacing: 20) {

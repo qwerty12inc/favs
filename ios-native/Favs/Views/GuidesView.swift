@@ -1,4 +1,5 @@
 import SwiftUI
+import MapKit
 import CoreLocation
 
 /// Home tab per Figma "01 Гиды": city and title, search that opens Ask, the next event,
@@ -292,55 +293,202 @@ extension Guide {
     }
 }
 
-/// Guide page per Figma "03 Подборка": big cover, intro text, then numbered places.
+/// Guide page per Figma "03 Подборка": coloured hero with the title in display caps, the local
+/// author, intro, then the places as a numbered list, on a map, or as a walking route.
 struct GuideDetailView: View {
     let guide: Guide
     @Environment(CatalogStore.self) private var catalog
+    @Environment(VisitsStore.self) private var visits
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
+
+    enum Mode: Hashable { case list, map, route }
+    @State private var mode: Mode = .list
+
+    private var places: [Place] { catalog.places(for: guide) }
+    private var tone: GuideCover.Tone { GuideCover.tone(for: guide.id) }
 
     var body: some View {
-        let places = catalog.places(for: guide)
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                GuideCover(title: guide.title, kicker: guide.kicker(city: guide.city.flatMap(catalog.city(id:))),
-                           meta: "\(places.count) places", tone: GuideCover.tone(for: guide.id), height: 300)
-
-                if guide.subtitle != nil || guide.body != nil {
-                    VStack(alignment: .leading, spacing: Spacing.sm) {
-                        if let sub = guide.subtitle {
-                            Text(sub).font(.title3.weight(.bold)).foregroundStyle(Color.favsTextPrimary)
-                        }
-                        if let body = guide.body {
-                            Text(body).font(.body).foregroundStyle(Color.favsTextSecondary)
-                        }
-                    }
-                    .padding(.horizontal, Spacing.xs)
+                hero
+                if guide.author != nil || guide.subtitle != nil || guide.body != nil { about }
+                FavsSegmented(options: [Mode.list, .map, .route], selection: $mode) { m in
+                    switch m { case .list: "List"; case .map: "Map"; case .route: "Route" }
                 }
-
-                FavsSectionHeader(title: "Places")
-                VStack(spacing: Spacing.md) {
-                    ForEach(Array(places.enumerated()), id: \.element.id) { index, place in
-                        NavigationLink(value: place) {
-                            HStack(alignment: .center, spacing: Spacing.md) {
-                                Text("\(index + 1)")
-                                    .font(.favsDisplay(17))
-                                    .foregroundStyle(Color.favsTextOnHighlight)
-                                    .frame(width: 32, height: 32)
-                                    .background(Color.favsSun, in: Circle())
-                                PlaceRow(place: place)
-                                Image(systemName: "chevron.right")
-                                    .font(.footnote.weight(.semibold))
-                                    .foregroundStyle(Color.favsTextTertiary)
-                            }
-                            .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                    }
+                .padding(.horizontal, Spacing.md)
+                switch mode {
+                case .list: list
+                case .map: map
+                case .route: route
                 }
             }
-            .padding()
+            .padding(.bottom, 120)
         }
         .background(Color.favsCanvas)
-        .navigationTitle(guide.title)
-        .navigationBarTitleDisplayMode(.inline)
+        .ignoresSafeArea(edges: .top)
+        .toolbar(.hidden, for: .navigationBar)
+        .overlay(alignment: .top) { navButtons }
+    }
+
+    private var hero: some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            if let kicker = guide.kicker(city: guide.city.flatMap(catalog.city(id:))) {
+                Text("\(kicker.uppercased()) · \(String(localized: "\(places.count) places").uppercased())")
+                    .font(.caption2.weight(.semibold))
+            } else {
+                Text(String(localized: "\(places.count) places").uppercased()).font(.caption2.weight(.semibold))
+            }
+            Text(guide.title.uppercased())
+                .font(.favsDisplay(56))
+                .lineSpacing(-6)
+                .minimumScaleFactor(0.5)
+                .lineLimit(4)
+                .accessibilityAddTraits(.isHeader)
+        }
+        .foregroundStyle(tone.foreground)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, Spacing.lg)
+        .padding(.top, 130)
+        .padding(.bottom, 28)
+        .background(tone.background, in: UnevenRoundedRectangle(bottomLeadingRadius: 40, bottomTrailingRadius: 40, style: .continuous))
+    }
+
+    private var about: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            if let author = guide.author { FavsAuthorRow(name: author, bio: guide.authorBio) }
+            if let sub = guide.subtitle {
+                Text(sub).font(.title3.weight(.bold)).foregroundStyle(Color.favsTextPrimary)
+            }
+            if let body = guide.body {
+                Text(body).font(.body).foregroundStyle(Color.favsTextPrimary)
+            }
+        }
+        .padding(.horizontal, Spacing.md)
+    }
+
+    private var navButtons: some View {
+        HStack {
+            FavsIconButton(systemImage: "chevron.left", label: "Back") { dismiss() }
+            Spacer()
+            ShareLink(item: SharedList(name: guide.title, cityID: guide.city, placeIDs: guide.placeIDs).url,
+                      subject: Text(guide.title)) {
+                Image(systemName: "square.and.arrow.up")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Color.favsTextPrimary)
+                    .frame(width: 44, height: 44)
+                    .favsGlass(in: Circle())
+            }
+            .accessibilityLabel("Share")
+            FavsIconButton(systemImage: visits.isSaved(guide) ? "bookmark.fill" : "bookmark",
+                           label: visits.isSaved(guide) ? "Remove from saved" : "Save guide") {
+                visits.toggleSaved(guide)
+            }
+        }
+        .padding(.horizontal, Spacing.md)
+    }
+
+    private func index(_ n: Int) -> some View {
+        Text("\(n)")
+            .font(.footnote.weight(.bold))
+            .foregroundStyle(Color.favsTextInverse)
+            .frame(width: 28, height: 28)
+            .background(Color.favsInverse, in: Circle())
+            .accessibilityHidden(true)
+    }
+
+    private var list: some View {
+        VStack(spacing: 0) {
+            ForEach(Array(places.enumerated()), id: \.element.id) { i, place in
+                NavigationLink(value: place) {
+                    HStack(spacing: Spacing.sm) {
+                        index(i + 1)
+                        PlaceRow(place: place)
+                    }
+                    .padding(.vertical, 6)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(.horizontal, Spacing.md)
+    }
+
+    private var map: some View {
+        Map(initialPosition: .automatic) {
+            ForEach(Array(places.enumerated()), id: \.element.id) { i, place in
+                Annotation(place.name, coordinate: place.coordinates.clLocation) {
+                    NavigationLink(value: place) {
+                        Text("\(i + 1)")
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(.white)
+                            .frame(width: 32, height: 32)
+                            .background(Circle().fill(PlaceCategory.color(place.category)))
+                            .overlay(Circle().stroke(.white, lineWidth: 3))
+                            .shadow(color: .black.opacity(0.15), radius: 3, y: 2)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+        .frame(height: 420)
+        .clipShape(RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
+        .padding(.horizontal, Spacing.md)
+    }
+
+    /// Places in guide order with the walk between each pair, and the whole walk in Google Maps.
+    private var route: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(Array(places.enumerated()), id: \.element.id) { i, place in
+                if i > 0 {
+                    let meters = places[i - 1].coordinates.location.distance(from: place.coordinates.location)
+                    Label(walk(meters), systemImage: "figure.walk")
+                        .font(.footnote)
+                        .foregroundStyle(Color.favsTextTertiary)
+                        .padding(.leading, 6)
+                        .padding(.vertical, 2)
+                }
+                NavigationLink(value: place) {
+                    HStack(spacing: Spacing.sm) {
+                        index(i + 1)
+                        PlaceRow(place: place)
+                    }
+                    .padding(.vertical, 6)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+            if let url = routeURL {
+                Button { openURL(url) } label: {
+                    Label("Open walking route", systemImage: "arrow.triangle.turn.up.right.diamond.fill")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.favsPrimary)
+                .padding(.top, Spacing.md)
+            }
+        }
+        .padding(.horizontal, Spacing.md)
+    }
+
+    private func walk(_ meters: CLLocationDistance) -> String {
+        // ~80 m a minute on foot, straight-line distance times 1.3 for streets.
+        let minutes = max(1, Int((meters * 1.3 / 80).rounded()))
+        return String(localized: "\(minutes) min walk")
+    }
+
+    /// Google Maps directions through the guide's places (up to 9 stops in between).
+    private var routeURL: URL? {
+        guard places.count >= 2 else { return nil }
+        func ll(_ p: Place) -> String { "\(p.coordinates.latitude),\(p.coordinates.longitude)" }
+        var c = URLComponents(string: "https://www.google.com/maps/dir/")!
+        let stops = places.prefix(11)
+        c.queryItems = [
+            .init(name: "api", value: "1"),
+            .init(name: "origin", value: ll(stops.first!)),
+            .init(name: "destination", value: ll(stops.last!)),
+            .init(name: "waypoints", value: stops.dropFirst().dropLast().map(ll).joined(separator: "|")),
+            .init(name: "travelmode", value: "walking"),
+        ]
+        return c.url
     }
 }

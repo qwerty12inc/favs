@@ -19,7 +19,11 @@ struct ExploreView: View {
     @State private var label: String?
     /// "Open now" chip: only places whose hours say they are open at this moment.
     @State private var openNow = false
-    @State private var showMap = true
+    /// The bottom card shows a long list instead of two places.
+    @State private var expanded = false
+    /// A tapped pin: drawn as a dark capsule with its name and shown alone in the bottom card.
+    @State private var focused: Place?
+    @AppStorage("root.tab") private var tab = "guides"
     @State private var selected: Place?
     /// Pins that sit on top of each other, opened as a short list.
     @State private var selectedGroup: PlaceGroup?
@@ -65,27 +69,14 @@ struct ExploreView: View {
 
     var body: some View {
         NavigationStack {
-            Group {
-                if showMap {
-                    // Chips float over the map on glass; the map runs under them.
-                    map.safeAreaInset(edge: .top, spacing: 0) { filters(onGlass: true) }
-                } else {
-                    PlaceList(places: places).safeAreaInset(edge: .top, spacing: 0) {
-                        filters(onGlass: false).background(Color.favsCanvas)
-                    }
+            // Design 05: the map runs full screen; search, chips and the city float on glass above,
+            // a glass card with the nearest places sits at the bottom.
+            map
+                .safeAreaInset(edge: .top, spacing: 0) { topControls }
+                .safeAreaInset(edge: .bottom, spacing: 0) {
+                    if !zoomedOut && !places.isEmpty { nearbyCard }
                 }
-            }
-            .navigationTitle(titleCity?.name ?? "Favs")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .principal) { cityMenu }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button { showMap.toggle() } label: {
-                        Image(systemName: showMap ? "list.bullet" : "map")
-                    }
-                    .accessibilityLabel(showMap ? "Show list" : "Show map")
-                }
-            }
+                .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0) }
             .sheet(item: $selectedGroup) { group in
                 NavigationStack {
@@ -104,7 +95,7 @@ struct ExploreView: View {
                     .presentationDetents([.medium, .large])
             }
             .overlay {
-                if showMap && zoomedOut && !catalog.cities.isEmpty {
+                if zoomedOut && !catalog.cities.isEmpty {
                     Text("Zoom in to see places")
                         .font(.subheadline.weight(.medium))
                         .padding(.horizontal, 14).padding(.vertical, 8)
@@ -117,7 +108,7 @@ struct ExploreView: View {
             }
             .onChange(of: titleCity?.id) { category = nil; label = nil }
             .onChange(of: jumpCityID) { handleJump() }
-            .onChange(of: category) { label = nil }
+            .onChange(of: category) { label = nil; focused = nil }
             .onChange(of: location.location) { openUserCity() }
             .onChange(of: catalog.cities.count) { placeMap() }
             .onAppear {
@@ -126,6 +117,77 @@ struct ExploreView: View {
                 placeMap()
             }
         }
+    }
+
+    /// Search field (opens Ask), filter chips, and the city in view as a glass pill that lists cities.
+    private var topControls: some View {
+        VStack(spacing: Spacing.xs) {
+            Button { tab = "ask" } label: {
+                HStack(spacing: Spacing.xs) {
+                    Image(systemName: "magnifyingglass").foregroundStyle(Color.favsTextSecondary)
+                    Text("Coffee, museums, brunch…").foregroundStyle(Color.favsTextSecondary)
+                    Spacer()
+                    Image(systemName: "sparkles").foregroundStyle(Color.favsAccent)
+                }
+                .padding(.horizontal, Spacing.md)
+                .frame(height: 48)
+                .favsGlass(in: Capsule())
+            }
+            .buttonStyle(.plain)
+            .padding(.horizontal, Spacing.md)
+            filters(onGlass: true)
+            cityMenu
+        }
+        .padding(.top, Spacing.xxs)
+    }
+
+    /// Places on screen, nearest first: to the user when they are on this map, else to its middle.
+    private var nearestPlaces: [Place] {
+        guard let region else { return places }
+        let middle = CLLocation(latitude: region.center.latitude, longitude: region.center.longitude)
+        let origin = location.location.flatMap { $0.distance(from: middle) < 3_000 ? $0 : nil } ?? middle
+        func d(_ p: Place) -> CLLocationDistance {
+            origin.distance(from: CLLocation(latitude: p.coordinates.latitude, longitude: p.coordinates.longitude))
+        }
+        return places.sorted { d($0) < d($1) }
+    }
+
+    /// Glass card: the count, then the tapped pin's place or the two nearest; pulled up, a longer list.
+    private var nearbyCard: some View {
+        let list = nearestPlaces
+        let shown: [Place] = {
+            if let focused, let f = list.first(where: { $0.id == focused.id }) { return [f] }
+            return Array(list.prefix(expanded ? 30 : 2))
+        }()
+        return VStack(alignment: .leading, spacing: Spacing.xxs) {
+            Button { withAnimation(.snappy) { expanded.toggle(); focused = nil } } label: {
+                VStack(spacing: Spacing.xs) {
+                    Capsule().fill(Color.favsTextTertiary).frame(width: 36, height: 5)
+                    HStack {
+                        Text("\(list.count) places nearby").font(.headline).foregroundStyle(Color.favsTextPrimary)
+                        Spacer()
+                        Text("By distance").font(.subheadline).foregroundStyle(Color.favsAccent)
+                    }
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(expanded ? "Shows fewer places" : "Shows more places")
+            ScrollView {
+                VStack(spacing: 0) {
+                    ForEach(shown) { place in
+                        NavigationLink(value: place) { PlaceRow(place: place).padding(.vertical, 6) }
+                            .buttonStyle(.plain)
+                    }
+                }
+            }
+            .scrollDisabled(!expanded)
+            .frame(maxHeight: expanded ? 420 : CGFloat(shown.count) * 88)
+        }
+        .padding(.top, 10).padding(.bottom, Spacing.sm).padding(.horizontal, Spacing.md)
+        .favsGlass(in: RoundedRectangle(cornerRadius: 36, style: .continuous))
+        .padding(.horizontal, Spacing.xs)
+        .padding(.bottom, Spacing.xs)
     }
 
     @ViewBuilder private func filters(onGlass: Bool) -> some View {
@@ -185,7 +247,12 @@ struct ExploreView: View {
     }
 
     private func open(_ group: PlaceGroup) {
-        if group.places.count == 1 { selected = group.places[0]; return }
+        if group.places.count == 1 {
+            let place = group.places[0]
+            // Second tap on the same pin opens the place.
+            if focused?.id == place.id { selected = place } else { withAnimation(.snappy) { focused = place } }
+            return
+        }
         // Already close in, or the places share a doorway: list them. Otherwise zoom in to split them.
         if group.extentMeters < 40 || (region?.span.latitudeDelta ?? 1) < 0.004 {
             selectedGroup = group
@@ -200,17 +267,30 @@ struct ExploreView: View {
     private var map: some View {
         Map(position: $camera) {
             ForEach(groups) { group in
-                Annotation(group.places.count == 1 ? group.places[0].name : "",
+                Annotation(group.places.count == 1 && focused?.id != group.places[0].id ? group.places[0].name : "",
                            coordinate: group.center) {
                     Button { open(group) } label: {
-                        if group.places.count == 1 {
+                        if group.places.count == 1, focused?.id == group.places[0].id {
+                            // Selected pin (design 05): dark capsule with the category dot and the name.
+                            HStack(spacing: 6) {
+                                Image(systemName: PlaceCategory.icon(for: group.places[0]))
+                                    .font(.caption.weight(.bold)).foregroundStyle(.white)
+                                    .frame(width: 28, height: 28)
+                                    .background(Circle().fill(PlaceCategory.color(group.places[0].category)))
+                                Text(group.places[0].name).font(.subheadline.weight(.semibold)).lineLimit(1)
+                                    .foregroundStyle(Color.favsTextInverse)
+                            }
+                            .padding(.leading, 6).padding(.trailing, 12).padding(.vertical, 6)
+                            .background(Capsule().fill(Color.favsInverse))
+                            .shadow(color: .black.opacity(0.15), radius: 3, y: 2)
+                        } else if group.places.count == 1 {
                             let color = PlaceCategory.color(group.places[0].category)
                             Image(systemName: PlaceCategory.icon(for: group.places[0]))
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(.white)
-                                .frame(width: 34, height: 34)
+                                .frame(width: 36, height: 36)
                                 .background(Circle().fill(color))
-                                .overlay(Circle().stroke(.white, lineWidth: 2.5))
+                                .overlay(Circle().stroke(.white, lineWidth: 3))
                                 .shadow(color: .black.opacity(0.15), radius: 3, y: 2)
                         } else {
                             Text("\(group.places.count)")
@@ -231,6 +311,7 @@ struct ExploreView: View {
         .onMapCameraChange(frequency: .onEnd) { context in
             // Panning, zooming or the location button moved the map: places follow what is on screen.
             region = context.region
+            if let f = focused, !places.contains(where: { $0.id == f.id }) { focused = nil }
             if let c = titleCity, c.id != cityID { cityID = c.id }
         }
     }
@@ -244,11 +325,15 @@ struct ExploreView: View {
                 }
             }
         } label: {
-            HStack(spacing: 4) {
-                Text(titleCity?.name ?? "Choose a city").font(.headline)
-                Image(systemName: "chevron.down").font(.caption.weight(.semibold))
+            HStack(spacing: 6) {
+                Image(systemName: "mappin.and.ellipse")
+                Text(titleCity?.name ?? String(localized: "Choose a city"))
+                Image(systemName: "chevron.down").font(.caption.weight(.bold))
             }
-            .foregroundStyle(.primary)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(Color.favsAccent)
+            .padding(.horizontal, 14).padding(.vertical, Spacing.xs)
+            .favsGlass(in: Capsule())
         }
         .accessibilityLabel("City: \(titleCity?.name ?? "none"). Choose a city")
     }

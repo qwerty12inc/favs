@@ -9,6 +9,7 @@ struct FavsApp: App {
     @State private var location = LocationProvider()
     @State private var preferences = PreferencesStore()
     @State private var trips = TripsStore()
+    @State private var visits = VisitsStore()
     @State private var auth: AuthStore
 
     init() {
@@ -23,6 +24,7 @@ struct FavsApp: App {
         WindowGroup {
             RootView()
                 .environment(catalog)
+                .environment(visits)
                 .environment(favorites)
                 .environment(location)
                 .environment(auth)
@@ -93,5 +95,17 @@ private extension View {
         } else {
             self
         }
+    }
+}
+
+/// Screens with the bar hidden (place, guide) keep the swipe from the left edge to go back.
+extension UINavigationController: @retroactive UIGestureRecognizerDelegate {
+    override open func viewDidLoad() {
+        super.viewDidLoad()
+        interactivePopGestureRecognizer?.delegate = self
+    }
+
+    public func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+        viewControllers.count > 1
     }
 }

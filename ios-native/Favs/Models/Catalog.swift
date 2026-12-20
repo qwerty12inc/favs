@@ -18,6 +18,7 @@ struct Coordinate: Codable, Hashable {
     var longitude: Double
 
     var clLocation: CLLocationCoordinate2D { .init(latitude: latitude, longitude: longitude) }
+    var location: CLLocation { CLLocation(latitude: latitude, longitude: longitude) }
 }
 
 struct City: Codable, Identifiable, Hashable {

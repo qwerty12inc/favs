@@ -1,25 +1,38 @@
 import AuthenticationServices
 import SwiftUI
 
+/// Profile per Figma "07 Профиль": sign-in card on lime, interests, settings, about line.
 struct ProfileView: View {
     @Environment(AuthStore.self) private var auth
     @Environment(FavoritesStore.self) private var favorites
+    @Environment(PreferencesStore.self) private var preferences
+    @Environment(CatalogStore.self) private var catalog
     @Environment(\.colorScheme) private var colorScheme
+    @AppStorage("explore.cityID") private var cityID = ""
+    @AppStorage("explore.jumpCityID") private var jumpCityID = ""
+    @AppStorage("root.tab") private var tab = "guides"
     @State private var confirmDelete = false
+
+    private var version: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+    }
 
     var body: some View {
         NavigationStack {
-            List {
-                if auth.user == nil { signedOut } else { signedIn }
-                Section {
-                    NavigationLink("Travel preferences") { PreferencesForm() }
-                } footer: {
-                    Text("Used to pick places in Ask and to plan the times of your trips.")
+            ScrollView {
+                VStack(alignment: .leading, spacing: Spacing.xl) {
+                    Text("Profile").font(.largeTitle.bold()).foregroundStyle(Color.favsTextPrimary)
+                    if auth.user == nil { loginCard } else { accountCard }
+                    interests
+                    settings
+                    about
                 }
-                AboutSections()
+                .padding(.horizontal, Spacing.md)
+                .padding(.top, Spacing.xs)
+                .padding(.bottom, 120)
             }
-            .favsCanvasBackground()
-            .navigationTitle("Profile")
+            .background(Color.favsCanvas)
+            .toolbar(.hidden, for: .navigationBar)
             .disabled(auth.isWorking)
             .overlay { if auth.isWorking { ProgressView() } }
             .alert("Something went wrong", isPresented: .init(get: { auth.errorMessage != nil },
@@ -38,63 +51,161 @@ struct ProfileView: View {
         }
     }
 
-    private var signedOut: some View {
-        Section {
-            VStack(alignment: .leading, spacing: 6) {
-                Text("Sign in to keep your places").font(.headline)
-                Text("Your saved places stay with your account and appear on all your devices. Favs works without an account too.")
-                    .font(.subheadline).foregroundStyle(.secondary)
+    /// Lime card with the map walker: optional sign-in with Apple or Google.
+    private var loginCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 14) {
+                Text("SAVE PLACES EVERYWHERE")
+                    .font(.favsDisplay(32))
+                    .frame(maxWidth: 210, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("Sign in to have your saved places and trips on all your devices. Everything works without signing in too.")
+                    .font(.subheadline)
+                    .frame(maxWidth: 200, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .padding(.vertical, 4)
+            .foregroundStyle(Color.favsTextOnHighlight)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(alignment: .topTrailing) {
+                Image("MapWalker").resizable().scaledToFit().frame(height: 216)
+                    .offset(x: 12, y: -8)
+                    .accessibilityHidden(true)
+            }
 
             SignInWithAppleButton(.signIn, onRequest: auth.prepare, onCompletion: auth.complete)
-                .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
-                .id(colorScheme) // the style is fixed at creation; rebuild it when the theme changes
-                .frame(height: 48)
-                .clipShape(RoundedRectangle(cornerRadius: 10))
-                .listRowSeparator(.hidden)
+                .signInWithAppleButtonStyle(.black)
+                .frame(height: 54)
+                .clipShape(Capsule())
 
-            // Styled to match the Apple button: same colors, height, corners and type.
             Button { auth.signInWithGoogle() } label: {
-                HStack(spacing: 6) {
-                    GoogleLogo().frame(width: 17, height: 17)
-                    Text("Sign in with Google").font(.system(size: 19, weight: .medium))
+                HStack(spacing: 8) {
+                    GoogleLogo().frame(width: 18, height: 18)
+                    Text("Sign in with Google").font(.headline)
                 }
-                .frame(maxWidth: .infinity, minHeight: 48)
-                .foregroundStyle(colorScheme == .dark ? Color.black : Color.white)
-                .background(colorScheme == .dark ? Color.white : Color.black)
-                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .frame(maxWidth: .infinity, minHeight: 54)
+                .foregroundStyle(Color.black)
+                .background(Color.white, in: Capsule())
+                .shadow(color: .black.opacity(0.1), radius: 6, y: 8)
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Sign in with Google")
         }
+        .padding(Spacing.lg)
+        .background(Color.favsLime, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
     }
 
-    private var signedIn: some View {
-        Group {
-            Section {
-                HStack(spacing: 12) {
-                    Image(systemName: "person.crop.circle.fill")
-                        .font(.system(size: 44)).foregroundStyle(.secondary)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(auth.displayName ?? auth.email ?? "Signed in").font(.headline)
-                        if auth.displayName != nil, let email = auth.email {
-                            Text(email).font(.subheadline).foregroundStyle(.secondary)
-                        }
-                        if let provider = auth.providerName {
-                            Text("Signed in with \(provider)").font(.caption).foregroundStyle(.secondary)
-                        }
+    private var accountCard: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            HStack(spacing: Spacing.sm) {
+                Circle().fill(LinearGradient(colors: [.favsLime, .favsCobalt], startPoint: .topLeading, endPoint: .bottomTrailing))
+                    .frame(width: 52, height: 52)
+                    .overlay(Image(systemName: "person.fill").font(.title3).foregroundStyle(.white))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(auth.displayName ?? auth.email ?? String(localized: "Signed in")).font(.headline)
+                    if let provider = auth.providerName {
+                        Text("Signed in with \(provider)").font(.footnote).foregroundStyle(Color.favsTextSecondary)
+                    }
+                    Text("\(favorites.ids.count) saved places · synced").font(.footnote).foregroundStyle(Color.favsTextSecondary)
+                }
+            }
+            HStack {
+                Button("Sign out") { auth.signOut() }.buttonStyle(.favsTinted)
+                Spacer()
+                Button("Delete account", role: .destructive) { confirmDelete = true }
+                    .font(.subheadline)
+            }
+        }
+        .padding(Spacing.lg)
+        .background(Color.favsSurface, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+    }
+
+    /// Tap a chip to switch an interest on or off; used by Ask and trip planning.
+    private var interests: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            NavigationLinkHeader(title: String(localized: "What I like"), action: String(localized: "Edit")) { PreferencesForm() }
+            FlowLayout(spacing: Spacing.xs) {
+                ForEach(TravelPreferences.Interest.allCases) { interest in
+                    let on = preferences.preferences.interests.contains(interest)
+                    FavsChip(title: String(localized: String.LocalizationValue(interest.title)), isOn: on) {
+                        if on { preferences.preferences.interests.remove(interest) }
+                        else { preferences.preferences.interests.insert(interest) }
                     }
                 }
-                .padding(.vertical, 4)
-                LabeledContent("Saved places", value: "\(favorites.ids.count)")
             }
-            Section {
-                Button("Sign out") { auth.signOut() }
-                Button("Delete account", role: .destructive) { confirmDelete = true }
-            } footer: {
-                Text("Saved places sync across your devices while you're signed in.")
+        }
+    }
+
+    private var settings: some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            Text("SETTINGS").font(.caption2.weight(.semibold)).foregroundStyle(Color.favsTextTertiary)
+            FavsListGroup {
+                Menu {
+                    ForEach(catalog.cities.sorted { $0.name < $1.name }) { c in
+                        Button(c.name) { cityID = c.id; jumpCityID = c.id }
+                    }
+                } label: {
+                    FavsListRow(systemImage: "mappin.and.ellipse", title: "My city",
+                                value: catalog.city(id: cityID)?.name)
+                }
+                .buttonStyle(.plain)
+                FavsListDivider()
+                NavigationLink { PreferencesForm() } label: {
+                    FavsListRow(systemImage: "figure.walk", title: "Travel preferences")
+                }
+                .buttonStyle(.plain)
+                FavsListDivider()
+                Button { tab = "ask" } label: {
+                    FavsListRow(systemImage: "sparkles", title: "AI picks")
+                }
+                .buttonStyle(.plain)
+                FavsListDivider()
+                ShareLink(item: URL(string: "https://favs.website")!,
+                          message: Text("Favs: places in European cities picked by locals")) {
+                    FavsListRow(systemImage: "square.and.arrow.up", title: "Invite a friend")
+                }
+                .buttonStyle(.plain)
+                FavsListDivider()
+                Link(destination: URL(string: "mailto:info@favs.club?subject=New%20place%20for%20Favs")!) {
+                    FavsListRow(systemImage: "plus.circle", title: "Suggest a place")
+                }
+                .buttonStyle(.plain)
+                FavsListDivider()
+                Link(destination: URL(string: "mailto:info@favs.club?subject=Favs%20feedback")!) {
+                    FavsListRow(systemImage: "envelope", title: "Send feedback")
+                }
+                .buttonStyle(.plain)
             }
+        }
+    }
+
+    private var about: some View {
+        HStack(spacing: 4) {
+            Text("Favs \(version)")
+            Text("·")
+            Link("favs.website", destination: URL(string: "https://favs.website")!)
+            Text("·")
+            Link("Privacy policy", destination: URL(string: "https://favs.website/privacy")!)
+        }
+        .font(.footnote)
+        .foregroundStyle(Color.favsTextTertiary)
+        .tint(Color.favsTextTertiary)
+    }
+}
+
+/// Section header whose action opens a screen.
+private struct NavigationLinkHeader<Destination: View>: View {
+    let title: String
+    let action: String
+    @ViewBuilder let destination: () -> Destination
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text(title).font(.title2.bold()).foregroundStyle(Color.favsTextPrimary)
+            Spacer()
+            NavigationLink(action, destination: destination)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Color.favsAccent)
         }
     }
 }
