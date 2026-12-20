@@ -9,6 +9,7 @@ struct PlaceDetailView: View {
     @Environment(CatalogStore.self) private var catalog
     @Environment(FavoritesStore.self) private var favorites
     @Environment(VisitsStore.self) private var visits
+    @Environment(PhotoVisitsStore.self) private var photoVisits
     @Environment(LocationProvider.self) private var location
     @Environment(\.openURL) private var openURL
     @Environment(\.dismiss) private var dismiss
@@ -31,6 +32,9 @@ struct PlaceDetailView: View {
                 head.padding(.horizontal, Spacing.md)
                 actions
                 why.padding(.horizontal, Spacing.md)
+                if let match = photoVisits.match(for: place) {
+                    PhotoVisitsBlock(place: place, match: match).padding(.horizontal, Spacing.md)
+                }
                 if let instagram { InstagramBlock(account: instagram).padding(.horizontal, Spacing.md) }
                 exhibitions.padding(.horizontal, Spacing.md)
                 info.padding(.horizontal, Spacing.md)

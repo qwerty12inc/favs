@@ -3148,6 +3148,126 @@
           }
         }
       }
+    },
+    "YOU WERE HERE": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ВЫ БЫЛИ ЗДЕСЬ"
+          }
+        }
+      }
+    },
+    "YOU WERE NEARBY": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ВЫ БЫЛИ РЯДОМ"
+          }
+        }
+      }
+    },
+    "I haven't been here": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Я здесь не был"
+          }
+        }
+      }
+    },
+    "More": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ещё"
+          }
+        }
+      }
+    },
+    "Last time %@ · %lld photos": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Последний раз %1$@ · фото: %2$lld"
+          }
+        }
+      }
+    },
+    "Your photo": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваше фото"
+          }
+        }
+      }
+    },
+    "Looking through your photos…": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Смотрим ваши фото…"
+          }
+        }
+      }
+    },
+    "Favs looks at where your photos were taken, on this iPhone only, and marks the places you've been.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favs смотрит, где сделаны ваши фото (только на этом iPhone), и отмечает места, где вы были."
+          }
+        }
+      }
+    },
+    "Photo access is off. Turn it on in Settings › Privacy & Security › Photos › Favs.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доступ к фото выключен. Включите его в Настройки › Конфиденциальность › Фото › Favs."
+          }
+        }
+      }
+    },
+    "Found %lld places in your photos.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мест по вашим фото: %lld."
+          }
+        }
+      }
+    },
+    "Places I've been, from my photos": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Где я был, по фото"
+          }
+        }
+      }
+    },
+    "Find places I've been in my photos": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Найти по фото, где я был"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -5,6 +5,7 @@ struct SavedView: View {
     @Environment(CatalogStore.self) private var catalog
     @Environment(FavoritesStore.self) private var favorites
     @Environment(VisitsStore.self) private var visits
+    @Environment(PhotoVisitsStore.self) private var photoVisits
     @Environment(TripsStore.self) private var trips
     @AppStorage("root.tab") private var tab = "guides"
     @AppStorage("explore.jumpCityID") private var jumpCityID = ""
@@ -24,7 +25,11 @@ struct SavedView: View {
     @State private var cityFilter: String?
 
     private var wanted: [Place] { favorites.ids.compactMap(catalog.place(id:)) }
-    private var been: [Place] { visits.visited.compactMap(catalog.place(id:)) }
+    /// Marked by hand first, then found in the user's photos (newest visit first).
+    private var been: [Place] {
+        let ids = visits.visited + photoVisits.placeIDs.filter { !visits.visited.contains($0) }
+        return ids.compactMap(catalog.place(id:))
+    }
     private var segmentPlaces: [Place] { segment == .been ? been : wanted }
     private var shownPlaces: [Place] { segmentPlaces.filter { cityFilter == nil || $0.city == cityFilter } }
     private var savedGuides: [Guide] { visits.savedGuides.compactMap { id in catalog.guides.first { $0.id == id } } }
@@ -152,12 +157,31 @@ struct SavedView: View {
                     .font(.subheadline).foregroundStyle(Color.favsTextSecondary)
                     .padding(.vertical, Spacing.sm)
             }
+            if segment == .been, photoVisits.access == .notAsked || photoVisits.isScanning {
+                Button {
+                    Task { await photoVisits.findVisits(in: catalog.allPlaces) }
+                } label: {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Label("Find places I've been in my photos", systemImage: "photo.on.rectangle.angled")
+                            .font(.subheadline.weight(.semibold)).foregroundStyle(Color.favsAccent)
+                        PhotoVisitsStatus().font(.footnote).foregroundStyle(Color.favsTextSecondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(Spacing.md)
+                    .background(Color.favsSurface, in: RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .disabled(photoVisits.isScanning)
+            }
             ForEach(shownPlaces) { place in
                 NavigationLink(value: place) { PlaceRow(place: place).padding(.vertical, 6) }
                     .buttonStyle(.plain)
                     .contextMenu {
                         if segment == .been {
-                            Button("Not been", systemImage: "xmark") { visits.toggleVisited(place) }
+                            Button("Not been", systemImage: "xmark") {
+                                if visits.hasVisited(place) { visits.toggleVisited(place) }
+                                if photoVisits.match(for: place) != nil { photoVisits.hide(place) }
+                            }
                         } else {
                             Button("Remove", systemImage: "bookmark.slash", role: .destructive) { favorites.toggle(place) }
                         }

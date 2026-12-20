@@ -5,6 +5,10 @@ import CoreLocation
 struct ExploreView: View {
     @Environment(CatalogStore.self) private var catalog
     @Environment(LocationProvider.self) private var location
+    @Environment(VisitsStore.self) private var visits
+    @Environment(PhotoVisitsStore.self) private var photoVisits
+    /// "Been" chip: only places the user marked or has photos from.
+    @State private var beenOnly = false
     /// Last city the map was in; only used to place the map on launch when location is unknown.
     @AppStorage("explore.cityID") private var cityID: String = ""
     /// Set by the city list in About: the map flies there and clears it.
@@ -52,6 +56,7 @@ struct ExploreView: View {
         cityPlaces.filter { p in
             (category == nil || p.category == category) && (label == nil || p.labels.contains(label!))
                 && (!openNow || isOpenNow(p))
+                && (!beenOnly || visits.hasVisited(p) || photoVisits.match(for: p) != nil)
         }
     }
 
@@ -199,12 +204,24 @@ struct ExploreView: View {
             VStack(spacing: 0) {
                 if !categories.isEmpty {
                     FilterBar(filters: categories, title: PlaceCategory.title, dot: PlaceCategory.color,
-                              onGlass: onGlass, openNow: $openNow, selected: $category)
+                              onGlass: onGlass, openNow: $openNow, been: beenBinding, selected: $category)
                 }
                 if !labels.isEmpty {
                     FilterBar(filters: labels, onGlass: onGlass, openNow: categories.isEmpty ? $openNow : nil,
-                              selected: $label)
+                              been: categories.isEmpty ? beenBinding : nil, selected: $label)
                 }
+            }
+        }
+    }
+
+    /// Turning "Been" on the first time asks for photo access and looks through the photos.
+    private var beenBinding: Binding<Bool> {
+        Binding {
+            beenOnly
+        } set: { on in
+            beenOnly = on
+            if on, photoVisits.access == .notAsked {
+                Task { await photoVisits.findVisits(in: catalog.allPlaces) }
             }
         }
     }
@@ -418,6 +435,8 @@ struct FilterBar: View {
     var onGlass = false
     /// When set, an "Open now" chip comes first.
     var openNow: Binding<Bool>?
+    /// When set, a "Been" chip (places I've been to) follows.
+    var been: Binding<Bool>?
     @Binding var selected: String?
 
     var body: some View {
@@ -426,6 +445,11 @@ struct FilterBar: View {
                 if let openNow {
                     FavsChip(title: String(localized: "Open now"), dot: .green, isOn: openNow.wrappedValue, onGlass: onGlass) {
                         openNow.wrappedValue.toggle()
+                    }
+                }
+                if let been {
+                    FavsChip(title: String(localized: "Been"), dot: .favsLime, isOn: been.wrappedValue, onGlass: onGlass) {
+                        been.wrappedValue.toggle()
                     }
                 }
                 FavsChip(title: String(localized: "All"), isOn: selected == nil, onGlass: onGlass) { selected = nil }

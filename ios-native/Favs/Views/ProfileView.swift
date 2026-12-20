@@ -6,6 +6,7 @@ struct ProfileView: View {
     @Environment(AuthStore.self) private var auth
     @Environment(FavoritesStore.self) private var favorites
     @Environment(PreferencesStore.self) private var preferences
+    @Environment(PhotoVisitsStore.self) private var photoVisits
     @Environment(CatalogStore.self) private var catalog
     @Environment(\.colorScheme) private var colorScheme
     @AppStorage("explore.cityID") private var cityID = ""
@@ -154,6 +155,19 @@ struct ProfileView: View {
                     FavsListRow(systemImage: "figure.walk", title: "Travel preferences")
                 }
                 .buttonStyle(.plain)
+                FavsListDivider()
+                Button {
+                    if photoVisits.access == .denied, let url = URL(string: UIApplication.openSettingsURLString) {
+                        UIApplication.shared.open(url)
+                    } else {
+                        Task { await photoVisits.findVisits(in: catalog.allPlaces) }
+                    }
+                } label: {
+                    FavsListRow(systemImage: "photo.on.rectangle.angled", title: "Places I've been, from my photos",
+                                value: photoVisits.isScanning ? "…" : (photoVisits.lastScan == nil ? nil : "\(photoVisits.placeIDs.count)"))
+                }
+                .buttonStyle(.plain)
+                .disabled(photoVisits.isScanning)
                 FavsListDivider()
                 Button { tab = "ask" } label: {
                     FavsListRow(systemImage: "sparkles", title: "AI picks")
