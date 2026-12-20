@@ -1807,6 +1807,16 @@
         }
       }
     },
+    "Loading cities…": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загружаю города…"
+          }
+        }
+      }
+    },
     "London": {
       "localizations": {
         "ru": {
@@ -2173,6 +2183,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Открыть пеший маршрут"
+          }
+        }
+      }
+    },
+    "Our picks · %lld of %lld": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Наш выбор · %lld из %lld"
           }
         }
       }
@@ -3095,6 +3115,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Поработать"
+          }
+        }
+      }
+    },
+    "You haven't saved places in %@ yet, so here are our picks. Save places with the bookmark to plan with them.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В городе %@ у вас пока нет сохранённых мест, поэтому здесь наш выбор. Сохраняйте места закладкой, чтобы строить маршрут по ним."
           }
         }
       }

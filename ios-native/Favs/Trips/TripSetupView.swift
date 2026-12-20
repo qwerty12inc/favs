@@ -10,6 +10,7 @@ struct TripSetupView: View {
     @Environment(PreferencesStore.self) private var preferences
     @Environment(TripsStore.self) private var trips
     @Environment(\.dismiss) private var dismiss
+    @AppStorage("explore.cityID") private var exploreCityID = ""
 
     var onCreated: (Trip) -> Void
 
@@ -21,16 +22,33 @@ struct TripSetupView: View {
 
     private var saved: [Place] { favorites.ids.compactMap(catalog.place(id:)) }
 
-    /// Cities with saved places, most saved first.
+    /// Every city in the catalog: the ones with saved places first (most saved first), then A–Z.
     private var cities: [City] {
         let counts = Dictionary(grouping: saved, by: \.city).mapValues(\.count)
-        return catalog.cities.filter { counts[$0.id] != nil }
-            .sorted { (counts[$0.id] ?? 0, $1.name) > (counts[$1.id] ?? 0, $0.name) }
+        return catalog.cities.sorted {
+            let a = counts[$0.id] ?? 0, b = counts[$1.id] ?? 0
+            return a != b ? a > b : $0.name.localizedStandardCompare($1.name) == .orderedAscending
+        }
     }
 
-    private var cityPlaces: [Place] {
+    private var savedInCity: [Place] {
         saved.filter { $0.city == cityID }.sorted { $0.name < $1.name }
     }
+
+    /// No saved places in the city yet: our picks there, matching what the user enjoys,
+    /// places with badges and more labels first.
+    private var suggestions: [Place] {
+        let interests = preferences.preferences.interests
+        let all = catalog.places(in: cityID)
+        let matching = all.filter { $0.matches(interests) }
+        return (matching.isEmpty ? all : matching)
+            .sorted { (($0.badges?.count ?? 0), $0.labels.count, $1.name) > (($1.badges?.count ?? 0), $1.labels.count, $0.name) }
+            .prefix(20).map { $0 }
+    }
+
+    private var isSuggesting: Bool { savedInCity.isEmpty }
+    private var cityPlaces: [Place] { isSuggesting ? suggestions : savedInCity }
+    private var cityName: String { catalog.cities.first { $0.id == cityID }?.name ?? "" }
 
     var body: some View {
         NavigationStack {
@@ -47,15 +65,20 @@ struct TripSetupView: View {
         }
         .onAppear {
             askPreferences = !preferences.isAnswered
-            if cityID.isEmpty, let first = cities.first { selectCity(first.id) }
+            guard cityID.isEmpty else { return }
+            let hasSaved = cities.first.map { c in saved.contains { $0.city == c.id } } ?? false
+            if !hasSaved, catalog.cities.contains(where: { $0.id == exploreCityID }) {
+                selectCity(exploreCityID)
+            } else if let first = cities.first {
+                selectCity(first.id)
+            }
         }
     }
 
     private var form: some View {
         Form {
             if cities.isEmpty {
-                ContentUnavailableView("Save some places first", systemImage: "bookmark",
-                                       description: Text("Tap the bookmark on places you'd like to visit, then plan the trip here."))
+                ContentUnavailableView("Loading cities…", systemImage: "map")
             } else {
                 Section {
                     Picker("City", selection: Binding(get: { cityID }, set: selectCity)) {
@@ -68,7 +91,7 @@ struct TripSetupView: View {
                     Text(paceHint)
                 }
 
-                Section("Places · \(selected.count) of \(cityPlaces.count)") {
+                Section {
                     ForEach(cityPlaces) { place in
                         let on = selected.contains(place.id)
                         Button {
@@ -87,6 +110,14 @@ struct TripSetupView: View {
                             }
                         }
                         .tint(.primary)
+                    }
+                } header: {
+                    Text(isSuggesting
+                         ? String(localized: "Our picks · \(selected.count) of \(cityPlaces.count)")
+                         : String(localized: "Places · \(selected.count) of \(cityPlaces.count)"))
+                } footer: {
+                    if isSuggesting {
+                        Text("You haven't saved places in \(cityName) yet, so here are our picks. Save places with the bookmark to plan with them.")
                     }
                 }
 
@@ -120,9 +151,14 @@ struct TripSetupView: View {
         cityID = id
         let interests = preferences.preferences.interests
         // Start with the places that match what the user enjoys; everything if that leaves nothing.
+        let perDay = preferences.preferences.pace.placesPerDay
+        if isSuggesting {
+            // Enough of the top picks to fill the days at the user's pace.
+            selected = Set(cityPlaces.prefix(perDay * dayCount).map(\.id))
+            return
+        }
         let matching = cityPlaces.filter { $0.matches(interests) }
         selected = Set((matching.isEmpty ? cityPlaces : matching).map(\.id))
-        let perDay = preferences.preferences.pace.placesPerDay
         dayCount = min(7, max(dayCount, Int((Double(selected.count) / Double(perDay)).rounded(.up))))
     }
 
