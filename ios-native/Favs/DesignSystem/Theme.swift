@@ -217,6 +217,8 @@ struct GuideCover: View {
     var meta: String?
     var tone: Tone = .lime
     var height: CGFloat = 240
+    /// Favs illustration in the right-hand slot (event covers, design "Guide cover").
+    var illustration = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
@@ -232,9 +234,19 @@ struct GuideCover: View {
             if let meta { Text(meta).font(.subheadline.weight(.semibold)) }
         }
         .foregroundStyle(foreground)
+        .padding(.trailing, illustration ? 110 : 0)
         .padding(Spacing.xl)
         .frame(maxWidth: .infinity, minHeight: height, maxHeight: height, alignment: .topLeading)
-        .background(background, in: RoundedRectangle(cornerRadius: Radius.xl, style: .continuous))
+        .background(alignment: .bottomTrailing) {
+            if illustration {
+                ZStack(alignment: .bottomTrailing) {
+                    Circle().fill(.white.opacity(0.25)).frame(width: 200, height: 200).offset(x: 40, y: 30)
+                    Image("MapWalker").resizable().scaledToFit().frame(height: height).offset(x: -8, y: 14)
+                }
+            }
+        }
+        .background(background)
+        .clipShape(RoundedRectangle(cornerRadius: Radius.xl, style: .continuous))
     }
 
     /// Stable tone for a guide id, so the same guide keeps its color.
