@@ -1577,6 +1577,56 @@
         }
       }
     },
+    "IMPORTANT": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ВАЖНО"
+          }
+        }
+      }
+    },
+    "IMPORTANT · CLOSED": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ВАЖНО · ЗАКРЫТО"
+          }
+        }
+      }
+    },
+    "IMPORTANT · EVENT": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ВАЖНО · СОБЫТИЕ"
+          }
+        }
+      }
+    },
+    "IMPORTANT · HOURS": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ВАЖНО · ЧАСЫ РАБОТЫ"
+          }
+        }
+      }
+    },
+    "IMPORTANT · NEW": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ВАЖНО · НОВОЕ"
+          }
+        }
+      }
+    },
     "If it rains": {
       "localizations": {
         "ru": {
@@ -1593,6 +1643,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "В подборках"
+          }
+        }
+      }
+    },
+    "Instagram post": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пост в Instagram"
           }
         }
       }
@@ -1877,6 +1937,16 @@
         }
       }
     },
+    "New on Instagram": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новое в Instagram"
+          }
+        }
+      }
+    },
     "Nicosia": {
       "localizations": {
         "ru": {
@@ -2023,6 +2093,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Открыто"
+          }
+        }
+      }
+    },
+    "Open @%@ on Instagram": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть @%@ в Instagram"
           }
         }
       }
@@ -2563,6 +2643,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Стокгольм"
+          }
+        }
+      }
+    },
+    "Stories": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сторис"
           }
         }
       }

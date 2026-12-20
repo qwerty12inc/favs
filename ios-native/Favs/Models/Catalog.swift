@@ -160,6 +160,43 @@ struct Guide: Codable, Identifiable, Hashable {
     /// The local who put the guide together ("Anna Lefèvre") and a line about them ("Barista, Le Marais").
     var author: String?
     var authorBio: String?
+
+    /// Texts in other languages, by language code: {"ru": {"title": …, "subtitle": …, "body": …, "authorBio": …}}.
+    /// Applied when the guide is decoded, so the rest of the app just reads title/subtitle/body.
+    struct Texts: Codable, Hashable {
+        var title: String?
+        var subtitle: String?
+        var body: String?
+        var authorBio: String?
+    }
+    var localized: [String: Texts]?
+
+    private enum CodingKeys: String, CodingKey {
+        case id, title, subtitle, city, coverURL, startDate, endDate, body, placeIDs, author, authorBio, localized
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id)
+        title = try c.decode(String.self, forKey: .title)
+        subtitle = try c.decodeIfPresent(String.self, forKey: .subtitle)
+        city = try c.decodeIfPresent(String.self, forKey: .city)
+        coverURL = try c.decodeIfPresent(URL.self, forKey: .coverURL)
+        startDate = try c.decodeIfPresent(String.self, forKey: .startDate)
+        endDate = try c.decodeIfPresent(String.self, forKey: .endDate)
+        body = try c.decodeIfPresent(String.self, forKey: .body)
+        placeIDs = try c.decode([String].self, forKey: .placeIDs)
+        author = try c.decodeIfPresent(String.self, forKey: .author)
+        authorBio = try c.decodeIfPresent(String.self, forKey: .authorBio)
+        localized = try c.decodeIfPresent([String: Texts].self, forKey: .localized)
+        // The app's language (the one it shows its UI in), e.g. "ru".
+        if let lang = Bundle.main.preferredLocalizations.first?.prefix(2), let t = localized?[String(lang)] {
+            title = t.title ?? title
+            subtitle = t.subtitle ?? subtitle
+            body = t.body ?? body
+            authorBio = t.authorBio ?? authorBio
+        }
+    }
 }
 
 /// Exhibitions file published weekly next to the catalog (events/exhibitions.json).

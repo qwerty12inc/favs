@@ -19,6 +19,8 @@ struct PlaceDetailView: View {
     @State private var google: GooglePlaceDetails.Info?
     private var googlePhotos: [GooglePlaceDetails.Photo] { google?.photos ?? [] }
     @State private var photoIndex = 0
+    /// The place's own Instagram account from the daily feed (design 04a, variant A).
+    @State private var instagram: InstagramFeed.Account?
 
     private static let heroHeight: CGFloat = 380
 
@@ -29,6 +31,7 @@ struct PlaceDetailView: View {
                 head.padding(.horizontal, Spacing.md)
                 actions
                 why.padding(.horizontal, Spacing.md)
+                if let instagram { InstagramBlock(account: instagram).padding(.horizontal, Spacing.md) }
                 exhibitions.padding(.horizontal, Spacing.md)
                 info.padding(.horizontal, Spacing.md)
                 inGuides
@@ -40,6 +43,7 @@ struct PlaceDetailView: View {
         .overlay(alignment: .top) { navButtons }
         .toolbar(.hidden, for: .navigationBar)
         .task(id: place.id) { await loadGoogle() }
+        .task(id: place.id) { instagram = await InstagramFeed.account(for: place.id) }
         .sheet(isPresented: $showsCalendar) {
             AddToCalendarSheet(place: place).ignoresSafeArea()
         }
@@ -375,5 +379,104 @@ struct PlaceDetailView: View {
         let item = MKMapItem(placemark: MKPlacemark(coordinate: place.coordinates.clLocation))
         item.name = place.name
         item.openInMaps(launchOptions: [MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeWalking])
+    }
+}
+
+/// "New on Instagram" (design 04a, variant A): stories button when there's a fresh post, an
+/// "Important" banner for hours / closures / events, the three latest posts and the newest caption.
+struct InstagramBlock: View {
+    let account: InstagramFeed.Account
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            header
+            if let important = account.important { banner(important) }
+            HStack(spacing: Spacing.xs) {
+                ForEach(account.posts.prefix(3)) { post in thumb(post) }
+            }
+            if let latest = account.posts.first {
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
+                    if let caption = latest.shortCaption {
+                        Text(caption).font(.subheadline).foregroundStyle(Color.favsTextPrimary).lineLimit(2)
+                    }
+                    Text("@\(account.username)\(latest.date.map { " · " + $0.formatted(.relative(presentation: .named)) } ?? "")")
+                        .font(.footnote).foregroundStyle(Color.favsTextTertiary)
+                }
+            }
+        }
+    }
+
+    private var header: some View {
+        HStack(spacing: Spacing.xs) {
+            Image(systemName: "camera.circle.fill")
+                .font(.system(size: 22))
+                .foregroundStyle(LinearGradient(colors: [.orange, .pink, .purple], startPoint: .bottomLeading, endPoint: .topTrailing))
+                .accessibilityHidden(true)
+            Text("New on Instagram").font(.title3.weight(.semibold)).foregroundStyle(Color.favsTextPrimary)
+            Spacer()
+            if account.isFresh, let url = account.profileURL {
+                Button { openURL(url) } label: {
+                    HStack(spacing: 6) {
+                        Circle()
+                            .strokeBorder(AngularGradient(colors: [.yellow, .orange, .pink, .purple, .yellow], center: .center), lineWidth: 2.5)
+                            .background(Circle().fill(Color.favsInverse).padding(4))
+                            .frame(width: 24, height: 24)
+                        Text("Stories").font(.subheadline.weight(.semibold)).foregroundStyle(Color.favsTextPrimary)
+                    }
+                    .padding(.leading, 4).padding(.trailing, 12).padding(.vertical, 4)
+                    .background(Capsule().fill(Color.favsSurface).overlay(Capsule().strokeBorder(Color.favsBorder)))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Open @\(account.username) on Instagram")
+            }
+        }
+    }
+
+    private func banner(_ post: InstagramFeed.Post) -> some View {
+        let (icon, kind): (String, LocalizedStringKey) = switch post.importantKind {
+        case "hours": ("clock", "IMPORTANT · HOURS")
+        case "closed": ("xmark.octagon", "IMPORTANT · CLOSED")
+        case "event": ("calendar", "IMPORTANT · EVENT")
+        case "new": ("sparkles", "IMPORTANT · NEW")
+        default: ("exclamationmark.circle", "IMPORTANT")
+        }
+        return Button { if let url = post.permalink { openURL(url) } } label: {
+            HStack(spacing: 10) {
+                Image(systemName: icon).font(.system(size: 20, weight: .semibold))
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(kind).font(.caption2.weight(.semibold))
+                    Text(post.shortCaption ?? "").font(.subheadline.weight(.semibold)).lineLimit(2)
+                        .multilineTextAlignment(.leading)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(.subheadline.weight(.semibold))
+            }
+            .foregroundStyle(Color.favsTextOnHighlight)
+            .padding(.horizontal, 14).padding(.vertical, Spacing.sm)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.favsSun, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func thumb(_ post: InstagramFeed.Post) -> some View {
+        Button { if let url = post.permalink { openURL(url) } } label: {
+            Color.favsSurfaceSecondary
+                .aspectRatio(1, contentMode: .fit)
+                .overlay { RemoteImage(url: post.imageURL) }
+                .overlay(alignment: .topTrailing) {
+                    if post.isCarousel || post.isVideo {
+                        Image(systemName: post.isVideo ? "play.fill" : "square.on.square")
+                            .font(.caption.weight(.bold)).foregroundStyle(.white)
+                            .shadow(color: .black.opacity(0.35), radius: 1.5, y: 1)
+                            .padding(8)
+                    }
+                }
+                .clipShape(RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .frame(maxWidth: .infinity)
+        .accessibilityLabel(post.shortCaption ?? String(localized: "Instagram post"))
     }
 }
