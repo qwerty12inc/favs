@@ -28,6 +28,19 @@ struct City: Codable, Identifiable, Hashable {
     var center: Coordinate
     var imageURL: URL?
     var categories: [Category]
+
+    private enum CodingKeys: String, CodingKey { case id, name, country, center, imageURL, categories }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id)
+        // City names are translated in Localizable.xcstrings ("Paris" → "Париж"); the raw JSON is what gets cached.
+        name = String(localized: String.LocalizationValue(try c.decode(String.self, forKey: .name)))
+        country = try c.decodeIfPresent(String.self, forKey: .country)
+        center = try c.decode(Coordinate.self, forKey: .center)
+        imageURL = try c.decodeIfPresent(URL.self, forKey: .imageURL)
+        categories = try c.decode([Category].self, forKey: .categories)
+    }
 }
 
 struct Category: Codable, Hashable, Identifiable {

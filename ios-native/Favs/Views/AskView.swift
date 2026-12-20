@@ -20,12 +20,12 @@ struct AskView: View {
 
     private var city: City? { catalog.city(id: cityID) ?? catalog.cities.first }
 
-    private let suggestions = [
-        "Coffee near me that's open now",
-        "A quiet place to work on my laptop",
-        "Somewhere nice for breakfast",
-        "Dog-friendly cafe with a terrace",
-    ]
+    private var suggestions: [String] { [
+        String(localized: "Coffee near me that's open now"),
+        String(localized: "A quiet place to work on my laptop"),
+        String(localized: "Somewhere nice for breakfast"),
+        String(localized: "Dog-friendly cafe with a terrace"),
+    ] }
 
     var body: some View {
         NavigationStack {

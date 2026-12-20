@@ -346,8 +346,6 @@ struct ExploreView: View {
                            within: 40_000)
     }
 
-    /// Flies to the city picked in About, if any. Returns whether it did.
-    @discardableResult
     /// Puts the map on a city once the catalog is there (it is read in the background at launch).
     private func placeMap() {
         guard !catalog.cities.isEmpty else { return }
@@ -359,6 +357,8 @@ struct ExploreView: View {
         openUserCity()
     }
 
+    /// Flies to the city picked elsewhere (home, profile), if any. Returns whether it did.
+    @discardableResult
     private func handleJump() -> Bool {
         guard !jumpCityID.isEmpty, let c = catalog.city(id: jumpCityID) else { return false }
         jumpCityID = ""

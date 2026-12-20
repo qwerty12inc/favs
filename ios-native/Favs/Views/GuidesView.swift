@@ -280,8 +280,7 @@ extension Guide {
 
     private static func format(_ date: Date, _ pattern: String) -> String {
         let f = DateFormatter()
-        f.locale = Locale(identifier: "en_US")
-        f.dateFormat = pattern
+        f.setLocalizedDateFormatFromTemplate(pattern)
         return f.string(from: date)
     }
 
