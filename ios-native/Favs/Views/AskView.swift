@@ -9,6 +9,8 @@ struct AskView: View {
     @State private var showsPreferences = false
     /// Same city as Explore.
     @AppStorage("explore.cityID") private var cityID: String = ""
+    /// Set by "Ask about this place" on a place card: asked as soon as the tab opens.
+    @AppStorage("ask.prefill") private var prefill = ""
 
     @State private var request = ""
     @State private var asked: String?
@@ -50,7 +52,8 @@ struct AskView: View {
             .navigationTitle("Ask Favs")
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0) }
-            .onAppear { location.request() }
+            .onAppear { location.request(); askPrefill() }
+            .onChange(of: prefill) { askPrefill() }
             .sheet(isPresented: $showsPreferences) {
                 NavigationStack { PreferencesForm() }
             }
@@ -124,6 +127,13 @@ struct AskView: View {
         }
         .padding(.horizontal).padding(.vertical, 8)
         .background(.bar)
+    }
+
+    private func askPrefill() {
+        guard !prefill.isEmpty else { return }
+        let text = prefill
+        prefill = ""
+        send(text)
     }
 
     private func send(_ text: String) {

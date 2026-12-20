@@ -139,6 +139,9 @@ struct Guide: Codable, Identifiable, Hashable {
     var endDate: String?
     var body: String?
     var placeIDs: [String]
+    /// The local who put the guide together ("Anna Lefèvre") and a line about them ("Barista, Le Marais").
+    var author: String?
+    var authorBio: String?
 }
 
 /// Exhibitions file published weekly next to the catalog (events/exhibitions.json).

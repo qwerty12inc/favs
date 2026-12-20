@@ -1,76 +1,262 @@
 import SwiftUI
 import MapKit
+import CoreLocation
 
+/// Place card per Figma "04 Место": full-bleed photo with glass buttons, badges and name,
+/// actions, "Why go", an info group (hours, address, ask) and the guides the place is in.
 struct PlaceDetailView: View {
     let place: Place
     @Environment(CatalogStore.self) private var catalog
     @Environment(FavoritesStore.self) private var favorites
+    @Environment(LocationProvider.self) private var location
     @Environment(\.openURL) private var openURL
+    @Environment(\.dismiss) private var dismiss
+    @AppStorage("root.tab") private var tab = "explore"
+    @AppStorage("ask.prefill") private var askPrefill = ""
     @State private var showsCalendar = false
+    @State private var showsHours = false
     @State private var google: GooglePlaceDetails.Info?
     private var googlePhotos: [GooglePlaceDetails.Photo] { google?.photos ?? [] }
     @State private var photoIndex = 0
 
+    private static let heroHeight: CGFloat = 380
+
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                photos
-                VStack(alignment: .leading, spacing: 8) {
-                    let badges = (place.badges ?? []).filter { !$0.source.isEmpty }
-                    if !badges.isEmpty {
-                        HStack(spacing: 6) {
-                            ForEach(badges, id: \.self) { FavsBadge(title: $0.title, tone: .sun) }
-                        }
-                    }
-                    Text(place.name).font(.title.bold()).foregroundStyle(Color.favsTextPrimary)
-                    rating
-                    let subtitle = [place.kindTitle].compactMap { $0 } + (place.cuisines ?? []) + place.labels
-                    if !subtitle.isEmpty {
-                        HStack(alignment: .firstTextBaseline, spacing: 6) {
-                            Circle().fill(PlaceCategory.color(place.category)).frame(width: 8, height: 8)
-                            Text(subtitle.joined(separator: " · "))
-                                .font(.subheadline).foregroundStyle(Color.favsTextSecondary)
-                        }
-                    }
-                }
+            VStack(alignment: .leading, spacing: Spacing.lg) {
+                hero
+                head.padding(.horizontal, Spacing.md)
                 actions
-                if let text = place.description, !text.isEmpty {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("WHY GO").font(.caption2.weight(.semibold)).foregroundStyle(Color.favsAccent)
-                        Text(text).font(.callout).foregroundStyle(Color.favsTextPrimary)
-                    }
-                    .padding(Spacing.md)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color.favsAccentSoft, in: RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
-                }
-                exhibitions
-                if let address = place.address, !address.isEmpty {
-                    Label(address, systemImage: "mappin.and.ellipse").font(.subheadline)
-                }
-                if let hours = place.openingHours, !hours.isEmpty {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Label("Opening hours", systemImage: "clock").font(.subheadline.weight(.semibold))
-                        ForEach(hours, id: \.self) { Text($0).font(.caption).foregroundStyle(.secondary) }
-                    }
-                }
+                why.padding(.horizontal, Spacing.md)
+                exhibitions.padding(.horizontal, Spacing.md)
+                info.padding(.horizontal, Spacing.md)
+                inGuides
             }
-            .padding()
+            .padding(.bottom, 120)
         }
+        .ignoresSafeArea(edges: .top)
         .background(Color.favsCanvas)
-        .navigationBarTitleDisplayMode(.inline)
+        .overlay(alignment: .top) { navButtons }
+        .toolbar(.hidden, for: .navigationBar)
         .task(id: place.id) { await loadGoogle() }
         .sheet(isPresented: $showsCalendar) {
             AddToCalendarSheet(place: place).ignoresSafeArea()
         }
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button { favorites.toggle(place) } label: {
-                    Image(systemName: favorites.contains(place) ? "bookmark.fill" : "bookmark")
+    }
+
+    // MARK: Photo
+
+    /// Glass back / share / bookmark buttons floating over the photo.
+    private var navButtons: some View {
+        HStack {
+            FavsIconButton(systemImage: "chevron.left", label: "Back") { dismiss() }
+            Spacer()
+            HStack(spacing: Spacing.xs) {
+                ShareLink(item: shareText) {
+                    Image(systemName: "square.and.arrow.up")
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(Color.favsTextPrimary)
+                        .frame(width: 44, height: 44)
                 }
-                .accessibilityLabel(favorites.contains(place) ? "Remove from saved" : "Save")
+                .favsGlass(in: Circle())
+                .accessibilityLabel("Share")
+                FavsIconButton(systemImage: favorites.contains(place) ? "bookmark.fill" : "bookmark",
+                               label: favorites.contains(place) ? "Remove from saved" : "Save") {
+                    favorites.toggle(place)
+                }
             }
-            ToolbarItem(placement: .topBarTrailing) {
-                ShareLink(item: shareText)
+        }
+        .padding(.horizontal, Spacing.md)
+        .padding(.top, Spacing.xxs)
+    }
+
+    private var photoItems: [(URL, GooglePlaceDetails.Photo?)] {
+        let own = place.photos ?? []
+        if !own.isEmpty { return own.map { ($0, nil) } }
+        return googlePhotos.map { ($0.url, $0) }
+    }
+
+    /// Full-bleed photo pager; a warm gradient when the place has no photo.
+    @ViewBuilder private var hero: some View {
+        let items = photoItems
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
+            ZStack(alignment: .bottom) {
+                LinearGradient(colors: [Color(red: 0.96, green: 0.83, blue: 0.62), Color(red: 0.62, green: 0.38, blue: 0.22)],
+                               startPoint: .topLeading, endPoint: .bottomTrailing)
+                if !items.isEmpty {
+                    TabView(selection: $photoIndex) {
+                        ForEach(Array(items.enumerated()), id: \.offset) { i, item in
+                            RemoteImage(url: item.0)
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                .clipped()
+                                .tag(i)
+                        }
+                    }
+                    .tabViewStyle(.page(indexDisplayMode: items.count > 1 ? .always : .never))
+                }
+            }
+            .frame(height: Self.heroHeight)
+            .clipped()
+            photoCredit.padding(.horizontal, Spacing.md)
+        }
+    }
+
+    @ViewBuilder private var photoCredit: some View {
+        if !(place.photos ?? []).isEmpty {
+            if let credit = place.photoCredit, !credit.isEmpty {
+                Text("Photo: \(credit)").font(.caption2).foregroundStyle(Color.favsTextTertiary).lineLimit(2)
+            }
+        } else if !googlePhotos.isEmpty {
+            googleAttribution
+        }
+    }
+
+    // MARK: Head
+
+    private var openState: OpenState { PlaceMatcher.openState(place.openingHours, at: .now) }
+
+    private var head: some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            let badges = (place.badges ?? []).filter { !$0.source.isEmpty }
+            if !badges.isEmpty || openState != .unknown {
+                HStack(spacing: 6) {
+                    ForEach(badges, id: \.self) { FavsBadge(title: $0.title, tone: .sun) }
+                    switch openState {
+                    case .open(let closes): FavsBadge(title: String(localized: "Open until \(closes)"), tone: .ink)
+                    case .closed(let opens):
+                        FavsBadge(title: opens.map { String(localized: "Closed · opens \($0)") } ?? String(localized: "Closed today"),
+                                  tone: .accent)
+                    case .unknown: EmptyView()
+                    }
+                }
+            }
+            Text(place.name).font(.title.bold()).foregroundStyle(Color.favsTextPrimary)
+            if !subtitle.isEmpty {
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Circle().fill(PlaceCategory.color(place.category)).frame(width: 8, height: 8)
+                    Text(subtitle).font(.subheadline).foregroundStyle(Color.favsTextSecondary)
+                }
+            }
+            rating
+        }
+    }
+
+    /// "Specialty coffee · Brunch · 350 m".
+    private var subtitle: String {
+        var parts = [place.kindTitle].compactMap { $0 } + (place.cuisines ?? [])
+        if parts.isEmpty { parts = Array(place.labels.prefix(2)) }
+        if let d = distanceText { parts.append(d) }
+        return parts.joined(separator: " · ")
+    }
+
+    private var distanceText: String? {
+        guard let here = location.location else { return nil }
+        let meters = CLLocation(latitude: place.coordinates.latitude, longitude: place.coordinates.longitude).distance(from: here)
+        guard meters < 50_000 else { return nil }
+        return Measurement(value: meters, unit: UnitLength.meters).formatted(.measurement(width: .abbreviated, usage: .road))
+    }
+
+    // MARK: Why go
+
+    /// The guide this place is in that has an author: their words carry the "from locals" promise.
+    private var guideWithAuthor: Guide? {
+        catalog.guides.first { $0.placeIDs.contains(place.id) && $0.author != nil }
+    }
+
+    @ViewBuilder private var why: some View {
+        if let text = place.description, !text.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("WHY GO").font(.caption2.weight(.semibold)).foregroundStyle(Color.favsAccent)
+                Text(text).font(.callout).foregroundStyle(Color.favsTextPrimary)
+                if let guide = guideWithAuthor, let author = guide.author {
+                    HStack(spacing: 10) {
+                        Circle()
+                            .fill(LinearGradient(colors: [.favsSun, .favsAccent], startPoint: .topLeading, endPoint: .bottomTrailing))
+                            .frame(width: 36, height: 36)
+                        VStack(alignment: .leading, spacing: 0) {
+                            Text(author).font(.subheadline.weight(.semibold)).foregroundStyle(Color.favsTextPrimary)
+                            Text("Author of “\(guide.title)”").font(.footnote).foregroundStyle(Color.favsTextSecondary)
+                        }
+                    }
+                }
+            }
+            .padding(Spacing.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.favsAccentSoft, in: RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
+        }
+    }
+
+    // MARK: Info
+
+    /// Today's hours, e.g. "08:00–21:00", "Closed" or nil when unknown.
+    private var todayHours: String? {
+        guard let hours = place.openingHours else { return nil }
+        let weekday = Calendar.current.component(.weekday, from: .now)
+        guard let today = PlaceMatcher.intervals(hours, weekday: weekday) else { return nil }
+        if today.isEmpty { return String(localized: "Closed") }
+        return today.map { "\(Self.clock($0.0))–\(Self.clock($0.1))" }.joined(separator: ", ")
+    }
+
+    private static func clock(_ m: Int) -> String { String(format: "%02d:%02d", (m / 60) % 24, m % 60) }
+
+    private var info: some View {
+        FavsListGroup {
+            if let today = todayHours {
+                Button { withAnimation { showsHours.toggle() } } label: {
+                    FavsListRow(systemImage: "calendar", iconColor: .favsTextPrimary, title: "Hours", value: today)
+                }
+                .buttonStyle(.plain)
+                if showsHours, let hours = place.openingHours {
+                    VStack(alignment: .leading, spacing: 4) {
+                        ForEach(hours, id: \.self) { Text($0).font(.footnote).foregroundStyle(Color.favsTextSecondary) }
+                    }
+                    .padding(.leading, 52).padding(.trailing, Spacing.md).padding(.bottom, Spacing.sm)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                FavsListDivider()
+            }
+            if let address = place.address, !address.isEmpty {
+                Button { openRoute() } label: {
+                    FavsListRow(systemImage: "mappin.and.ellipse", title: "Address", value: address)
+                }
+                .buttonStyle(.plain)
+                FavsListDivider()
+            }
+            if let site = place.website {
+                Button { openURL(site) } label: {
+                    FavsListRow(systemImage: "safari", iconColor: .favsTextPrimary, title: "Website", value: site.host())
+                }
+                .buttonStyle(.plain)
+                FavsListDivider()
+            }
+            Button {
+                askPrefill = String(localized: "Tell me about \(place.name)")
+                tab = "ask"
+            } label: {
+                FavsListRow(systemImage: "sparkles", title: "Ask about this place")
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    // MARK: In guides
+
+    @ViewBuilder private var inGuides: some View {
+        let guides = catalog.guides.filter { $0.placeIDs.contains(place.id) }
+        if !guides.isEmpty {
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                FavsSectionHeader(title: String(localized: "In guides")).padding(.horizontal, Spacing.md)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: Spacing.xs) {
+                        ForEach(guides) { guide in
+                            NavigationLink { GuideDetailView(guide: guide) } label: {
+                                GuideTile(title: guide.title, tone: GuideCover.tone(for: guide.id))
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(.horizontal, Spacing.md)
+                }
             }
         }
     }
@@ -102,34 +288,6 @@ struct PlaceDetailView: View {
                 }
             }
         }
-    }
-
-    @ViewBuilder private var photos: some View {
-        let urls = place.photos ?? []
-        if !urls.isEmpty {
-            VStack(alignment: .leading, spacing: 4) {
-                gallery(urls.map { ($0, nil as GooglePlaceDetails.Photo?) })
-                if let credit = place.photoCredit, !credit.isEmpty {
-                    Text("Photo: \(credit)").font(.caption2).foregroundStyle(.secondary).lineLimit(2)
-                }
-            }
-        } else if !googlePhotos.isEmpty {
-            VStack(alignment: .leading, spacing: 4) {
-                gallery(googlePhotos.map { ($0.url, $0) })
-                googleAttribution
-            }
-        }
-    }
-
-    private func gallery(_ items: [(URL, GooglePlaceDetails.Photo?)]) -> some View {
-        TabView(selection: $photoIndex) {
-            ForEach(Array(items.enumerated()), id: \.offset) { i, item in
-                RemoteImage(url: item.0).tag(i)
-            }
-        }
-        .tabViewStyle(.page)
-        .frame(height: 260)
-        .clipShape(RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
     }
 
     /// Google requires the photo's author and Google itself to be credited next to the photo.
@@ -185,19 +343,15 @@ struct PlaceDetailView: View {
                     Button { openURL(tel) } label: { Label("Call", systemImage: "phone.fill") }
                         .buttonStyle(.favsTinted)
                 }
-                Button { showsCalendar = true } label: { Label("Calendar", systemImage: "calendar.badge.plus") }
-                    .buttonStyle(.favsTinted)
                 if let insta = place.instagramURL {
                     Button { openURL(insta) } label: { Label("Instagram", systemImage: "camera") }
                         .buttonStyle(.favsTinted)
                 }
-                if let site = place.website {
-                    Button { openURL(site) } label: { Label("Website", systemImage: "safari") }
-                        .buttonStyle(.favsTinted)
-                }
+                Button { showsCalendar = true } label: { Label("Add to calendar", systemImage: "calendar.badge.plus") }
+                    .buttonStyle(.favsTinted)
             }
+            .padding(.horizontal, Spacing.md)
         }
-        .scrollClipDisabled()
     }
 
     private var shareText: String {

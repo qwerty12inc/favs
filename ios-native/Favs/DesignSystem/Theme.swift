@@ -244,15 +244,103 @@ struct GuideCover: View {
         return all[sum % all.count]
     }
 
-    private var background: Color {
-        switch tone {
+    private var background: Color { tone.background }
+    private var foreground: Color { tone.foreground }
+}
+
+extension GuideCover.Tone {
+    var background: Color {
+        switch self {
         case .lime: .favsLime; case .sun: .favsSun; case .cobalt: .favsCobalt; case .tomato: .favsAccent; case .ink: .favsInverse
         }
     }
 
-    private var foreground: Color {
-        switch tone { case .lime, .sun: .favsTextOnHighlight; case .cobalt, .tomato: .white; case .ink: .favsTextInverse }
+    var foreground: Color {
+        switch self { case .lime, .sun: .favsTextOnHighlight; case .cobalt, .tomato: .white; case .ink: .favsTextInverse }
     }
+}
+
+/// Small guide tile (140 × 84) for "In guides" and saved guides rows.
+struct GuideTile: View {
+    let title: String
+    let tone: GuideCover.Tone
+    var width: CGFloat = 140
+    var height: CGFloat = 84
+
+    var body: some View {
+        Text(title.uppercased())
+            .font(.system(size: 15, weight: .black))
+            .lineLimit(2)
+            .minimumScaleFactor(0.8)
+            .multilineTextAlignment(.leading)
+            .foregroundStyle(tone.foreground)
+            .padding(12)
+            .frame(width: width, height: height, alignment: .bottomLeading)
+            .background(tone.background, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
+    }
+}
+
+/// 44 pt round glass button over photos and maps (back, share, bookmark).
+struct FavsIconButton: View {
+    let systemImage: String
+    let label: LocalizedStringKey
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: systemImage)
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(Color.favsTextPrimary)
+                .frame(width: 44, height: 44)
+                .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .favsGlass(in: Circle())
+        .accessibilityLabel(label)
+    }
+}
+
+/// Row of an inset grouped list on a white surface: icon, title, value, chevron.
+struct FavsListRow: View {
+    let systemImage: String
+    var iconColor: Color = .favsAccent
+    let title: LocalizedStringKey
+    var value: String?
+    var showsChevron = true
+
+    var body: some View {
+        HStack(spacing: Spacing.sm) {
+            Image(systemName: systemImage)
+                .font(.system(size: 19))
+                .foregroundStyle(iconColor)
+                .frame(width: 24)
+            Text(title).font(.body).foregroundStyle(Color.favsTextPrimary)
+            Spacer(minLength: Spacing.xs)
+            if let value {
+                Text(value).font(.body).foregroundStyle(Color.favsTextTertiary).lineLimit(1)
+            }
+            if showsChevron {
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Color.favsTextTertiary)
+            }
+        }
+        .padding(.horizontal, Spacing.md)
+        .frame(minHeight: 52)
+        .contentShape(Rectangle())
+    }
+}
+
+/// White rounded group holding list rows; put `FavsListDivider()` between rows.
+struct FavsListGroup<Content: View>: View {
+    @ViewBuilder let content: Content
+    var body: some View {
+        VStack(spacing: 0) { content }
+            .background(Color.favsSurface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+}
+
+struct FavsListDivider: View {
+    var body: some View { Divider().padding(.leading, 52) }
 }
 
 #Preview("Design system") {
