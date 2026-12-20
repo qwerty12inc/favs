@@ -349,7 +349,11 @@ struct PlaceDetailView: View {
                         .buttonStyle(.favsTinted)
                 }
                 if let insta = place.instagramURL {
-                    Button { openURL(insta) } label: { Label("Instagram", systemImage: "camera") }
+                    Button { openURL(insta) } label: {
+                        Label { Text("Instagram") } icon: {
+                            Image("InstagramGlyph").resizable().scaledToFit().frame(width: 18, height: 18)
+                        }
+                    }
                         .buttonStyle(.favsTinted)
                 }
                 Button { showsCalendar = true } label: { Label("Add to calendar", systemImage: "calendar.badge.plus") }
@@ -409,8 +413,8 @@ struct InstagramBlock: View {
 
     private var header: some View {
         HStack(spacing: Spacing.xs) {
-            Image(systemName: "camera.circle.fill")
-                .font(.system(size: 22))
+            Image("InstagramGlyph")
+                .resizable().scaledToFit().frame(width: 22, height: 22)
                 .foregroundStyle(LinearGradient(colors: [.orange, .pink, .purple], startPoint: .bottomLeading, endPoint: .topTrailing))
                 .accessibilityHidden(true)
             Text("New on Instagram").font(.title3.weight(.semibold)).foregroundStyle(Color.favsTextPrimary)
