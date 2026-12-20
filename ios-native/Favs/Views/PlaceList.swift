@@ -55,7 +55,7 @@ struct PlaceRow: View {
 
     /// Kind or first labels, then distance: "Specialty coffee · 350 m".
     private var meta: String {
-        let what = place.kindTitle ?? place.labels.prefix(2).joined(separator: " · ")
+        let what = place.kindTitle ?? place.localizedLabels.prefix(2).joined(separator: " · ")
         return [what, distanceText].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
     }
 

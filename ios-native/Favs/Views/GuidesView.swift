@@ -255,7 +255,7 @@ struct GuideCard: View {
     let city: City?
     @Environment(CatalogStore.self) private var catalog
     var body: some View {
-        GuideCover(title: guide.title, kicker: guide.kicker(city: city), meta: "\(catalog.places(for: guide).count) places",
+        GuideCover(title: guide.title, kicker: guide.kicker(city: city), meta: String(localized: "\(catalog.places(for: guide).count) places"),
                    tone: GuideCover.tone(for: guide.id))
     }
 }

@@ -18,7 +18,7 @@ struct SharedListView: View {
                     ForEach(places) { place in
                         NavigationLink(value: place) { PlaceRow(place: place) }
                             .swipeActions {
-                                Button(favorites.contains(place) ? "Unsave" : "Save") { favorites.toggle(place) }
+                                Button(LocalizedStringKey(favorites.contains(place) ? "Unsave" : "Save")) { favorites.toggle(place) }
                                     .tint(.accentColor)
                             }
                     }
@@ -43,7 +43,7 @@ struct SharedListView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(unsaved.isEmpty ? "All saved" : "Save all") {
+                    Button(LocalizedStringKey(unsaved.isEmpty ? "All saved" : "Save all")) {
                         for place in unsaved.reversed() { favorites.toggle(place) }
                         dismiss()
                         onSavedAll()

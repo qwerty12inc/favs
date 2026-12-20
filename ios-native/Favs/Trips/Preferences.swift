@@ -9,16 +9,16 @@ struct TravelPreferences: Codable, Equatable {
         var id: String { rawValue }
         var title: String {
             switch self {
-            case .early: "Early bird"
-            case .regular: "Somewhere in between"
-            case .late: "Night owl"
+            case .early: String(localized: "Early bird")
+            case .regular: String(localized: "Somewhere in between")
+            case .late: String(localized: "Night owl")
             }
         }
         var subtitle: String {
             switch self {
-            case .early: "Coffee at 8:00"
-            case .regular: "Coffee at 9:30"
-            case .late: "Coffee at 11:00"
+            case .early: String(localized: "Coffee at 8:00")
+            case .regular: String(localized: "Coffee at 9:30")
+            case .late: String(localized: "Coffee at 11:00")
             }
         }
         /// First coffee of the day, minutes from midnight.
@@ -36,9 +36,9 @@ struct TravelPreferences: Codable, Equatable {
         var id: String { rawValue }
         var title: String {
             switch self {
-            case .relaxed: "Relaxed"
-            case .balanced: "Balanced"
-            case .packed: "Packed"
+            case .relaxed: String(localized: "Relaxed")
+            case .balanced: String(localized: "Balanced")
+            case .packed: String(localized: "Packed")
             }
         }
         var placesPerDay: Int {
@@ -55,8 +55,8 @@ struct TravelPreferences: Codable, Equatable {
         var id: String { rawValue }
         var title: String {
             switch self {
-            case .walk: "On foot"
-            case .transit: "On foot and public transport"
+            case .walk: String(localized: "On foot")
+            case .transit: String(localized: "On foot and public transport")
             }
         }
         /// Average door-to-door speed, meters per minute.
@@ -73,11 +73,11 @@ struct TravelPreferences: Codable, Equatable {
         var id: String { rawValue }
         var title: String {
             switch self {
-            case .coffee: "Coffee"
-            case .food: "Food"
-            case .bars: "Bars"
-            case .culture: "Museums and galleries"
-            case .shopping: "Shops"
+            case .coffee: String(localized: "Coffee")
+            case .food: String(localized: "Food")
+            case .bars: String(localized: "Bars")
+            case .culture: String(localized: "Museums and galleries")
+            case .shopping: String(localized: "Shops")
             }
         }
     }
@@ -87,9 +87,9 @@ struct TravelPreferences: Codable, Equatable {
         var id: String { rawValue }
         var title: String {
             switch self {
-            case .none: "No restrictions"
-            case .vegetarian: "Vegetarian"
-            case .vegan: "Vegan"
+            case .none: String(localized: "No restrictions")
+            case .vegetarian: String(localized: "Vegetarian")
+            case .vegan: String(localized: "Vegan")
             }
         }
     }

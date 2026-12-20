@@ -146,9 +146,9 @@ struct SavedView: View {
                 tab = "explore"
             }
             if shownPlaces.isEmpty {
-                Text(segment == .been
+                Text(LocalizedStringKey(segment == .been
                      ? "Mark places you've been to on their page, and they'll gather here."
-                     : "Tap the bookmark on a place to keep it here. Then plan a trip with your saved places.")
+                     : "Tap the bookmark on a place to keep it here. Then plan a trip with your saved places."))
                     .font(.subheadline).foregroundStyle(Color.favsTextSecondary)
                     .padding(.vertical, Spacing.sm)
             }

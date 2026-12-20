@@ -63,7 +63,7 @@ struct TripView: View {
                     HStack {
                         Spacer()
                         if isAdding { ProgressView() } else {
-                            Label(trip.addedToCalendarAt == nil ? "Add to Calendar" : "Add to Calendar again",
+                            Label(LocalizedStringKey(trip.addedToCalendarAt == nil ? "Add to Calendar" : "Add to Calendar again"),
                                   systemImage: "calendar.badge.plus").font(.headline)
                         }
                         Spacer()
@@ -144,8 +144,8 @@ struct TripView: View {
     }
 
     private func dayTitle(_ trip: Trip, _ d: Int) -> String {
-        guard let date = trip.date(ofDay: d) else { return "Day \(d + 1)" }
-        return "Day \(d + 1) · " + date.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
+        guard let date = trip.date(ofDay: d) else { return String(localized: "Day \(d + 1)") }
+        return String(localized: "Day \(d + 1)") + " · " + date.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
     }
 
     private func cityName(_ trip: Trip) -> String {
@@ -183,7 +183,7 @@ struct TripView: View {
             var updated = trip
             updated.addedToCalendarAt = .now
             trips.save(updated)
-            result = "Added \(count) \(count == 1 ? "event" : "events") to your calendar."
+            result = String(localized: "Added \(count) events to your calendar.")
         } catch {
             result = error.localizedDescription
         }
@@ -201,7 +201,7 @@ private struct StopRow: View {
                 .frame(width: 48, alignment: .leading)
             VStack(alignment: .leading, spacing: 2) {
                 Text(place.name).font(.body)
-                Text([place.kindTitle, "\(stop.duration) min"].compactMap { $0 }.joined(separator: " · "))
+                Text([place.kindTitle, String(localized: "\(stop.duration) min")].compactMap { $0 }.joined(separator: " · "))
                     .font(.caption).foregroundStyle(.secondary)
                 if stop.mayBeClosed {
                     Label("May be closed at this time", systemImage: "exclamationmark.triangle")

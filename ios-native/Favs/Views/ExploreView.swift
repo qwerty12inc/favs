@@ -172,7 +172,7 @@ struct ExploreView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityHint(expanded ? "Shows fewer places" : "Shows more places")
+            .accessibilityHint(LocalizedStringKey(expanded ? "Shows fewer places" : "Shows more places"))
             ScrollView {
                 VStack(spacing: 0) {
                     ForEach(shown) { place in
@@ -401,7 +401,7 @@ struct ExploreView: View {
 
 struct FilterBar: View {
     let filters: [String]
-    var title: (String) -> String = { $0.prefix(1).uppercased() + $0.dropFirst() }
+    var title: (String) -> String = { String(localized: String.LocalizationValue($0.prefix(1).uppercased() + $0.dropFirst())) }
     /// Category dot color, if the filters are categories.
     var dot: ((String) -> Color)?
     /// Chips over the map get a glass background.
@@ -414,11 +414,11 @@ struct FilterBar: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
                 if let openNow {
-                    FavsChip(title: "Open now", dot: .green, isOn: openNow.wrappedValue, onGlass: onGlass) {
+                    FavsChip(title: String(localized: "Open now"), dot: .green, isOn: openNow.wrappedValue, onGlass: onGlass) {
                         openNow.wrappedValue.toggle()
                     }
                 }
-                FavsChip(title: "All", isOn: selected == nil, onGlass: onGlass) { selected = nil }
+                FavsChip(title: String(localized: "All"), isOn: selected == nil, onGlass: onGlass) { selected = nil }
                 ForEach(filters, id: \.self) { f in
                     FavsChip(title: title(f), dot: dot?(f), isOn: selected == f, onGlass: onGlass) { selected = f }
                 }

@@ -145,7 +145,7 @@ struct PlaceDetailView: View {
     /// "Specialty coffee · Brunch · 350 m".
     private var subtitle: String {
         var parts = [place.kindTitle].compactMap { $0 } + (place.cuisines ?? [])
-        if parts.isEmpty { parts = Array(place.labels.prefix(2)) }
+        if parts.isEmpty { parts = Array(place.localizedLabels.prefix(2)) }
         if let d = distanceText { parts.append(d) }
         return parts.joined(separator: " · ")
     }
@@ -327,7 +327,7 @@ struct PlaceDetailView: View {
             }
             .font(.subheadline).foregroundStyle(Color.favsTextSecondary)
             if let url = google?.mapsURL {
-                Link(destination: url) { label }.accessibilityLabel("Google rating \(value), open in Google Maps")
+                Link(destination: url) { label }.accessibilityLabel("Google rating \(value.formatted(.number.precision(.fractionLength(1)))), open in Google Maps")
             } else {
                 label
             }
@@ -351,7 +351,7 @@ struct PlaceDetailView: View {
                 Button { showsCalendar = true } label: { Label("Add to calendar", systemImage: "calendar.badge.plus") }
                     .buttonStyle(.favsTinted)
                 Button { visits.toggleVisited(place) } label: {
-                    Label(visits.hasVisited(place) ? "Been here" : "I've been",
+                    Label(LocalizedStringKey(visits.hasVisited(place) ? "Been here" : "I've been"),
                           systemImage: visits.hasVisited(place) ? "checkmark.circle.fill" : "checkmark.circle")
                 }
                 .buttonStyle(.favsTinted)

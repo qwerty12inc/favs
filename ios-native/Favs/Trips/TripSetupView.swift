@@ -63,7 +63,7 @@ struct TripSetupView: View {
                     }
                     DatePicker("First day", selection: $firstDay, in: Calendar.current.startOfDay(for: .now)...,
                                displayedComponents: .date)
-                    Stepper("\(dayCount) \(dayCount == 1 ? "day" : "days")", value: $dayCount, in: 1...7)
+                    Stepper(String(localized: "\(dayCount) days"), value: $dayCount, in: 1...7)
                 } footer: {
                     Text(paceHint)
                 }
@@ -108,10 +108,10 @@ struct TripSetupView: View {
         let perDay = preferences.preferences.pace.placesPerDay
         let average = Double(selected.count) / Double(max(dayCount, 1))
         let rounded = Int(average.rounded(.up))
-        let base = "About \(rounded) \(rounded == 1 ? "place" : "places") a day."
+        let base = String(localized: "About \(rounded) places a day.")
         if average > Double(perDay) {
             let needed = Int((Double(selected.count) / Double(perDay)).rounded(.up))
-            return base + " That's more than your \(perDay): add days (about \(needed)) or untick some places."
+            return base + " " + String(localized: "That's more than your \(perDay): add days (about \(needed)) or untick some places.")
         }
         return base
     }

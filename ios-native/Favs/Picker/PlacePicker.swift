@@ -29,7 +29,7 @@ enum PlacePicker {
         #if canImport(FoundationModels)
         if #available(iOS 26.0, *) { return AppleModel.unavailableReason }
         #endif
-        return "Apple Intelligence isn't available on this iPhone, so results are a simple keyword match."
+        return String(localized: "Apple Intelligence isn't available on this iPhone, so results are a simple keyword match.")
     }
 
     static func answer(_ request: String, places: [Place], cityName: String, here: CLLocation?) async -> PickerAnswer {
@@ -97,13 +97,13 @@ enum AppleModel {
         switch SystemLanguageModel.default.availability {
         case .available: return nil
         case .unavailable(.deviceNotEligible):
-            return "This iPhone doesn't support Apple Intelligence, so results are a simple keyword match."
+            return String(localized: "This iPhone doesn't support Apple Intelligence, so results are a simple keyword match.")
         case .unavailable(.appleIntelligenceNotEnabled):
-            return "Turn on Apple Intelligence in Settings for smarter picks. For now, results are a simple keyword match."
+            return String(localized: "Turn on Apple Intelligence in Settings for smarter picks. For now, results are a simple keyword match.")
         case .unavailable(.modelNotReady):
-            return "Apple Intelligence is still getting ready. For now, results are a simple keyword match."
+            return String(localized: "Apple Intelligence is still getting ready. For now, results are a simple keyword match.")
         case .unavailable:
-            return "Apple Intelligence isn't available, so results are a simple keyword match."
+            return String(localized: "Apple Intelligence isn't available, so results are a simple keyword match.")
         }
     }
 

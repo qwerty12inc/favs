@@ -67,8 +67,12 @@ struct Place: Codable, Identifiable, Hashable {
     var kindTitle: String? {
         guard let k = kind?.trimmingCharacters(in: .whitespaces), !k.isEmpty, k != "other" else { return nil }
         let words = k.replacingOccurrences(of: "_", with: " ")
-        return words.prefix(1).uppercased() + words.dropFirst()
+        // Known kinds are translated in Localizable.xcstrings ("Coffee shop" → "Кофейня"); others stay as they are.
+        return String(localized: String.LocalizationValue(words.prefix(1).uppercased() + words.dropFirst()))
     }
+
+    /// Labels from the catalog ("Outdoor Seating") in the app's language where there is a translation.
+    var localizedLabels: [String] { labels.map { String(localized: String.LocalizationValue($0)) } }
 
     var instagramURL: URL? {
         guard var handle = instagram?.trimmingCharacters(in: .whitespaces), !handle.isEmpty else { return nil }
@@ -119,11 +123,11 @@ enum PlaceCategory {
 
     static func title(_ category: String) -> String {
         switch category.lowercased() {
-        case "food": "Food & coffee"
-        case "drinks": "Drinks"
-        case "stay": "Stay"
-        case "culture": "Culture"
-        case "shop": "Shops"
+        case "food": String(localized: "Food & coffee")
+        case "drinks": String(localized: "Drinks")
+        case "stay": String(localized: "Stay")
+        case "culture": String(localized: "Culture")
+        case "shop": String(localized: "Shops")
         default: category.prefix(1).uppercased() + category.dropFirst()
         }
     }
@@ -207,14 +211,14 @@ struct Exhibition: Decodable, Identifiable, Hashable {
 
     /// "Until 10 Jan", "From 3 Feb to 1 Mar", "Permanent".
     var dates: String {
-        if isPermanent { return "Permanent collection" }
+        if isPermanent { return String(localized: "Permanent collection") }
         let f = Date.FormatStyle().day().month(.abbreviated)
         let today = Date.now
         if let start, start > today {
             if let end { return "\(start.formatted(f)) – \(end.formatted(f))" }
-            return "From \(start.formatted(f))"
+            return String(localized: "From \(start.formatted(f))")
         }
-        if let end { return "Until \(end.formatted(f))" }
-        return "On now"
+        if let end { return String(localized: "Until \(end.formatted(f))") }
+        return String(localized: "On now")
     }
 }
