@@ -129,11 +129,12 @@ struct ExploreView: View {
                 Button { tab = "ask" } label: {
                     HStack(spacing: Spacing.xs) {
                         Image(systemName: "magnifyingglass").foregroundStyle(Color.favsTextSecondary)
-                        Text("Coffee, brunch…").foregroundStyle(Color.favsTextSecondary).lineLimit(1)
+                        Text("Coffee, brunch…").foregroundStyle(Color.favsTextSecondary)
+                            .lineLimit(1).minimumScaleFactor(0.85)
                         Spacer(minLength: 0)
                         Image(systemName: "sparkles").foregroundStyle(Color.favsAccent)
                     }
-                    .padding(.horizontal, Spacing.md)
+                    .padding(.horizontal, 14)
                     .frame(height: 48)
                     .favsGlass(in: Capsule())
                 }
