@@ -40,16 +40,29 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-
-    // The iOS app's bundled catalog is the offline seed here too: one file, both apps.
-    sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("generated/seedAssets"))
 }
 
-val copySeedCatalog by tasks.registering(Copy::class) {
-    from(rootProject.file("../ios-native/Favs/Resources/catalog.json"))
-    into(layout.buildDirectory.dir("generated/seedAssets"))
+/** Copies the iOS app's bundled catalog into the APK's assets: one offline seed for both apps. */
+abstract class CopySeedCatalog : DefaultTask() {
+    @get:InputFile abstract val source: RegularFileProperty
+    @get:OutputDirectory abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        val out = outputDir.get().asFile.apply { mkdirs() }
+        source.get().asFile.copyTo(File(out, "catalog.json"), overwrite = true)
+    }
 }
-tasks.named("preBuild") { dependsOn(copySeedCatalog) }
+
+val copySeedCatalog = tasks.register<CopySeedCatalog>("copySeedCatalog") {
+    source.set(rootProject.file("../ios-native/Favs/Resources/catalog.json"))
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.assets?.addGeneratedSourceDirectory(copySeedCatalog, CopySeedCatalog::outputDir)
+    }
+}
 
 dependencies {
     implementation(platform(libs.compose.bom))
