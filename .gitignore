@@ -77,4 +77,4 @@ yarn-error.*
 
 
 /ios
-/android
+# /android is now the native Android app (was the Expo prebuild dir)

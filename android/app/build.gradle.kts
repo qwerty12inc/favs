@@ -1,0 +1,72 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
+}
+
+// Google Maps key (restricted to this app). Comes from the MAPS_API_KEY env var or gradle property,
+// never from the repo (it is public). Empty = the map shows no tiles, the rest of the app works.
+val mapsApiKey: String = System.getenv("MAPS_API_KEY") ?: (project.findProperty("MAPS_API_KEY") as String?) ?: ""
+val placesApiKey: String = System.getenv("PLACES_API_KEY") ?: (project.findProperty("PLACES_API_KEY") as String?) ?: ""
+
+android {
+    namespace = "website.favs.app"
+    compileSdk = 37
+
+    defaultConfig {
+        applicationId = "website.favs.app"
+        minSdk = 26
+        targetSdk = 36
+        versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
+        versionName = "1.2.0"
+        manifestPlaceholders["mapsApiKey"] = mapsApiKey
+        buildConfigField("String", "PLACES_API_KEY", "\"$placesApiKey\"")
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
+
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    // The iOS app's bundled catalog is the offline seed here too: one file, both apps.
+    sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("generated/seedAssets"))
+}
+
+val copySeedCatalog by tasks.registering(Copy::class) {
+    from(rootProject.file("../ios-native/Favs/Resources/catalog.json"))
+    into(layout.buildDirectory.dir("generated/seedAssets"))
+}
+tasks.named("preBuild") { dependsOn(copySeedCatalog) }
+
+dependencies {
+    implementation(platform(libs.compose.bom))
+    implementation(libs.compose.ui)
+    implementation(libs.compose.ui.tooling.preview)
+    implementation(libs.compose.material3)
+    implementation(libs.compose.material.icons)
+    implementation(libs.activity.compose)
+    implementation(libs.navigation.compose)
+    implementation(libs.lifecycle.viewmodel.compose)
+    implementation(libs.lifecycle.runtime.compose)
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network)
+    implementation(libs.maps.compose)
+    implementation(libs.maps.compose.utils)
+    implementation(libs.splashscreen)
+    debugImplementation(libs.compose.ui.tooling)
+}

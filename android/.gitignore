@@ -1,0 +1,10 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+# Signing keys and service files never go into this public repo.
+*.jks
+*.keystore
+keystore.properties

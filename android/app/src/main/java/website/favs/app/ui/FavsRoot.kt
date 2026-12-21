@@ -1,0 +1,104 @@
+package website.favs.app.ui
+
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AutoStories
+import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.outlined.Map
+import androidx.compose.material.icons.outlined.PersonOutline
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import website.favs.app.FavsApplication
+import website.favs.app.R
+import website.favs.app.ui.explore.ExploreScreen
+import website.favs.app.ui.guides.GuideScreen
+import website.favs.app.ui.guides.GuidesScreen
+import website.favs.app.ui.place.PlaceScreen
+import website.favs.app.ui.profile.ProfileScreen
+import website.favs.app.ui.saved.SavedScreen
+
+private enum class Tab(val route: String, val title: Int, val icon: ImageVector) {
+    Explore("explore", R.string.tab_explore, Icons.Outlined.Map),
+    Guides("guides", R.string.tab_guides, Icons.Outlined.AutoStories),
+    Saved("saved", R.string.tab_saved, Icons.Outlined.BookmarkBorder),
+    Profile("profile", R.string.tab_profile, Icons.Outlined.PersonOutline),
+}
+
+@Composable
+fun FavsRoot() {
+    val app = FavsApplication.instance
+    LaunchedEffect(Unit) {
+        app.catalog.loadLocal()
+        app.catalog.refresh()
+    }
+
+    val nav = rememberNavController()
+    val entry by nav.currentBackStackEntryAsState()
+    val route = entry?.destination?.route
+    val onTab = Tab.entries.any { it.route == route }
+    val openPlace: (String) -> Unit = { nav.navigate("place/$it") }
+
+    Scaffold(
+        bottomBar = {
+            if (onTab) {
+                NavigationBar {
+                    Tab.entries.forEach { tab ->
+                        NavigationBarItem(
+                            selected = route == tab.route,
+                            onClick = {
+                                nav.navigate(tab.route) {
+                                    popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            },
+                            icon = { Icon(tab.icon, contentDescription = null) },
+                            label = { Text(stringResource(tab.title)) },
+                        )
+                    }
+                }
+            }
+        },
+    ) { padding ->
+        NavHost(nav, startDestination = Tab.Explore.route) {
+            composable(Tab.Explore.route) {
+                ExploreScreen(contentPadding = padding, onOpenPlace = openPlace)
+            }
+            composable(Tab.Guides.route) {
+                GuidesScreen(modifier = Modifier.padding(padding), onOpenGuide = { nav.navigate("guide/$it") })
+            }
+            composable(Tab.Saved.route) {
+                SavedScreen(modifier = Modifier.padding(padding), onOpenPlace = openPlace)
+            }
+            composable(Tab.Profile.route) {
+                ProfileScreen(modifier = Modifier.padding(padding))
+            }
+            composable("place/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
+                PlaceScreen(placeId = it.arguments?.getString("id").orEmpty(), onBack = { nav.popBackStack() })
+            }
+            composable("guide/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
+                GuideScreen(
+                    guideId = it.arguments?.getString("id").orEmpty(),
+                    onBack = { nav.popBackStack() },
+                    onOpenPlace = openPlace,
+                )
+            }
+        }
+    }
+}

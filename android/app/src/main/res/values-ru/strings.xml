@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_explore">Карта</string>
+    <string name="tab_guides">Гиды</string>
+    <string name="tab_saved">Сохранённое</string>
+    <string name="tab_profile">Профиль</string>
+    <string name="category_food">Еда и кофе</string>
+    <string name="category_drinks">Напитки</string>
+    <string name="category_stay">Жильё</string>
+    <string name="category_culture">Культура</string>
+    <string name="category_shop">Магазины</string>
+    <string name="explore_zoom_in">Приблизьте карту, чтобы увидеть места</string>
+    <plurals name="places_count">
+        <item quantity="one">%d место</item>
+        <item quantity="few">%d места</item>
+        <item quantity="many">%d мест</item>
+        <item quantity="other">%d места</item>
+    </plurals>
+    <string name="back">Назад</string>
+    <string name="save">Сохранить</string>
+    <string name="unsave">Убрать из сохранённого</string>
+    <string name="route">Маршрут</string>
+    <string name="website">Сайт</string>
+    <string name="now_on">Сейчас идёт</string>
+    <string name="address">Адрес</string>
+    <string name="hours">Часы работы</string>
+    <string name="guides_empty">Гиды по городам и событиям скоро появятся.</string>
+    <string name="saved_empty">Нажмите на закладку в карточке места, чтобы сохранить его сюда.</string>
+    <string name="about_text">Favs — гид по спешелти-кофе и местам, ради которых стоит выйти из дома, в городах Европы. Места выбирают местные.</string>
+    <string name="about_site">Наш сайт</string>
+    <string name="cities_count">Городов: %1$d · мест: %2$d</string>
+    <string name="version">Версия %1$s (%2$d)</string>
+</resources>
