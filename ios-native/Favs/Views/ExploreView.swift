@@ -138,7 +138,7 @@ struct ExploreView: View {
                     .favsGlass(in: Capsule())
                 }
                 .buttonStyle(.plain)
-                cityMenu
+                cityMenu.layoutPriority(1)
             }
             .padding(.horizontal, Spacing.md)
             filters(onGlass: true)
@@ -337,18 +337,20 @@ struct ExploreView: View {
                 }
             }
         } label: {
-            HStack(spacing: 6) {
+            HStack(spacing: 4) {
                 Image(systemName: "mappin.and.ellipse").foregroundStyle(Color.favsAccent)
+                // Long names (Amsterdam, Copenhagen) are cut so the search field keeps most of the row.
                 Text(titleCity?.name ?? String(localized: "City"))
                     .foregroundStyle(Color.favsTextPrimary).lineLimit(1)
-                Image(systemName: "chevron.down").font(.caption.weight(.bold))
+                    .frame(maxWidth: 84)
+                    .fixedSize(horizontal: false, vertical: true)
+                Image(systemName: "chevron.down").font(.caption2.weight(.bold))
                     .foregroundStyle(Color.favsTextSecondary)
             }
-            .font(.body.weight(.semibold))
-            .padding(.leading, 14).padding(.trailing, 12)
+            .font(.subheadline.weight(.semibold))
+            .padding(.leading, 12).padding(.trailing, 10)
             .frame(height: 48)
             .favsGlass(in: Capsule())
-            .fixedSize(horizontal: true, vertical: false)
         }
         .accessibilityLabel("City: \(titleCity?.name ?? "none"). Choose a city")
     }
