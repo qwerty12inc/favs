@@ -45,4 +45,23 @@
     <string name="day_n">Day %1$d</string>
     <string name="places">Places</string>
     <string name="all_n">All %1$d</string>
+    <string name="coming">Coming</string>
+    <string name="in_guides">In guides</string>
+    <string name="photo_credit">Photo: %1$s</string>
+    <string name="open_until">Open until %1$s</string>
+    <string name="closed_opens">Closed · opens %1$s</string>
+    <string name="closed_today">Closed today</string>
+    <string name="closed">Closed</string>
+    <string name="call">Call</string>
+    <string name="been_here">Been here</string>
+    <string name="ive_been">I\'ve been</string>
+    <string name="why_go">Why go</string>
+    <string name="author_of">Author of “%1$s”</string>
+    <string name="new_on_instagram">New on Instagram</string>
+    <string name="stories">Stories</string>
+    <string name="important">Important</string>
+    <string name="important_hours">Important · hours</string>
+    <string name="important_closed">Important · closed</string>
+    <string name="important_event">Important · event</string>
+    <string name="important_new">Important · new</string>
 </resources>

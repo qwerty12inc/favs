@@ -46,4 +46,23 @@
     <string name="day_n">День %1$d</string>
     <string name="places">Места</string>
     <string name="all_n">Все %1$d</string>
+    <string name="coming">Скоро</string>
+    <string name="in_guides">В подборках</string>
+    <string name="photo_credit">Фото: %1$s</string>
+    <string name="open_until">Открыто до %1$s</string>
+    <string name="closed_opens">Закрыто · откроется в %1$s</string>
+    <string name="closed_today">Сегодня закрыто</string>
+    <string name="closed">Закрыто</string>
+    <string name="call">Позвонить</string>
+    <string name="been_here">Был здесь</string>
+    <string name="ive_been">Я был</string>
+    <string name="why_go">Почему стоит</string>
+    <string name="author_of">Автор подборки «%1$s»</string>
+    <string name="new_on_instagram">Новое в Instagram</string>
+    <string name="stories">Сторис</string>
+    <string name="important">Важно</string>
+    <string name="important_hours">Важно · часы работы</string>
+    <string name="important_closed">Важно · закрыто</string>
+    <string name="important_event">Важно · событие</string>
+    <string name="important_new">Важно · новое</string>
 </resources>

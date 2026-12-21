@@ -100,7 +100,7 @@ fun FavsRoot() {
                 ProfileScreen(modifier = Modifier.padding(padding))
             }
             composable("place/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
-                PlaceScreen(placeId = it.arguments?.getString("id").orEmpty(), onBack = { nav.popBackStack() })
+                PlaceScreen(placeId = it.arguments?.getString("id").orEmpty(), onBack = { nav.popBackStack() }, onOpenGuide = openGuide)
             }
             composable("guide/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
                 GuideScreen(

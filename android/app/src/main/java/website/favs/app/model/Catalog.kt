@@ -169,6 +169,35 @@ data class Exhibition(
     val venueNote: String? = null,
 ) {
     val displayTitle: String get() = titleEn ?: title
+
+    private val start get() = startDate?.let { runCatching { java.time.LocalDate.parse(it) }.getOrNull() }
+    private val end get() = endDate?.let { runCatching { java.time.LocalDate.parse(it) }.getOrNull() }
+    val isPermanent get() = permanent == true
+
+    fun isOn(today: java.time.LocalDate = java.time.LocalDate.now()): Boolean {
+        val s = start
+        if (s != null && s.isAfter(today)) return false
+        val e = end ?: return isPermanent || s != null
+        return !today.isAfter(e)
+    }
+
+    fun isUpcoming(today: java.time.LocalDate = java.time.LocalDate.now(), withinDays: Long = 60): Boolean {
+        val s = start ?: return false
+        return s.isAfter(today) && !s.isAfter(today.plusDays(withinDays))
+    }
+
+    /** "Until 10 Jan", "3 Feb – 1 Mar", "Permanent collection" in the app's language. */
+    fun dates(locale: java.util.Locale = java.util.Locale.getDefault()): String {
+        val ru = locale.language == "ru"
+        if (isPermanent) return if (ru) "Постоянная экспозиция" else "Permanent collection"
+        val f = java.time.format.DateTimeFormatter.ofPattern("d MMM", locale)
+        val s = start; val e = end
+        if (s != null && s.isAfter(java.time.LocalDate.now())) {
+            return if (e != null) "${s.format(f)} – ${e.format(f)}" else (if (ru) "С ${s.format(f)}" else "From ${s.format(f)}")
+        }
+        if (e != null) return if (ru) "До ${e.format(f)}" else "Until ${e.format(f)}"
+        return if (ru) "Идёт сейчас" else "On now"
+    }
 }
 
 /** Category order used for chips and lists. */
