@@ -342,7 +342,7 @@ struct ExploreView: View {
                 // Long names (Amsterdam, Copenhagen) are cut so the search field keeps most of the row.
                 Text(titleCity?.name ?? String(localized: "City"))
                     .foregroundStyle(Color.favsTextPrimary).lineLimit(1)
-                    .frame(maxWidth: 84)
+                    .frame(maxWidth: 100)
                     .fixedSize(horizontal: false, vertical: true)
                 Image(systemName: "chevron.down").font(.caption2.weight(.bold))
                     .foregroundStyle(Color.favsTextSecondary)
