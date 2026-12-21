@@ -127,24 +127,27 @@ struct ExploreView: View {
         }
     }
 
-    /// Search field (opens Ask), filter chips, and the city in view as a glass pill that lists cities.
+    /// Search field (opens Ask) with the city picker beside it (design 05), then the filter chips.
     private var topControls: some View {
         VStack(spacing: Spacing.xs) {
-            Button { tab = "ask" } label: {
-                HStack(spacing: Spacing.xs) {
-                    Image(systemName: "magnifyingglass").foregroundStyle(Color.favsTextSecondary)
-                    Text("Coffee, museums, brunch…").foregroundStyle(Color.favsTextSecondary)
-                    Spacer()
-                    Image(systemName: "sparkles").foregroundStyle(Color.favsAccent)
+            HStack(spacing: Spacing.xs) {
+                Button { tab = "ask" } label: {
+                    HStack(spacing: Spacing.xs) {
+                        Image(systemName: "magnifyingglass").foregroundStyle(Color.favsTextSecondary)
+                        Text("Coffee, brunch…").foregroundStyle(Color.favsTextSecondary)
+                            .lineLimit(1).minimumScaleFactor(0.85)
+                        Spacer(minLength: 0)
+                        Image(systemName: "sparkles").foregroundStyle(Color.favsAccent)
+                    }
+                    .padding(.horizontal, 14)
+                    .frame(height: 48)
+                    .favsGlass(in: Capsule())
                 }
-                .padding(.horizontal, Spacing.md)
-                .frame(height: 48)
-                .favsGlass(in: Capsule())
+                .buttonStyle(.plain)
+                cityMenu.layoutPriority(1)
             }
-            .buttonStyle(.plain)
             .padding(.horizontal, Spacing.md)
             filters(onGlass: true)
-            cityMenu
         }
         .padding(.top, Spacing.xxs)
     }
@@ -352,14 +355,19 @@ struct ExploreView: View {
                 }
             }
         } label: {
-            HStack(spacing: 6) {
-                Image(systemName: "mappin.and.ellipse")
-                Text(titleCity?.name ?? String(localized: "Choose a city"))
-                Image(systemName: "chevron.down").font(.caption.weight(.bold))
+            HStack(spacing: 4) {
+                Image(systemName: "mappin.and.ellipse").foregroundStyle(Color.favsAccent)
+                // Long names (Amsterdam, Copenhagen) are cut so the search field keeps most of the row.
+                Text(titleCity?.name ?? String(localized: "City"))
+                    .foregroundStyle(Color.favsTextPrimary).lineLimit(1)
+                    .frame(maxWidth: 100)
+                    .fixedSize(horizontal: false, vertical: true)
+                Image(systemName: "chevron.down").font(.caption2.weight(.bold))
+                    .foregroundStyle(Color.favsTextSecondary)
             }
             .font(.subheadline.weight(.semibold))
-            .foregroundStyle(Color.favsAccent)
-            .padding(.horizontal, 14).padding(.vertical, Spacing.xs)
+            .padding(.leading, 12).padding(.trailing, 10)
+            .frame(height: 48)
             .favsGlass(in: Capsule())
         }
         .accessibilityLabel("City: \(titleCity?.name ?? "none"). Choose a city")
