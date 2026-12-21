@@ -1097,6 +1097,16 @@
         }
       }
     },
+    "Coffee, brunch…": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кофе, бранч…"
+          }
+        }
+      }
+    },
     "Coffee, museums, brunch…": {
       "localizations": {
         "ru": {

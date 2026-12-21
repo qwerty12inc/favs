@@ -122,24 +122,26 @@ struct ExploreView: View {
         }
     }
 
-    /// Search field (opens Ask), filter chips, and the city in view as a glass pill that lists cities.
+    /// Search field (opens Ask) with the city picker beside it (design 05), then the filter chips.
     private var topControls: some View {
         VStack(spacing: Spacing.xs) {
-            Button { tab = "ask" } label: {
-                HStack(spacing: Spacing.xs) {
-                    Image(systemName: "magnifyingglass").foregroundStyle(Color.favsTextSecondary)
-                    Text("Coffee, museums, brunch…").foregroundStyle(Color.favsTextSecondary)
-                    Spacer()
-                    Image(systemName: "sparkles").foregroundStyle(Color.favsAccent)
+            HStack(spacing: Spacing.xs) {
+                Button { tab = "ask" } label: {
+                    HStack(spacing: Spacing.xs) {
+                        Image(systemName: "magnifyingglass").foregroundStyle(Color.favsTextSecondary)
+                        Text("Coffee, brunch…").foregroundStyle(Color.favsTextSecondary).lineLimit(1)
+                        Spacer(minLength: 0)
+                        Image(systemName: "sparkles").foregroundStyle(Color.favsAccent)
+                    }
+                    .padding(.horizontal, Spacing.md)
+                    .frame(height: 48)
+                    .favsGlass(in: Capsule())
                 }
-                .padding(.horizontal, Spacing.md)
-                .frame(height: 48)
-                .favsGlass(in: Capsule())
+                .buttonStyle(.plain)
+                cityMenu
             }
-            .buttonStyle(.plain)
             .padding(.horizontal, Spacing.md)
             filters(onGlass: true)
-            cityMenu
         }
         .padding(.top, Spacing.xxs)
     }
@@ -336,14 +338,17 @@ struct ExploreView: View {
             }
         } label: {
             HStack(spacing: 6) {
-                Image(systemName: "mappin.and.ellipse")
-                Text(titleCity?.name ?? String(localized: "Choose a city"))
+                Image(systemName: "mappin.and.ellipse").foregroundStyle(Color.favsAccent)
+                Text(titleCity?.name ?? String(localized: "City"))
+                    .foregroundStyle(Color.favsTextPrimary).lineLimit(1)
                 Image(systemName: "chevron.down").font(.caption.weight(.bold))
+                    .foregroundStyle(Color.favsTextSecondary)
             }
-            .font(.subheadline.weight(.semibold))
-            .foregroundStyle(Color.favsAccent)
-            .padding(.horizontal, 14).padding(.vertical, Spacing.xs)
+            .font(.body.weight(.semibold))
+            .padding(.leading, 14).padding(.trailing, 12)
+            .frame(height: 48)
             .favsGlass(in: Capsule())
+            .fixedSize(horizontal: true, vertical: false)
         }
         .accessibilityLabel("City: \(titleCity?.name ?? "none"). Choose a city")
     }
