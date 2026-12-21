@@ -25,14 +25,28 @@ jobs:
           distribution: temurin
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v4
-      - name: Build debug APK
+      - name: Write upload key
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_B64 }}
+        if: env.KEYSTORE_B64 != ''
+        run: echo "$KEYSTORE_B64" | base64 -d > upload.p12
+      - name: Build debug APK and release bundle
         env:
           MAPS_API_KEY: ${{ secrets.ANDROID_MAPS_API_KEY }}
           PLACES_API_KEY: ${{ secrets.ANDROID_PLACES_API_KEY }}
+          ANDROID_UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_PASSWORD }}
           VERSION_CODE: ${{ github.run_number }}
-        run: ./gradlew --no-daemon assembleDebug
+        run: ./gradlew --no-daemon assembleDebug bundleRelease
       - uses: actions/upload-artifact@v4
         with:
           name: favs-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
           retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: favs-release-aab
+          path: android/app/build/outputs/bundle/release/*.aab
+          retention-days: 30
+      - name: Remove upload key
+        if: always()
+        run: rm -f upload.p12

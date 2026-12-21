@@ -28,8 +28,27 @@ android {
         buildConfigField("String", "PLACES_API_KEY", "\"$placesApiKey\"")
     }
 
+    // Upload key (PKCS12, alias "upload"). CI writes it from the ANDROID_UPLOAD_KEYSTORE_B64 secret;
+    // the key itself is never in this repo. Without it, release builds are left unsigned.
+    val uploadKeystore = rootProject.file("upload.p12")
+    val uploadPassword = System.getenv("ANDROID_UPLOAD_KEYSTORE_PASSWORD").orEmpty()
+    if (uploadKeystore.exists() && uploadPassword.isNotEmpty()) {
+        signingConfigs.create("upload") {
+            storeFile = uploadKeystore
+            storeType = "pkcs12"
+            storePassword = uploadPassword
+            keyAlias = "upload"
+            keyPassword = uploadPassword
+        }
+    }
+
     buildTypes {
+        debug {
+            // Same key as release, so the SHA-1 registered for Google sign-in and Maps works in test builds too.
+            signingConfigs.findByName("upload")?.let { signingConfig = it }
+        }
         release {
+            signingConfigs.findByName("upload")?.let { signingConfig = it }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
