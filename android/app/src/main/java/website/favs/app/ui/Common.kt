@@ -61,12 +61,12 @@ fun Context.openRoute(place: Place) {
 
 /** One row in a list of places: photo, name, kind and city colour dot. */
 @Composable
-fun PlaceRow(place: Place, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun PlaceRow(place: Place, onClick: () -> Unit, modifier: Modifier = Modifier, horizontalPadding: androidx.compose.ui.unit.Dp = Spacing.md) {
     val colors = Favs.colors
     Row(
         modifier = modifier
             .clickable(onClick = onClick)
-            .padding(horizontal = Spacing.md, vertical = Spacing.xs),
+            .padding(horizontal = horizontalPadding, vertical = Spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(

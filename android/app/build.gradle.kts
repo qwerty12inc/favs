@@ -67,24 +67,32 @@ android {
 }
 
 /** Copies the iOS app's bundled catalog into the APK's assets: one offline seed for both apps. */
-abstract class CopySeedCatalog : DefaultTask() {
+abstract class CopySeedFile : DefaultTask() {
     @get:InputFile abstract val source: RegularFileProperty
     @get:OutputDirectory abstract val outputDir: DirectoryProperty
 
     @TaskAction
     fun copy() {
+        val file = source.get().asFile
         val out = outputDir.get().asFile.apply { mkdirs() }
-        source.get().asFile.copyTo(File(out, "catalog.json"), overwrite = true)
+        file.copyTo(File(out, file.name), overwrite = true)
     }
 }
 
-val copySeedCatalog = tasks.register<CopySeedCatalog>("copySeedCatalog") {
+val copySeedCatalog = tasks.register<CopySeedFile>("copySeedCatalog") {
     source.set(rootProject.file("../ios-native/Favs/Resources/catalog.json"))
+}
+// Sample guides, debug builds only (iOS shows the same file in TestFlight).
+val copyTestGuides = tasks.register<CopySeedFile>("copyTestGuides") {
+    source.set(rootProject.file("../ios-native/Favs/Resources/test-guides.json"))
 }
 
 androidComponents {
     onVariants { variant ->
-        variant.sources.assets?.addGeneratedSourceDirectory(copySeedCatalog, CopySeedCatalog::outputDir)
+        variant.sources.assets?.addGeneratedSourceDirectory(copySeedCatalog, CopySeedFile::outputDir)
+        if (variant.buildType == "debug") {
+            variant.sources.assets?.addGeneratedSourceDirectory(copyTestGuides, CopySeedFile::outputDir)
+        }
     }
 }
 

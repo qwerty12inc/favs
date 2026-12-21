@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Favs</string>
-    <string name="tab_explore">Explore</string>
+    <string name="tab_explore">Map</string>
     <string name="tab_guides">Guides</string>
-    <string name="tab_saved">Saved</string>
+    <string name="tab_saved">My places</string>
     <string name="tab_profile">Profile</string>
     <string name="category_food">Food &amp; coffee</string>
     <string name="category_drinks">Drinks</string>
@@ -29,4 +29,20 @@
     <string name="about_site">Our website</string>
     <string name="cities_count">%1$d cities · %2$d places</string>
     <string name="version">Version %1$s (%2$d)</string>
+    <string name="coming_up">Coming up</string>
+    <string name="guides_to">Guides to %1$s</string>
+    <string name="nearby">Nearby</string>
+    <string name="on_map">On map</string>
+    <string name="share">Share</string>
+    <string name="mode_list">List</string>
+    <string name="mode_map">Map</string>
+    <string name="mode_route">Route</string>
+    <string name="open_walking_route">Open walking route</string>
+    <string name="min_walk">%1$d min walk</string>
+    <string name="add_to_calendar">Add to calendar</string>
+    <string name="districts">Districts</string>
+    <string name="ready_routes">Ready routes</string>
+    <string name="day_n">Day %1$d</string>
+    <string name="places">Places</string>
+    <string name="all_n">All %1$d</string>
 </resources>

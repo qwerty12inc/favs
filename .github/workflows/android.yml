@@ -75,12 +75,15 @@ jobs:
           script: |
             adb install -r apk/*.apk
             mkdir -p shots
-            adb shell am start -n website.favs.app/.MainActivity && sleep 12 && adb exec-out screencap -p > shots/1-explore.png
-            adb shell input tap 405 2280 && sleep 4 && adb exec-out screencap -p > shots/2-guides.png
-            adb shell input tap 675 2280 && sleep 3 && adb exec-out screencap -p > shots/3-saved.png
-            adb shell input tap 945 2280 && sleep 3 && adb exec-out screencap -p > shots/4-profile.png
-            adb shell input tap 135 2280 && sleep 3 && adb shell input swipe 540 2000 540 900 400 && sleep 3 && adb exec-out screencap -p > shots/5-list.png
-            adb shell input tap 540 1300 && sleep 5 && adb exec-out screencap -p > shots/6-place.png
+            adb shell am start -n website.favs.app/.MainActivity && sleep 12 && adb exec-out screencap -p > shots/1-guides.png
+            adb shell input swipe 540 1800 540 600 300 && sleep 2 && adb exec-out screencap -p > shots/2-guides-scrolled.png
+            adb shell input swipe 540 600 540 1800 300 && sleep 1 && adb shell input tap 540 800 && sleep 4 && adb exec-out screencap -p > shots/3-event.png
+            adb shell input keyevent KEYCODE_BACK && sleep 2
+            adb shell input tap 405 2280 && sleep 6 && adb exec-out screencap -p > shots/4-map.png
+            adb shell input tap 540 1900 && sleep 5 && adb exec-out screencap -p > shots/5-place.png
+            adb shell input keyevent KEYCODE_BACK && sleep 2
+            adb shell input tap 675 2280 && sleep 3 && adb exec-out screencap -p > shots/6-mine.png
+            adb shell input tap 945 2280 && sleep 3 && adb exec-out screencap -p > shots/7-profile.png
       - name: Print screenshots (small JPEGs as base64, for reviewers without artifact access)
         run: |
           python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q pillow

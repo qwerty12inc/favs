@@ -2,7 +2,7 @@
 <resources>
     <string name="tab_explore">Карта</string>
     <string name="tab_guides">Гиды</string>
-    <string name="tab_saved">Сохранённое</string>
+    <string name="tab_saved">Моё</string>
     <string name="tab_profile">Профиль</string>
     <string name="category_food">Еда и кофе</string>
     <string name="category_drinks">Напитки</string>
@@ -30,4 +30,20 @@
     <string name="about_site">Наш сайт</string>
     <string name="cities_count">Городов: %1$d · мест: %2$d</string>
     <string name="version">Версия %1$s (%2$d)</string>
+    <string name="coming_up">Скоро</string>
+    <string name="guides_to">Гиды: %1$s</string>
+    <string name="nearby">Рядом</string>
+    <string name="on_map">На карте</string>
+    <string name="share">Поделиться</string>
+    <string name="mode_list">Список</string>
+    <string name="mode_map">Карта</string>
+    <string name="mode_route">Маршрут</string>
+    <string name="open_walking_route">Открыть пеший маршрут</string>
+    <string name="min_walk">%1$d мин пешком</string>
+    <string name="add_to_calendar">В календарь</string>
+    <string name="districts">Районы</string>
+    <string name="ready_routes">Готовые маршруты</string>
+    <string name="day_n">День %1$d</string>
+    <string name="places">Места</string>
+    <string name="all_n">Все %1$d</string>
 </resources>

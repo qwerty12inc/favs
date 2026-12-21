@@ -38,7 +38,7 @@ class CatalogRepository(private val context: Context) {
     suspend fun loadLocal() = withContext(Dispatchers.IO) {
         val local = cacheFile.takeIf { it.exists() }?.let { decode(it.readText()) }
             ?: runCatching { context.assets.open("catalog.json").bufferedReader().use { decode(it.readText()) } }.getOrNull()
-        if (local != null && local.version >= _catalog.value.version) _catalog.value = local
+        if (local != null && local.version >= _catalog.value.version) _catalog.value = withTestGuides(local)
         exhibitionsCacheFile.takeIf { it.exists() }?.let { decodeExhibitions(it.readText()) }?.let { feed ->
             if (_exhibitions.value.isEmpty()) _exhibitions.value = feed.exhibitions.groupBy { it.placeId }
         }
@@ -49,7 +49,7 @@ class CatalogRepository(private val context: Context) {
         runCatching { download(REMOTE_URL) }.getOrNull()?.let { text ->
             val remote = decode(text) ?: return@let
             if (remote.version >= _catalog.value.version) {
-                _catalog.value = remote
+                _catalog.value = withTestGuides(remote)
                 cacheFile.writeText(text)
             }
         }
@@ -59,6 +59,16 @@ class CatalogRepository(private val context: Context) {
             exhibitionsCacheFile.writeText(text)
         }
     }
+
+    /** Sample guides (same file as iOS TestFlight) in debug builds only, so guide screens can be tried. */
+    private val testGuides: List<Guide> by lazy {
+        if (!website.favs.app.BuildConfig.DEBUG) return@lazy emptyList()
+        runCatching {
+            context.assets.open("test-guides.json").bufferedReader().use { json.decodeFromString<List<Guide>>(it.readText()) }
+        }.getOrDefault(emptyList())
+    }
+
+    private fun withTestGuides(c: Catalog) = if (testGuides.isEmpty()) c else c.copy(guides = c.guides + testGuides)
 
     fun place(id: String): Place? = _catalog.value.places.firstOrNull { it.id == id }
     fun city(id: String): City? = _catalog.value.cities.firstOrNull { it.id == id }

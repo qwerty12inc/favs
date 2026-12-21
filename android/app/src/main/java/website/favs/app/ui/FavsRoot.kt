@@ -34,8 +34,8 @@ import website.favs.app.ui.profile.ProfileScreen
 import website.favs.app.ui.saved.SavedScreen
 
 private enum class Tab(val route: String, val title: Int, val icon: ImageVector) {
-    Explore("explore", R.string.tab_explore, Icons.Outlined.Map),
     Guides("guides", R.string.tab_guides, Icons.Outlined.AutoStories),
+    Explore("explore", R.string.tab_explore, Icons.Outlined.Map),
     Saved("saved", R.string.tab_saved, Icons.Outlined.BookmarkBorder),
     Profile("profile", R.string.tab_profile, Icons.Outlined.PersonOutline),
 }
@@ -53,6 +53,16 @@ fun FavsRoot() {
     val route = entry?.destination?.route
     val onTab = Tab.entries.any { it.route == route }
     val openPlace: (String) -> Unit = { nav.navigate("place/$it") }
+    val openGuide: (String) -> Unit = { id ->
+        if (id.endsWith("?list")) nav.navigate("guidelist/${id.removeSuffix("?list")}") else nav.navigate("guide/$id")
+    }
+    val openTab: (Tab) -> Unit = { tab ->
+        nav.navigate(tab.route) {
+            popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
 
     Scaffold(
         bottomBar = {
@@ -61,13 +71,7 @@ fun FavsRoot() {
                     Tab.entries.forEach { tab ->
                         NavigationBarItem(
                             selected = route == tab.route,
-                            onClick = {
-                                nav.navigate(tab.route) {
-                                    popUpTo(nav.graph.findStartDestination().id) { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
+                            onClick = { openTab(tab) },
                             icon = { Icon(tab.icon, contentDescription = null) },
                             label = { Text(stringResource(tab.title)) },
                         )
@@ -76,12 +80,18 @@ fun FavsRoot() {
             }
         },
     ) { padding ->
-        NavHost(nav, startDestination = Tab.Explore.route) {
+        NavHost(nav, startDestination = Tab.Guides.route) {
             composable(Tab.Explore.route) {
                 ExploreScreen(contentPadding = padding, onOpenPlace = openPlace)
             }
             composable(Tab.Guides.route) {
-                GuidesScreen(modifier = Modifier.padding(padding), onOpenGuide = { nav.navigate("guide/$it") })
+                GuidesScreen(
+                    modifier = Modifier.padding(bottom = padding.calculateBottomPadding()),
+                    onOpenGuide = openGuide,
+                    onOpenPlace = openPlace,
+                    onOpenMap = { openTab(Tab.Explore) },
+                    onOpenProfile = { openTab(Tab.Profile) },
+                )
             }
             composable(Tab.Saved.route) {
                 SavedScreen(modifier = Modifier.padding(padding), onOpenPlace = openPlace)
@@ -97,6 +107,16 @@ fun FavsRoot() {
                     guideId = it.arguments?.getString("id").orEmpty(),
                     onBack = { nav.popBackStack() },
                     onOpenPlace = openPlace,
+                    onOpenGuide = openGuide,
+                )
+            }
+            composable("guidelist/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
+                GuideScreen(
+                    guideId = it.arguments?.getString("id").orEmpty(),
+                    onBack = { nav.popBackStack() },
+                    onOpenPlace = openPlace,
+                    onOpenGuide = openGuide,
+                    forceList = true,
                 )
             }
         }

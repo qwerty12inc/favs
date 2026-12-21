@@ -71,9 +71,13 @@ private class PlacePin(val place: Place) : ClusterItem {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ExploreScreen(contentPadding: PaddingValues, onOpenPlace: (String) -> Unit) {
+    val bottomBar = contentPadding.calculateBottomPadding()
     val repo = FavsApplication.instance.catalog
     val catalog by repo.catalog.collectAsStateWithLifecycle()
-    var cityId by rememberSaveable { mutableStateOf("paris") }
+    val state = FavsApplication.instance.state
+    val savedCityId by state.cityId.collectAsStateWithLifecycle()
+    val jumpCityId by state.jumpCityId.collectAsStateWithLifecycle()
+    val cityId = savedCityId ?: "paris"
     var category by rememberSaveable { mutableStateOf<String?>(null) }
     var bounds by remember { mutableStateOf<LatLngBounds?>(null) }
     var cityMenu by remember { mutableStateOf(false) }
@@ -84,9 +88,20 @@ fun ExploreScreen(contentPadding: PaddingValues, onOpenPlace: (String) -> Unit) 
         position = CameraPosition.fromLatLngZoom(LatLng(48.8566, 2.3522), 12.5f)
     }
 
-    // Once the catalog arrives, put the map on the chosen city.
+    // Once the catalog arrives, put the map on the chosen city (once; after that the map decides).
+    var placed by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(city?.id) {
-        city?.let { camera.move(CameraUpdateFactory.newLatLngZoom(LatLng(it.center.latitude, it.center.longitude), 12.5f)) }
+        if (!placed && city != null) {
+            camera.move(CameraUpdateFactory.newLatLngZoom(LatLng(city.center.latitude, city.center.longitude), 12.5f))
+            placed = true
+        }
+    }
+    // A city picked on the Guides tab: fly there.
+    LaunchedEffect(jumpCityId, catalog.cities.size) {
+        val target = catalog.cities.firstOrNull { it.id == jumpCityId } ?: return@LaunchedEffect
+        camera.move(CameraUpdateFactory.newLatLngZoom(LatLng(target.center.latitude, target.center.longitude), 12.5f))
+        placed = true
+        state.consumeJump()
     }
     LaunchedEffect(camera) {
         snapshotFlow { camera.isMoving }.collect { moving ->
@@ -111,7 +126,8 @@ fun ExploreScreen(contentPadding: PaddingValues, onOpenPlace: (String) -> Unit) 
     val sheet = rememberBottomSheetScaffoldState()
     BottomSheetScaffold(
         scaffoldState = sheet,
-        sheetPeekHeight = 140.dp + contentPadding.calculateBottomPadding(),
+        modifier = Modifier.padding(bottom = bottomBar),
+        sheetPeekHeight = 168.dp,
         sheetContent = {
             Text(
                 if (zoomedOut) stringResource(R.string.explore_zoom_in)
@@ -119,7 +135,7 @@ fun ExploreScreen(contentPadding: PaddingValues, onOpenPlace: (String) -> Unit) 
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(horizontal = Spacing.md, vertical = Spacing.xs),
             )
-            LazyColumn(contentPadding = PaddingValues(bottom = contentPadding.calculateBottomPadding())) {
+            LazyColumn(contentPadding = PaddingValues(bottom = Spacing.md)) {
                 items(shown, key = { it.id }) { place ->
                     PlaceRow(place, onClick = { onOpenPlace(place.id) }, modifier = Modifier.fillMaxWidth())
                 }
@@ -162,7 +178,7 @@ fun ExploreScreen(contentPadding: PaddingValues, onOpenPlace: (String) -> Unit) 
                                     text = { Text(c.name) },
                                     onClick = {
                                         cityMenu = false
-                                        cityId = c.id
+                                        state.selectCity(c.id, jump = false)
                                         scope.launch {
                                             camera.animate(CameraUpdateFactory.newLatLngZoom(LatLng(c.center.latitude, c.center.longitude), 12.5f))
                                         }
