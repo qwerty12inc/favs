@@ -32,8 +32,10 @@ jobs:
         run: echo "$KEYSTORE_B64" | base64 -d > upload.p12
       - name: Build debug APK and release bundle
         env:
-          MAPS_API_KEY: ${{ secrets.ANDROID_MAPS_API_KEY }}
-          PLACES_API_KEY: ${{ secrets.ANDROID_PLACES_API_KEY }}
+          # One Android-restricted key (package website.favs.app + SHA-1) can serve Maps, Places and Firebase.
+          MAPS_API_KEY: ${{ secrets.ANDROID_MAPS_API_KEY || secrets.ANDROID_GOOGLE_API_KEY }}
+          PLACES_API_KEY: ${{ secrets.ANDROID_PLACES_API_KEY || secrets.ANDROID_GOOGLE_API_KEY }}
+          FIREBASE_API_KEY: ${{ secrets.ANDROID_FIREBASE_API_KEY || secrets.ANDROID_GOOGLE_API_KEY }}
           ANDROID_UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_PASSWORD }}
           VERSION_CODE: ${{ github.run_number }}
         run: ./gradlew --no-daemon assembleDebug bundleRelease

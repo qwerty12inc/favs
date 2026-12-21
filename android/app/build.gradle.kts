@@ -7,6 +7,7 @@ plugins {
 // Google Maps key (restricted to this app). Comes from the MAPS_API_KEY env var or gradle property,
 // never from the repo (it is public). Empty = the map shows no tiles, the rest of the app works.
 val mapsApiKey: String = System.getenv("MAPS_API_KEY") ?: (project.findProperty("MAPS_API_KEY") as String?) ?: ""
+val firebaseApiKey: String = System.getenv("FIREBASE_API_KEY") ?: (project.findProperty("FIREBASE_API_KEY") as String?) ?: ""
 val placesApiKey: String = System.getenv("PLACES_API_KEY") ?: (project.findProperty("PLACES_API_KEY") as String?) ?: ""
 
 android {
@@ -26,6 +27,7 @@ android {
         versionName = "1.2.0"
         manifestPlaceholders["mapsApiKey"] = mapsApiKey
         buildConfigField("String", "PLACES_API_KEY", "\"$placesApiKey\"")
+        buildConfigField("String", "FIREBASE_API_KEY", "\"$firebaseApiKey\"")
     }
 
     // Upload key (PKCS12, alias "upload"). CI writes it from the ANDROID_UPLOAD_KEYSTORE_B64 secret;
@@ -113,5 +115,12 @@ dependencies {
     implementation(libs.maps.compose)
     implementation(libs.maps.compose.utils)
     implementation(libs.splashscreen)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
+    implementation(libs.credentials)
+    implementation(libs.credentials.play)
+    implementation(libs.googleid)
+    implementation(libs.kotlinx.coroutines.play.services)
     debugImplementation(libs.compose.ui.tooling)
 }

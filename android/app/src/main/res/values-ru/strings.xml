@@ -75,4 +75,24 @@
     <string name="lists_empty">Сохраняйте места, и для каждого города сложится список, которым можно поделиться.</string>
     <string name="city_favourites">%1$s: избранное</string>
     <string name="closed_opens_tomorrow">Закрыто · откроется завтра в %1$s</string>
+    <string name="something_wrong">Что-то пошло не так</string>
+    <string name="save_everywhere">СОХРАНЯЙ МЕСТА ВЕЗДЕ</string>
+    <string name="sign_in_why">Войдите, чтобы избранное и поездки были на всех устройствах. Без входа всё тоже работает.</string>
+    <string name="sign_in_google">Войти с Google</string>
+    <string name="sign_in_apple">Войти с Apple</string>
+    <string name="signed_in">Вы вошли</string>
+    <string name="signed_in_with">Вход через %1$s</string>
+    <string name="saved_synced">Сохранено мест: %1$d · синхронизировано</string>
+    <string name="sign_out">Выйти</string>
+    <string name="delete_account">Удалить аккаунт</string>
+    <string name="delete_account_q">Удалить аккаунт?</string>
+    <string name="cancel">Отменить</string>
+    <string name="settings">Настройки</string>
+    <string name="my_city">Мой город</string>
+    <string name="invite_friend">Пригласить друга</string>
+    <string name="invite_text">Favs: места в городах Европы, которые выбрали местные</string>
+    <string name="suggest_place">Предложить место</string>
+    <string name="send_feedback">Написать отзыв</string>
+    <string name="privacy_policy">Политика конфиденциальности</string>
+    <string name="delete_account_text">Аккаунт и сохранённые места будут удалены навсегда. Возможно, понадобится войти ещё раз.</string>
 </resources>
