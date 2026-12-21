@@ -65,4 +65,13 @@
     <string name="important_closed">Важно · закрыто</string>
     <string name="important_event">Важно · событие</string>
     <string name="important_new">Важно · новое</string>
+    <string name="seg_want">Хочу</string>
+    <string name="seg_been">Был</string>
+    <string name="seg_lists">Списки</string>
+    <string name="saved_guides">Сохранённые подборки</string>
+    <string name="been_there">Где я был</string>
+    <string name="want_to_go">Хочу сходить</string>
+    <string name="been_empty">Отмечайте на странице места, где уже были, и они соберутся здесь.</string>
+    <string name="lists_empty">Сохраняйте места, и для каждого города сложится список, которым можно поделиться.</string>
+    <string name="city_favourites">%1$s: избранное</string>
 </resources>

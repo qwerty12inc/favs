@@ -94,7 +94,12 @@ fun FavsRoot() {
                 )
             }
             composable(Tab.Saved.route) {
-                SavedScreen(modifier = Modifier.padding(padding), onOpenPlace = openPlace)
+                SavedScreen(
+                    modifier = Modifier.padding(bottom = padding.calculateBottomPadding()),
+                    onOpenPlace = openPlace,
+                    onOpenGuide = openGuide,
+                    onShowOnMap = { city -> city?.let { app.state.selectCity(it, jump = true) }; openTab(Tab.Explore) },
+                )
             }
             composable(Tab.Profile.route) {
                 ProfileScreen(modifier = Modifier.padding(padding))
