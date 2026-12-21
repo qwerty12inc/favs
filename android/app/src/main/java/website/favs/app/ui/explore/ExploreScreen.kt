@@ -61,6 +61,7 @@ private class PlacePin(val place: Place) : ClusterItem {
     override val position = LatLng(place.coordinates.latitude, place.coordinates.longitude)
     override val title: String? = place.name
     override val snippet: String? = place.kindTitle
+    override val zIndex: Float? = null
 }
 
 /**
