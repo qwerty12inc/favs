@@ -372,7 +372,7 @@ private fun GuideMap(places: List<Place>, onOpenPlace: (String) -> Unit) {
         ) {
             places.forEachIndexed { i, p ->
                 MarkerComposable(
-                    keys = arrayOf(p.id, c.dark),
+                    keys = arrayOf<Any>(p.id, c.dark),
                     state = rememberUpdatedMarkerState(LatLng(p.coordinates.latitude, p.coordinates.longitude)),
                     onClick = { onOpenPlace(p.id); true },
                 ) {

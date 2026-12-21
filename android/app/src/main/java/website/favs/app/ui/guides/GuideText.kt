@@ -46,4 +46,3 @@ fun distanceMeters(a: Coordinate, b: Coordinate): Float {
     return out[0]
 }
 
-@Suppress("unused")
