@@ -81,6 +81,12 @@ jobs:
             adb shell input tap 945 2280 && sleep 3 && adb exec-out screencap -p > shots/4-profile.png
             adb shell input tap 135 2280 && sleep 3 && adb shell input swipe 540 2000 540 900 400 && sleep 3 && adb exec-out screencap -p > shots/5-list.png
             adb shell input tap 540 1300 && sleep 5 && adb exec-out screencap -p > shots/6-place.png
+      - name: Print screenshots (small JPEGs as base64, for reviewers without artifact access)
+        run: |
+          for f in shots/*.png; do
+            convert "$f" -resize 432x -quality 70 "${f%.png}.jpg"
+            echo "SHOT ${f##*/} $(base64 -w0 "${f%.png}.jpg")"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: favs-screenshots
