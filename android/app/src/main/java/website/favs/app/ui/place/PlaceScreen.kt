@@ -1,6 +1,5 @@
 package website.favs.app.ui.place
 
-import androidx.compose.foundation.ExperimentalLayoutApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -54,7 +53,7 @@ import website.favs.app.ui.openUrl
 import website.favs.app.ui.theme.Favs
 import website.favs.app.ui.theme.Spacing
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PlaceScreen(placeId: String, onBack: () -> Unit) {
     val app = FavsApplication.instance

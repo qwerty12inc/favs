@@ -58,10 +58,9 @@ import website.favs.app.ui.theme.Spacing
 
 /** A place as a map pin, grouped into clusters where pins overlap. */
 private class PlacePin(val place: Place) : ClusterItem {
-    override fun getPosition() = LatLng(place.coordinates.latitude, place.coordinates.longitude)
-    override fun getTitle() = place.name
-    override fun getSnippet() = place.kindTitle
-    override fun getZIndex(): Float? = null
+    override val position = LatLng(place.coordinates.latitude, place.coordinates.longitude)
+    override val title: String? = place.name
+    override val snippet: String? = place.kindTitle
 }
 
 /**

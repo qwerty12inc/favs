@@ -11,7 +11,12 @@ val placesApiKey: String = System.getenv("PLACES_API_KEY") ?: (project.findPrope
 
 android {
     namespace = "website.favs.app"
-    compileSdk = 37
+    // maps-compose 10 needs the Android 17 QPR SDK (37.1).
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "website.favs.app"
