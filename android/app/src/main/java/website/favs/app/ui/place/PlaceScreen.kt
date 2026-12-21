@@ -214,7 +214,14 @@ private fun Head(place: Place, google: GooglePlaces.Info?) {
                 badges.forEach { FavsBadge(it.title, BadgeTone.Sun) }
                 when (state) {
                     is OpenState.Open -> FavsBadge(stringResource(R.string.open_until, state.closes), BadgeTone.Ink)
-                    is OpenState.Closed -> FavsBadge(state.opens?.let { stringResource(R.string.closed_opens, it) } ?: stringResource(R.string.closed_today), BadgeTone.Accent)
+                    is OpenState.Closed -> FavsBadge(
+                        when {
+                            state.opens == null -> stringResource(R.string.closed_today)
+                            state.tomorrow -> stringResource(R.string.closed_opens_tomorrow, state.opens)
+                            else -> stringResource(R.string.closed_opens, state.opens)
+                        },
+                        BadgeTone.Accent,
+                    )
                     OpenState.Unknown -> {}
                 }
             }
@@ -315,7 +322,7 @@ private fun Info(place: Place) {
             FavsListDivider()
         }
         place.address?.takeIf { it.isNotBlank() }?.let {
-            FavsListRow(Icons.Outlined.Place, stringResource(R.string.address), it, onClick = { context.openRoute(place) })
+            FavsListRow(Icons.Outlined.Place, it, null, onClick = { context.openRoute(place) })
             FavsListDivider()
         }
         place.website?.let { site ->

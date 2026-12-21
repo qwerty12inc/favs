@@ -74,4 +74,5 @@
     <string name="been_empty">Отмечайте на странице места, где уже были, и они соберутся здесь.</string>
     <string name="lists_empty">Сохраняйте места, и для каждого города сложится список, которым можно поделиться.</string>
     <string name="city_favourites">%1$s: избранное</string>
+    <string name="closed_opens_tomorrow">Закрыто · откроется завтра в %1$s</string>
 </resources>

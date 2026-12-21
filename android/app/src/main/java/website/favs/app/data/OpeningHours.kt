@@ -7,7 +7,7 @@ import java.time.LocalDateTime
 sealed interface OpenState {
     data object Unknown : OpenState
     data class Open(val closes: String) : OpenState
-    data class Closed(val opens: String?) : OpenState
+    data class Closed(val opens: String?, val tomorrow: Boolean = false) : OpenState
 }
 
 object OpeningHours {
@@ -41,7 +41,10 @@ object OpeningHours {
         }
         val today = intervals(hours, at.dayOfWeek) ?: return OpenState.Unknown
         today.firstOrNull { now >= it.first && now < it.second }?.let { return OpenState.Open(clock(it.second)) }
-        return OpenState.Closed(today.firstOrNull { it.first > now }?.let { clock(it.first) })
+        today.firstOrNull { it.first > now }?.let { return OpenState.Closed(clock(it.first)) }
+        if (today.isEmpty()) return OpenState.Closed(null)
+        val next = intervals(hours, at.dayOfWeek.plus(1))?.firstOrNull() ?: return OpenState.Closed(null)
+        return OpenState.Closed(clock(next.first), tomorrow = true)
     }
 
     /** Today's hours, e.g. "08:00–21:00", "" for closed, or null when unknown. */

@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
@@ -225,9 +226,8 @@ fun FavsListRow(icon: ImageVector, title: String, value: String? = null, chevron
         horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
     ) {
         Icon(icon, null, tint = iconTint, modifier = Modifier.size(22.dp))
-        Text(title, style = MaterialTheme.typography.bodyLarge, color = c.textPrimary, modifier = Modifier.weight(1f, fill = false))
-        Spacer(Modifier.weight(1f))
-        value?.let { Text(it, style = MaterialTheme.typography.bodyLarge, color = c.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        Text(title, style = MaterialTheme.typography.bodyLarge, color = c.textPrimary, modifier = Modifier.weight(1f).padding(vertical = Spacing.sm))
+        value?.let { Text(it, style = MaterialTheme.typography.bodyLarge, color = c.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 200.dp)) }
         if (chevron) Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = c.textTertiary)
     }
 }

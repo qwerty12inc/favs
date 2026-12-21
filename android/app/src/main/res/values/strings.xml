@@ -73,4 +73,5 @@
     <string name="been_empty">Mark places you\'ve been to on their page, and they\'ll gather here.</string>
     <string name="lists_empty">Save places and they\'ll make a list for each city, ready to share.</string>
     <string name="city_favourites">%1$s favourites</string>
+    <string name="closed_opens_tomorrow">Closed · opens tomorrow %1$s</string>
 </resources>
