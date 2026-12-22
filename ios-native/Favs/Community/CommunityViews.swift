@@ -164,7 +164,7 @@ struct CommunityRulesView: View {
                     rule("hand.raised", "No nudity, violence, hate, ads, links or contact details.")
                     rule("checkmark.shield", "We review every photo before it appears. Anyone can report a photo; accounts that break the rules are blocked.")
                 }
-                Link("Terms of use", destination: URL(string: "https://favs.website/eula")!)
+                Link("Terms of use", destination: URL(string: "https://favs.website/terms")!)
                     .font(.subheadline)
                     .foregroundStyle(Color.favsAccent)
                 Button("I agree") { onAccept() }
