@@ -11,6 +11,7 @@ struct FavsApp: App {
     @State private var trips = TripsStore()
     @State private var visits = VisitsStore()
     @State private var photoVisits = PhotoVisitsStore()
+    @State private var community = CommunityStore()
     @State private var auth: AuthStore
 
     init() {
@@ -27,6 +28,7 @@ struct FavsApp: App {
                 .environment(catalog)
                 .environment(visits)
                 .environment(photoVisits)
+                .environment(community)
                 .environment(favorites)
                 .environment(location)
                 .environment(auth)
@@ -36,6 +38,7 @@ struct FavsApp: App {
                 // Pick up new photos once a day if the user already allowed photo access.
                 .task(id: catalog.allPlaces.count) { await photoVisits.refreshIfAllowed(places: catalog.allPlaces) }
                 .task(id: auth.uid) { favorites.bind(uid: auth.uid) }
+                .task(id: auth.uid) { await community.bind(uid: auth.uid) }
         }
     }
 }

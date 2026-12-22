@@ -1,11 +1,27 @@
 rules_version = '2';
 
-// Public read, no writes from clients. Admin SDK and the console bypass these rules.
+// Catalog, guides and place photos: public read, no writes from clients (Admin SDK and the console bypass rules).
+// ugc/{uid}/{photoId}.jpg: photos users publish. The author uploads; everyone may read once the photo is
+// approved in Firestore (photos/{photoId}.status). Publishing these rules asks once to let Storage read Firestore.
 service firebase.storage {
   match /b/{bucket}/o {
     match /{allPaths=**} {
-      allow read: if true;
+      allow read: if !resource.name.matches('ugc/.*');
       allow write: if false;
+    }
+
+    match /ugc/{userId}/{fileName} {
+      allow read: if (request.auth != null && request.auth.uid == userId)
+        || (request.auth != null
+            && firestore.exists(/databases/(default)/documents/moderators/$(request.auth.uid)))
+        || firestore.get(/databases/(default)/documents/photos/$(fileName.split('\\.')[0])).data.status == 'approved';
+      allow create: if request.auth != null && request.auth.uid == userId
+        && fileName.matches('[A-Za-z0-9]+\\.jpg')
+        && request.resource.size < 3 * 1024 * 1024
+        && request.resource.contentType == 'image/jpeg';
+      allow delete: if request.auth != null
+        && (request.auth.uid == userId
+            || firestore.exists(/databases/(default)/documents/moderators/$(request.auth.uid)));
     }
   }
 }

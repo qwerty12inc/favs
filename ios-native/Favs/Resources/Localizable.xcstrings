@@ -3139,16 +3139,6 @@
         }
       }
     },
-    "Your account and saved places will be deleted for good. You'll be asked to confirm with %@ once more.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Аккаунт и сохранённые места удалятся навсегда. Нужно будет ещё раз подтвердить через %@."
-          }
-        }
-      }
-    },
     "Zoom in to see places": {
       "localizations": {
         "ru": {
@@ -3275,6 +3265,598 @@
           "stringUnit": {
             "state": "translated",
             "value": "Найти по фото, где я был"
+          }
+        }
+      }
+    },
+    "%lld favs": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fav"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld favs"
+                }
+              }
+            }
+          }
+        },
+        "ru": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld фавс"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld фавса"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld фавсов"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld фавса"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "10 favs for each approved photo, 25 for the first photo of a place.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 фавсов за каждое одобренное фото, 25 за первое фото места."
+          }
+        }
+      }
+    },
+    "Add a comment (optional)": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Комментарий (необязательно)"
+          }
+        }
+      }
+    },
+    "After review, everyone in Favs will see the photo, your comment and this name. We remove the location and other data from the photo before sending it.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "После проверки фото, комментарий и это имя увидят все в Favs. Перед отправкой мы удаляем из фото геолокацию и другие данные."
+          }
+        }
+      }
+    },
+    "All cities": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Все города"
+          }
+        }
+      }
+    },
+    "Approve": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Одобрить"
+          }
+        }
+      }
+    },
+    "Couldn't load this photo from your library.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не получилось загрузить это фото из медиатеки."
+          }
+        }
+      }
+    },
+    "Delete my photo": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить моё фото"
+          }
+        }
+      }
+    },
+    "FROM GUESTS": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ФОТО ГОСТЕЙ"
+          }
+        }
+      }
+    },
+    "Favs and leaderboard": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фавсы и рейтинг"
+          }
+        }
+      }
+    },
+    "Favs guest": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Гость Favs"
+          }
+        }
+      }
+    },
+    "Hide photos by %@": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скрыть фото автора %@"
+          }
+        }
+      }
+    },
+    "I agree": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Согласен"
+          }
+        }
+      }
+    },
+    "In review": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На проверке"
+          }
+        }
+      }
+    },
+    "Inappropriate content": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неприемлемый контент"
+          }
+        }
+      }
+    },
+    "It's my photo, not theirs": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это моё фото, а не автора"
+          }
+        }
+      }
+    },
+    "Keep": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оставить"
+          }
+        }
+      }
+    },
+    "Leaderboard": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Рейтинг"
+          }
+        }
+      }
+    },
+    "Moderation": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Модерация"
+          }
+        }
+      }
+    },
+    "New photos (%lld)": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новые фото (%lld)"
+          }
+        }
+      }
+    },
+    "No nudity, violence, hate, ads, links or contact details.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Без обнажёнки, насилия, ненависти, рекламы, ссылок и контактов."
+          }
+        }
+      }
+    },
+    "No one here yet. Publish a photo of a place you've been to and be the first.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Здесь пока никого. Опубликуйте фото места, где вы были, и станьте первым."
+          }
+        }
+      }
+    },
+    "Not approved": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не одобрено"
+          }
+        }
+      }
+    },
+    "Not this place": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это не то место"
+          }
+        }
+      }
+    },
+    "Nothing to review.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверять нечего."
+          }
+        }
+      }
+    },
+    "Once the photo is approved you'll get %lld favs, or %lld if it's the first photo of this place.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Когда фото одобрят, вы получите %1$lld фавсов, а если это первое фото места, то %2$lld."
+          }
+        }
+      }
+    },
+    "Only your own photos, taken at this place.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Только свои фото, сделанные в этом месте."
+          }
+        }
+      }
+    },
+    "Photo by %@": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фото: %@"
+          }
+        }
+      }
+    },
+    "Publish": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Опубликовать"
+          }
+        }
+      }
+    },
+    "Publish photo": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Опубликовать фото"
+          }
+        }
+      }
+    },
+    "Published": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Опубликовано"
+          }
+        }
+      }
+    },
+    "Published photos earn favs and put you on the leaderboard, so they need an account.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "За опубликованные фото начисляются фавсы и место в рейтинге, поэтому нужен аккаунт."
+          }
+        }
+      }
+    },
+    "Queue": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очередь"
+          }
+        }
+      }
+    },
+    "Reason: %@": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Причина: %@"
+          }
+        }
+      }
+    },
+    "Reject": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отклонить"
+          }
+        }
+      }
+    },
+    "Reject and ban author": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отклонить и заблокировать автора"
+          }
+        }
+      }
+    },
+    "Remove and ban author": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Убрать и заблокировать автора"
+          }
+        }
+      }
+    },
+    "Remove photo": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Убрать фото"
+          }
+        }
+      }
+    },
+    "Report": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пожаловаться"
+          }
+        }
+      }
+    },
+    "Reports (%lld)": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Жалобы (%lld)"
+          }
+        }
+      }
+    },
+    "Rules for photos": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Правила для фото"
+          }
+        }
+      }
+    },
+    "Sent for review": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отправлено на проверку"
+          }
+        }
+      }
+    },
+    "Show the place: the room, dishes, drinks. Don't show other people's faces without their consent.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показывайте само место: зал, блюда, напитки. Не публикуйте лица других людей без их согласия."
+          }
+        }
+      }
+    },
+    "Shown as": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Будет подписано"
+          }
+        }
+      }
+    },
+    "Sign in to publish": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Войдите, чтобы публиковать"
+          }
+        }
+      }
+    },
+    "Sign in to publish photos.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Войдите, чтобы публиковать фото."
+          }
+        }
+      }
+    },
+    "Spam or ads": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спам или реклама"
+          }
+        }
+      }
+    },
+    "Terms of use": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Условия использования"
+          }
+        }
+      }
+    },
+    "Thanks, we'll take a look": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спасибо, мы посмотрим"
+          }
+        }
+      }
+    },
+    "The comment has words or links that aren't allowed. Please change it.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В комментарии есть запрещённые слова или ссылки. Измените его, пожалуйста."
+          }
+        }
+      }
+    },
+    "The photo is hidden for you. We review reports within 24 hours.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фото скрыто для вас. Мы разбираем жалобы в течение 24 часов."
+          }
+        }
+      }
+    },
+    "We review every photo before it appears. Anyone can report a photo; accounts that break the rules are blocked.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мы проверяем каждое фото перед публикацией. На любое фото можно пожаловаться, а аккаунты нарушителей блокируются."
+          }
+        }
+      }
+    },
+    "Why are you reporting this photo?": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Почему вы жалуетесь на это фото?"
+          }
+        }
+      }
+    },
+    "Your account, saved places and published photos will be deleted for good. You'll be asked to confirm with %@ once more.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Аккаунт, избранное и опубликованные фото будут удалены навсегда. Нужно будет ещё раз подтвердить через %@."
+          }
+        }
+      }
+    },
+    "Your name": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваше имя"
           }
         }
       }

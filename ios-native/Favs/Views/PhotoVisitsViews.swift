@@ -40,7 +40,7 @@ struct PhotoVisitsBlock: View {
         .padding(Spacing.md)
         .background(Color.favsSurface, in: RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
         .fullScreenCover(item: Binding(get: { opened.map(AssetRef.init) }, set: { opened = $0?.id })) { ref in
-            PhotoViewer(assetIDs: match.assetIDs, start: ref.id)
+            PhotoViewer(place: place, assetIDs: match.assetIDs, start: ref.id)
         }
     }
 
@@ -89,12 +89,15 @@ struct AssetImage: View {
 }
 
 /// Full screen photos: swipe left and right between all of them, starting at the one tapped.
+/// Each photo can be published to the place card ("Publish", reviewed by moderators).
 private struct PhotoViewer: View {
+    let place: Place
     let assetIDs: [String]
     @State private var current: String
     @Environment(\.dismiss) private var dismiss
 
-    init(assetIDs: [String], start: String) {
+    init(place: Place, assetIDs: [String], start: String) {
+        self.place = place
         self.assetIDs = assetIDs
         _current = State(initialValue: start)
     }
@@ -120,6 +123,10 @@ private struct PhotoViewer: View {
             }
             .accessibilityLabel("Close")
             .padding()
+        }
+        .overlay(alignment: .bottom) {
+            PublishPhotoButton(place: place, assetID: current)
+                .padding(.bottom, assetIDs.count > 1 ? 48 : 24)
         }
     }
 }

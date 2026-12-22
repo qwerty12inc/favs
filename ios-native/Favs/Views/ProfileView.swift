@@ -7,6 +7,7 @@ struct ProfileView: View {
     @Environment(FavoritesStore.self) private var favorites
     @Environment(PreferencesStore.self) private var preferences
     @Environment(PhotoVisitsStore.self) private var photoVisits
+    @Environment(CommunityStore.self) private var community
     @Environment(CatalogStore.self) private var catalog
     @Environment(\.colorScheme) private var colorScheme
     @AppStorage("explore.cityID") private var cityID = ""
@@ -44,10 +45,13 @@ struct ProfileView: View {
             }
             .confirmationDialog("Delete your account?", isPresented: $confirmDelete, titleVisibility: .visible) {
                 Button("Delete account", role: .destructive) {
-                    auth.deleteAccount { uid in try await favorites.deleteRemote(uid: uid) }
+                    auth.deleteAccount { uid in
+                        try await community.deleteAll(uid: uid)
+                        try await favorites.deleteRemote(uid: uid)
+                    }
                 }
             } message: {
-                Text("Your account and saved places will be deleted for good. You'll be asked to confirm with \(auth.providerName ?? "your sign-in") once more.")
+                Text("Your account, saved places and published photos will be deleted for good. You'll be asked to confirm with \(auth.providerName ?? "your sign-in") once more.")
             }
         }
     }
@@ -108,6 +112,7 @@ struct ProfileView: View {
                         Text("Signed in with \(provider)").font(.footnote).foregroundStyle(Color.favsTextSecondary)
                     }
                     Text("\(favorites.ids.count) saved places · synced").font(.footnote).foregroundStyle(Color.favsTextSecondary)
+                    Text("\(community.favs) favs").font(.footnote.weight(.semibold)).foregroundStyle(Color.favsAccent)
                 }
             }
             HStack {
@@ -169,6 +174,19 @@ struct ProfileView: View {
                 .buttonStyle(.plain)
                 .disabled(photoVisits.isScanning)
                 FavsListDivider()
+                NavigationLink { LeaderboardView() } label: {
+                    FavsListRow(systemImage: "star.circle", title: "Favs and leaderboard",
+                                value: auth.user == nil ? nil : "\(community.favs)")
+                }
+                .buttonStyle(.plain)
+                FavsListDivider()
+                if community.isModerator {
+                    NavigationLink { ModerationView() } label: {
+                        FavsListRow(systemImage: "checkmark.shield", title: "Moderation")
+                    }
+                    .buttonStyle(.plain)
+                    FavsListDivider()
+                }
                 Button { tab = "ask" } label: {
                     FavsListRow(systemImage: "sparkles", title: "AI picks")
                 }

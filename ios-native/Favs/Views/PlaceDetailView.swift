@@ -35,6 +35,7 @@ struct PlaceDetailView: View {
                 if let match = photoVisits.match(for: place) {
                     PhotoVisitsBlock(place: place, match: match).padding(.horizontal, Spacing.md)
                 }
+                CommunityPhotosBlock(place: place).padding(.horizontal, Spacing.md)
                 if let instagram { InstagramBlock(account: instagram).padding(.horizontal, Spacing.md) }
                 exhibitions.padding(.horizontal, Spacing.md)
                 info.padding(.horizontal, Spacing.md)
