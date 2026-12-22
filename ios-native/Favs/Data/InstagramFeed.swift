@@ -36,12 +36,13 @@ struct InstagramFeed: Decodable {
         }
         var isCarousel: Bool { mediaType == "CAROUSEL_ALBUM" }
         var isVideo: Bool { mediaType == "VIDEO" }
-        /// First line of the caption, without trailing hashtags.
+        /// First two lines of the caption (design 04a), without hashtags.
         var shortCaption: String? {
             guard let caption, !caption.isEmpty else { return nil }
-            let line = caption.split(separator: "\n").first.map(String.init) ?? caption
-            let words = line.split(separator: " ").prefix { !$0.hasPrefix("#") }
-            let text = words.joined(separator: " ")
+            let lines = caption.split(separator: "\n").map { line in
+                line.split(separator: " ").prefix { !$0.hasPrefix("#") }.joined(separator: " ")
+            }.filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
+            let text = lines.prefix(2).joined(separator: "\n")
             return text.isEmpty ? nil : text
         }
     }
@@ -63,6 +64,10 @@ struct InstagramFeed: Decodable {
                 cached = (feed, .now)
             }
         }
-        return cached?.feed.accounts.first { $0.placeIds.contains(placeID) && !$0.posts.isEmpty }
+        // Hidden when the place hasn't posted for two months.
+        let cutoff = Date.now.addingTimeInterval(-60 * 86_400)
+        return cached?.feed.accounts.first { account in
+            account.placeIds.contains(placeID) && account.posts.contains { ($0.date ?? .distantPast) > cutoff }
+        }
     }
 }
