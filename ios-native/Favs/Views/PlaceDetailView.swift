@@ -424,7 +424,7 @@ struct InstagramBlock: View {
                 .accessibilityHidden(true)
             Text("New on Instagram").font(.title3.weight(.semibold)).foregroundStyle(Color.favsTextPrimary)
             Spacer()
-            if account.isFresh, let url = account.profileURL {
+            if let url = account.profileURL {
                 Button { openURL(url) } label: {
                     HStack(spacing: 6) {
                         Circle()
