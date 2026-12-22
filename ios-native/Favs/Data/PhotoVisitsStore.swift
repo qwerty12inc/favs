@@ -19,10 +19,15 @@ final class PhotoVisitsStore {
 
     enum Access { case notAsked, denied, limited, full }
 
-    /// A photo counts for a place within this distance of it.
-    nonisolated static let radius: CLLocationDistance = 40
-    /// Closer than this, we're sure it's that place and not the one next door.
-    nonisolated static let exactRadius: CLLocationDistance = 20
+    /// A photo counts for a place within this distance of its pin. Museums and other big
+    /// buildings get more room: photos taken inside are often far from the single point we have.
+    nonisolated static func radius(for place: Place) -> CLLocationDistance {
+        switch place.category {
+        case "culture": 200
+        case "stay": 60
+        default: 40
+        }
+    }
     nonisolated private static let maxPhotos = 12
     private static let key = "photoVisits.v1"
 
@@ -30,6 +35,8 @@ final class PhotoVisitsStore {
     /// Places the user said they haven't been to, though a photo was near.
     private(set) var hidden: Set<String> = []
     private(set) var lastScan: Date?
+    /// Which catalog the matches were made against: new places (museums, hotels) mean a fresh scan.
+    private var catalogFingerprint: String?
     private(set) var isScanning = false
     private(set) var access: Access = PhotoVisitsStore.currentAccess()
 
@@ -64,7 +71,8 @@ final class PhotoVisitsStore {
     func refreshIfAllowed(places: [Place]) async {
         access = Self.currentAccess()
         guard access == .full || access == .limited, !places.isEmpty, !isScanning else { return }
-        if let lastScan, Date.now.timeIntervalSince(lastScan) < 24 * 3600 { return }
+        if let lastScan, Date.now.timeIntervalSince(lastScan) < 24 * 3600,
+           catalogFingerprint == Self.fingerprint(places) { return }
         await scan(places)
     }
 
@@ -75,6 +83,7 @@ final class PhotoVisitsStore {
         let found = await Task.detached(priority: .utility) { Self.matchLibrary(index) }.value
         matches = found
         lastScan = .now
+        catalogFingerprint = Self.fingerprint(places)
         save()
     }
 
@@ -91,12 +100,13 @@ final class PhotoVisitsStore {
             guard let location = asset.location,
                   location.horizontalAccuracy < 200,
                   let date = asset.creationDate,
-                  let (placeID, distance) = index.nearest(to: location.coordinate, within: radius)
+                  let (placeID, distance, radius) = index.nearest(to: location.coordinate)
             else { return }
             var match = result[placeID] ?? Match(assetIDs: [], photoCount: 0, lastVisit: date, isApproximate: true)
             match.photoCount += 1
             if match.assetIDs.count < maxPhotos { match.assetIDs.append(asset.localIdentifier) }
-            if distance <= exactRadius { match.isApproximate = false }
+            // Within half the radius we're sure it's that place and not the one next door.
+            if distance <= radius / 2 { match.isApproximate = false }
             result[placeID] = match
         }
         return result
@@ -121,6 +131,16 @@ final class PhotoVisitsStore {
         var matches: [String: Match]
         var hidden: Set<String>
         var lastScan: Date?
+        var catalogFingerprint: String?
+    }
+
+    /// Stable across launches (unlike hashValue): place count plus an FNV-1a hash of the ids.
+    nonisolated static func fingerprint(_ places: [Place]) -> String {
+        var hash: UInt64 = 0xcbf29ce484222325
+        for id in places.map(\.id).sorted() {
+            for byte in id.utf8 { hash = (hash ^ UInt64(byte)) &* 0x100000001b3 }
+        }
+        return "\(places.count)-\(String(hash, radix: 16))"
     }
 
     private func load() {
@@ -129,38 +149,51 @@ final class PhotoVisitsStore {
         matches = saved.matches
         hidden = saved.hidden
         lastScan = saved.lastScan
+        catalogFingerprint = saved.catalogFingerprint
     }
 
     private func save() {
-        let saved = Saved(matches: matches, hidden: hidden, lastScan: lastScan)
+        let saved = Saved(matches: matches, hidden: hidden, lastScan: lastScan,
+                          catalogFingerprint: catalogFingerprint)
         if let data = try? JSONEncoder().encode(saved) { UserDefaults.standard.set(data, forKey: Self.key) }
     }
 }
 
 /// Places bucketed into ~100 m cells so each photo only checks its neighbourhood.
 struct PlaceIndex: Sendable {
-    private struct Entry: Sendable { let id: String; let lat: Double; let lon: Double }
+    private struct Entry: Sendable { let id: String; let lat: Double; let lon: Double; let radius: Double }
     private struct Cell: Hashable, Sendable { let x: Int; let y: Int }
     private static let cellDegrees = 0.001
     private let cells: [Cell: [Entry]]
+    private let maxRadius: Double
 
     init(_ places: [Place]) {
         var cells: [Cell: [Entry]] = [:]
         for p in places {
-            let e = Entry(id: p.id, lat: p.coordinates.latitude, lon: p.coordinates.longitude)
+            let e = Entry(id: p.id, lat: p.coordinates.latitude, lon: p.coordinates.longitude,
+                          radius: PhotoVisitsStore.radius(for: p))
             cells[Self.cell(e.lat, e.lon), default: []].append(e)
         }
         self.cells = cells
+        maxRadius = places.map { PhotoVisitsStore.radius(for: $0) }.max() ?? 0
     }
 
-    func nearest(to c: CLLocationCoordinate2D, within radius: CLLocationDistance) -> (String, CLLocationDistance)? {
+    /// The place this photo was most likely taken at: the closest one relative to its radius,
+    /// so a photo inside a museum isn't given to a café 30 m from the museum's pin.
+    func nearest(to c: CLLocationCoordinate2D) -> (id: String, distance: CLLocationDistance, radius: CLLocationDistance)? {
         let center = Self.cell(c.latitude, c.longitude)
-        var best: (String, CLLocationDistance)?
-        for dx in -1...1 {
-            for dy in -1...1 {
+        // Enough cells around the photo to reach the biggest radius (cells are narrower east-west).
+        let ry = Int((maxRadius / (Self.cellDegrees * 111_320)).rounded(.up))
+        let rx = Int((maxRadius / (Self.cellDegrees * 111_320 * max(cos(c.latitude * .pi / 180), 0.2))).rounded(.up))
+        var best: (id: String, distance: CLLocationDistance, radius: CLLocationDistance)?
+        var bestScore = Double.infinity
+        for dx in -rx...rx {
+            for dy in -ry...ry {
                 for e in cells[Cell(x: center.x + dx, y: center.y + dy)] ?? [] {
                     let d = Self.meters(c.latitude, c.longitude, e.lat, e.lon)
-                    if d <= radius, d < (best?.1 ?? .infinity) { best = (e.id, d) }
+                    guard d <= e.radius else { continue }
+                    let score = d / e.radius
+                    if score < bestScore { bestScore = score; best = (e.id, d, e.radius) }
                 }
             }
         }

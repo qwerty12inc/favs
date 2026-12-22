@@ -40,7 +40,7 @@ struct PhotoVisitsBlock: View {
         .padding(Spacing.md)
         .background(Color.favsSurface, in: RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
         .fullScreenCover(item: Binding(get: { opened.map(AssetRef.init) }, set: { opened = $0?.id })) { ref in
-            PhotoViewer(assetID: ref.id)
+            PhotoViewer(assetIDs: match.assetIDs, start: ref.id)
         }
     }
 
@@ -88,17 +88,31 @@ struct AssetImage: View {
     }
 }
 
+/// Full screen photos: swipe left and right between all of them, starting at the one tapped.
 private struct PhotoViewer: View {
-    let assetID: String
+    let assetIDs: [String]
+    @State private var current: String
     @Environment(\.dismiss) private var dismiss
+
+    init(assetIDs: [String], start: String) {
+        self.assetIDs = assetIDs
+        _current = State(initialValue: start)
+    }
 
     var body: some View {
         ZStack(alignment: .topTrailing) {
             Color.black.ignoresSafeArea()
-            GeometryReader { geo in
-                AssetImage(assetID: assetID, size: geo.size, contentMode: .fit)
-                    .frame(width: geo.size.width, height: geo.size.height)
+            TabView(selection: $current) {
+                ForEach(assetIDs, id: \.self) { id in
+                    GeometryReader { geo in
+                        AssetImage(assetID: id, size: geo.size, contentMode: .fit)
+                            .frame(width: geo.size.width, height: geo.size.height)
+                    }
+                    .tag(id)
+                }
             }
+            .tabViewStyle(.page(indexDisplayMode: assetIDs.count > 1 ? .always : .never))
+            .ignoresSafeArea()
             Button { dismiss() } label: {
                 Image(systemName: "xmark").font(.headline).foregroundStyle(.white)
                     .frame(width: 44, height: 44)
