@@ -351,17 +351,16 @@ struct ExploreView: View {
         } label: {
             HStack(spacing: 4) {
                 Image(systemName: "mappin.and.ellipse").foregroundStyle(Color.favsAccent)
-                // Long names (Amsterdam, Copenhagen) are cut so the search field keeps most of the row.
                 Text(titleCity?.name ?? String(localized: "City"))
                     .foregroundStyle(Color.favsTextPrimary).lineLimit(1)
-                    .frame(maxWidth: 160)
-                    .fixedSize(horizontal: false, vertical: true)
+
                 Image(systemName: "chevron.down").font(.caption2.weight(.bold))
                     .foregroundStyle(Color.favsTextSecondary)
             }
             .font(.subheadline.weight(.semibold))
             .padding(.leading, 12).padding(.trailing, 10)
-            .frame(height: 48)
+            .frame(height: 44)
+            .fixedSize(horizontal: true, vertical: false)
             .favsGlass(in: Capsule())
         }
         .accessibilityLabel("City: \(titleCity?.name ?? "none"). Choose a city")
