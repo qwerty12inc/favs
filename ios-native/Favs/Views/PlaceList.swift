@@ -15,6 +15,7 @@ struct PlaceList: View {
             NavigationLink(value: place) { PlaceRow(place: place) }
         }
         .listStyle(.plain)
+        .favsCanvasBackground()
         .onAppear { location.request() }
     }
 
@@ -32,26 +33,37 @@ struct PlaceRow: View {
         HStack(spacing: 12) {
             RemoteImage(url: place.photos?.first)
                 .frame(width: 64, height: 64)
-                .clipShape(RoundedRectangle(cornerRadius: 10))
-            VStack(alignment: .leading, spacing: 4) {
-                Text(place.name).font(.headline)
-                Text(place.labels.prefix(3).joined(separator: " · "))
-                    .font(.caption).foregroundStyle(.secondary).lineLimit(1)
-                if let d = distanceText { Text(d).font(.caption2).foregroundStyle(.secondary) }
+                .clipShape(RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(place.name).font(.headline).foregroundStyle(Color.favsTextPrimary)
+                HStack(spacing: 6) {
+                    Circle().fill(PlaceCategory.color(place.category)).frame(width: 8, height: 8)
+                    Text(place.shortMeta(from: location.location)).font(.subheadline).foregroundStyle(Color.favsTextSecondary).lineLimit(1)
+                }
+                // "Why go": the first line of the description, if there is one.
+                if let why = place.description?.split(separator: "\n").first, !why.isEmpty {
+                    Text(why).font(.footnote).foregroundStyle(Color.favsTextTertiary).lineLimit(1)
+                }
             }
-            Spacer()
+            Spacer(minLength: 0)
             if favorites.contains(place) {
-                Image(systemName: "heart.fill").foregroundStyle(Color.accentColor)
+                Image(systemName: "bookmark.fill").foregroundStyle(Color.favsAccent)
             }
         }
         .padding(.vertical, 4)
     }
+}
 
-    private var distanceText: String? {
-        guard let here = location.location else { return nil }
-        let meters = CLLocation(latitude: place.coordinates.latitude, longitude: place.coordinates.longitude).distance(from: here)
-        return Measurement(value: meters, unit: UnitLength.meters)
-            .formatted(.measurement(width: .abbreviated, usage: .road))
+extension Place {
+    /// Kind or first labels, then distance: "Specialty coffee · 350 m".
+    func shortMeta(from here: CLLocation?) -> String {
+        let what = kindTitle ?? localizedLabels.prefix(2).joined(separator: " · ")
+        let distance = here.map {
+            let meters = CLLocation(latitude: coordinates.latitude, longitude: coordinates.longitude).distance(from: $0)
+            return Measurement(value: meters, unit: UnitLength.meters)
+                .formatted(.measurement(width: .abbreviated, usage: .road))
+        }
+        return [what, distance].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
     }
 }
 
@@ -62,7 +74,7 @@ struct RemoteImage: View {
             if let image = phase.image {
                 image.resizable().scaledToFill()
             } else {
-                Rectangle().fill(Color(.secondarySystemBackground))
+                Rectangle().fill(Color.favsSurfaceSecondary)
                     .overlay(Image(systemName: "photo").foregroundStyle(.tertiary))
             }
         }
