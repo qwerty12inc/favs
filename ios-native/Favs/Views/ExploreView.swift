@@ -127,26 +127,10 @@ struct ExploreView: View {
         }
     }
 
-    /// Search field (opens Ask) with the city picker beside it (design 05), then the filter chips.
+    /// City picker at the top (search lives in Ask), then the filter chips.
     private var topControls: some View {
         VStack(spacing: Spacing.xs) {
-            HStack(spacing: Spacing.xs) {
-                Button { tab = "ask" } label: {
-                    HStack(spacing: Spacing.xs) {
-                        Image(systemName: "magnifyingglass").foregroundStyle(Color.favsTextSecondary)
-                        Text("Coffee, brunch…").foregroundStyle(Color.favsTextSecondary)
-                            .lineLimit(1).minimumScaleFactor(0.85)
-                        Spacer(minLength: 0)
-                        Image(systemName: "sparkles").foregroundStyle(Color.favsAccent)
-                    }
-                    .padding(.horizontal, 14)
-                    .frame(height: 48)
-                    .favsGlass(in: Capsule())
-                }
-                .buttonStyle(.plain)
-                cityMenu.layoutPriority(1)
-            }
-            .padding(.horizontal, Spacing.md)
+            cityMenu
             filters(onGlass: true)
         }
         .padding(.top, Spacing.xxs)
@@ -360,7 +344,7 @@ struct ExploreView: View {
                 // Long names (Amsterdam, Copenhagen) are cut so the search field keeps most of the row.
                 Text(titleCity?.name ?? String(localized: "City"))
                     .foregroundStyle(Color.favsTextPrimary).lineLimit(1)
-                    .frame(maxWidth: 100)
+                    .frame(maxWidth: 160)
                     .fixedSize(horizontal: false, vertical: true)
                 Image(systemName: "chevron.down").font(.caption2.weight(.bold))
                     .foregroundStyle(Color.favsTextSecondary)

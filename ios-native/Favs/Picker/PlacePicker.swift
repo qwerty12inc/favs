@@ -33,6 +33,11 @@ enum PlacePicker {
     }
 
     static func answer(_ request: String, places: [Place], cityName: String, here: CLLocation?) async -> PickerAnswer {
+        // Asked for a place by name ("Partisan"): show that place, not a general pick.
+        let byName = PlaceMatcher.nameMatches(request, in: places, here: here)
+        if !byName.isEmpty {
+            return PickerAnswer(intro: nil, picks: byName.map { Pick(candidate: $0, reason: nil) }, usedModel: true)
+        }
         let knownLabels = Array(Set(places.flatMap(\.labels))).sorted()
         #if canImport(FoundationModels)
         if #available(iOS 26.0, *), AppleModel.unavailableReason == nil {

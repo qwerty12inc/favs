@@ -43,6 +43,46 @@ enum PlaceMatcher {
         return Array(scored.sorted { $0.score > $1.score }.prefix(limit))
     }
 
+    /// Places whose name the request mentions, nearest first. Generic words ("café", "coffee",
+    /// "le") don't count, so "coffee near me" never matches by name.
+    static func nameMatches(_ request: String, in places: [Place], here: CLLocation?,
+                            now: Date = .now, limit: Int = 5) -> [ScoredPlace] {
+        let query = normalizedWords(request)
+        let wanted = query.filter { $0.count >= 4 && !genericWords.contains($0) }
+        guard !wanted.isEmpty else { return [] }
+        let found = places.filter { place in
+            let name = Set(normalizedWords(place.name))
+            return wanted.contains { word in name.contains(word) || name.contains { $0.hasPrefix(word) && word.count >= 5 } }
+        }
+        // A request that names many places at once is a topic ("pizza"), not a name.
+        guard !found.isEmpty, found.count <= 8 else { return [] }
+        return found.map { place in
+            let distance = here.map {
+                CLLocation(latitude: place.coordinates.latitude, longitude: place.coordinates.longitude).distance(from: $0)
+            }
+            return ScoredPlace(place: place, score: -(distance ?? 0), distance: distance,
+                               openState: openState(place.openingHours, at: now), matched: [place.name])
+        }
+        .sorted { ($0.distance ?? 0) < ($1.distance ?? 0) }
+        .prefix(limit).map { $0 }
+    }
+
+    private static func normalizedWords(_ text: String) -> [String] {
+        text.folding(options: [.diacriticInsensitive, .caseInsensitive, .widthInsensitive], locale: nil)
+            .components(separatedBy: CharacterSet.alphanumerics.inverted)
+            .filter { !$0.isEmpty }
+    }
+
+    private static let genericWords: Set<String> = [
+        "cafe", "caffe", "coffee", "kaffee", "koffie", "kawiarnia", "shop", "store", "house", "roasters",
+        "roastery", "bar", "bars", "restaurant", "bistro", "brasserie", "bakery", "boulangerie", "patisserie",
+        "brunch", "breakfast", "lunch", "dinner", "wine", "cocktail", "cocktails", "museum", "musee", "museo",
+        "hotel", "gallery", "galerie", "with", "near", "nearby", "open", "good", "best", "place", "places",
+        "where", "what", "find", "today", "tonight", "here", "there", "some", "that", "this", "from", "into",
+        "кофе", "кафе", "кофейня", "ресторан", "рядом", "открыто", "сейчас", "где", "найди", "место", "места",
+        "specialty", "speciality", "filter", "espresso", "artisanal", "paris", "london", "berlin", "milan",
+    ]
+
     /// True when at least one candidate matched a specific dish, cuisine or label the user asked for.
     static func hasSpecificMatch(_ candidates: [ScoredPlace]) -> Bool {
         candidates.contains { !$0.matched.isEmpty }
