@@ -74,7 +74,7 @@ struct PlaceDetailView: View {
                         .padding(.horizontal, Spacing.xs).padding(.vertical, Spacing.xxs)
                         .background(.regularMaterial, in: Capsule())
                         .padding(Spacing.md)
-                        .opacity(photoItems.isEmpty ? 0 : 1)
+                        .opacity(hasPhotoCredit ? 1 : 0)
                 }
                 .frame(width: width * 0.46)
                 .ignoresSafeArea()
@@ -95,7 +95,11 @@ struct PlaceDetailView: View {
             PhotoVisitsBlock(place: place, match: match).padding(.horizontal, Spacing.md)
         }
         CommunityPhotosBlock(place: place).padding(.horizontal, Spacing.md)
-        if let instagram { InstagramBlock(account: instagram).padding(.horizontal, Spacing.md) }
+        if let instagram {
+            InstagramBlock(account: instagram).padding(.horizontal, Spacing.md)
+                // A single post would otherwise fill the whole right side of an iPad.
+                .frame(maxWidth: isWide ? 480 : nil, alignment: .leading)
+        }
         exhibitions.padding(.horizontal, Spacing.md)
         info.padding(.horizontal, Spacing.md)
         inGuides
@@ -157,12 +161,19 @@ struct PlaceDetailView: View {
                         Color.clear
                             .overlay { RemoteImage(url: item.0) }
                             .clipped()
+                            .ignoresSafeArea(edges: isWide ? .all : [])
                             .tag(i)
                     }
                 }
                 .tabViewStyle(.page(indexDisplayMode: items.count > 1 ? .always : .never))
+                // The pager keeps to the safe area on its own; on iPad the photo runs under the bar.
+                .ignoresSafeArea(edges: isWide ? .all : [])
             }
         }
+    }
+
+    private var hasPhotoCredit: Bool {
+        (place.photos ?? []).isEmpty ? !googlePhotos.isEmpty : !(place.photoCredit ?? "").isEmpty
     }
 
     @ViewBuilder private var photoCredit: some View {

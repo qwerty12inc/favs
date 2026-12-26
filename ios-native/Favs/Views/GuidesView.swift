@@ -367,6 +367,8 @@ struct GuideDetailView: View {
     @State private var mode: Mode = .list
     /// iPad window buttons: the title and the buttons above it move down by this much.
     @State private var controlsHeight: CGFloat = 0
+    /// iPad: the bars above the page; the title starts below them.
+    @State private var topInset: CGFloat = 120
 
     @State private var width = FavsWidth.initial
     private var isWide: Bool { width >= FavsWidth.twoColumns }
@@ -389,6 +391,7 @@ struct GuideDetailView: View {
             if isWide { columns } else { page }
         }
         .readsWidth($width)
+        .readsTopInset($topInset)
         .background(Color.favsCanvas)
         .favsDetailBar(systemBar: isWide) {
             shareLink { Image(systemName: "square.and.arrow.up") }
@@ -472,7 +475,7 @@ struct GuideDetailView: View {
         .foregroundStyle(tone.foreground)
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, Spacing.lg)
-        .padding(.top, 130 + (isWide ? 0 : controlsHeight))
+        .padding(.top, isWide ? topInset + Spacing.md : 130 + controlsHeight)
         .padding(.bottom, 28)
         .background(tone.background, in: UnevenRoundedRectangle(bottomLeadingRadius: isWide ? 0 : 40,
                                                                bottomTrailingRadius: isWide ? 0 : 40, style: .continuous))
@@ -614,6 +617,8 @@ struct EventDetailView: View {
     @State private var calendarResult: String?
     /// iPad window buttons: the title and the buttons above it move down by this much.
     @State private var controlsHeight: CGFloat = 0
+    /// iPad: the bars above the page; the title starts below them.
+    @State private var topInset: CGFloat = 120
 
     @State private var width = FavsWidth.initial
     private var isWide: Bool { width >= FavsWidth.twoColumns }
@@ -639,6 +644,7 @@ struct EventDetailView: View {
             if isWide { columns } else { page }
         }
         .readsWidth($width)
+        .readsTopInset($topInset)
         .background(Color.favsCanvas)
         .favsDetailBar(systemBar: isWide) {
             shareLink { Image(systemName: "square.and.arrow.up") }
@@ -734,10 +740,10 @@ struct EventDetailView: View {
         .foregroundStyle(tone.foreground)
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, Spacing.lg)
-        .padding(.top, 116 + (isWide ? 0 : controlsHeight))
+        .padding(.top, isWide ? topInset + Spacing.md : 116 + controlsHeight)
         .padding(.bottom, 28)
         .background(alignment: .bottomTrailing) {
-            Image("MapWalker").resizable().scaledToFit().frame(height: 228)
+            Image("MapWalker").resizable().scaledToFit().frame(height: isWide ? 170 : 228)
                 .padding(.trailing, 4).padding(.bottom, 24)
                 .accessibilityHidden(true)
         }

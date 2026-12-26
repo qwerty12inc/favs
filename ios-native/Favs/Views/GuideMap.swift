@@ -11,8 +11,20 @@ struct GuideMap: View {
     var fallback: MKCoordinateRegion?
 
     @State private var position: MapCameraPosition = .automatic
+    @State private var size = CGSize(width: 400, height: 800)
 
-    private var emptyPosition: MapCameraPosition { fallback.map { .region($0) } ?? .automatic }
+    /// All places with room for their pins around them: the automatic position cuts off the pins at the edges.
+    private var fitted: MapCameraPosition {
+        let lats = places.map(\.coordinates.latitude), lons = places.map(\.coordinates.longitude)
+        guard let south = lats.min(), let north = lats.max(), let west = lons.min(), let east = lons.max() else {
+            return fallback.map { .region($0) } ?? .automatic
+        }
+        let roomX = size.width / max(size.width - 110, 100), roomY = size.height / max(size.height - 160, 100)
+        return .region(MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: (south + north) / 2, longitude: (west + east) / 2),
+            span: MKCoordinateSpan(latitudeDelta: max((north - south) * roomY, 0.008),
+                                   longitudeDelta: max((east - west) * roomX, 0.008))))
+    }
 
     var body: some View {
         Map(position: $position, selection: $selection) {
@@ -38,9 +50,17 @@ struct GuideMap: View {
             }
             UserAnnotation()
         }
-        .onAppear { position = places.isEmpty ? emptyPosition : .automatic }
+        // A map keeps its zoom when it gets narrower (first layout pass, rotation) and then cuts off pins;
+        // a new width starts a new map, which fits the places again.
+        .id(size.width)
+        .onAppear { position = fitted }
+        .onGeometryChange(for: CGSize.self) { $0.size } action: { new in
+            guard new.width > 0 else { return }
+            size = new
+            position = fitted
+        }
         .onChange(of: places.map(\.id)) {
-            withAnimation { position = places.isEmpty ? emptyPosition : .automatic }
+            withAnimation { position = fitted }
         }
     }
 }

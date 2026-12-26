@@ -7,8 +7,9 @@ import UIKit
 enum FavsWidth {
     /// From here on a screen has room for two columns (iPad in portrait and wider).
     static let twoColumns: CGFloat = 700
-    /// From here on the map has room for the list and the place at the same time (iPad in landscape).
-    static let threeColumns: CGFloat = 1000
+    /// From here on the map has room for the list and the place at the same time (iPad in landscape;
+    /// a 13-inch iPad in portrait is 1032 pt wide and still too narrow for both).
+    static let threeColumns: CGFloat = 1100
 
     /// Used for the very first frame, before the screen has been measured.
     @MainActor static var initial: CGFloat {
@@ -17,6 +18,11 @@ enum FavsWidth {
 }
 
 extension View {
+    /// Keeps `inset` equal to the height of the bars above this view.
+    func readsTopInset(_ inset: Binding<CGFloat>) -> some View {
+        onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.top } action: { inset.wrappedValue = $0 }
+    }
+
     /// Keeps `width` equal to the width of this view.
     func readsWidth(_ width: Binding<CGFloat>) -> some View {
         onGeometryChange(for: CGFloat.self) { $0.size.width } action: { if $0 > 0 { width.wrappedValue = $0 } }

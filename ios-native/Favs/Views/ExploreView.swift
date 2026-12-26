@@ -163,7 +163,8 @@ struct ExploreView: View {
                 }
                 .padding([.leading, .vertical], Spacing.md)
             }
-            .safeAreaInset(edge: .trailing, spacing: 0) {
+            // Over the map, not in its safe area: a changed safe area makes the map zoom out to fit again.
+            .overlay(alignment: .trailing) {
                 if let selected, showsBothPanels {
                     placePanel(selected)
                         .padding([.trailing, .vertical], Spacing.md)
@@ -178,10 +179,13 @@ struct ExploreView: View {
         }
         // A new place starts from its own top, not from where the last one was scrolled to.
         .id(place.id)
-        .frame(width: 372)
+        .frame(width: Self.panelWidth)
         .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
         .shadow(color: .black.opacity(0.14), radius: 16, y: 8)
     }
+
+    /// Both panels are equally wide, so the map stays still when one takes the other's spot.
+    private static let panelWidth: CGFloat = 356
 
     /// City, filters and every place on the map, nearest first.
     private var listPanel: some View {
@@ -230,21 +234,30 @@ struct ExploreView: View {
             }
         }
         .padding(.top, Spacing.md)
-        .frame(width: 340)
+        .frame(width: Self.panelWidth)
         .frame(maxHeight: .infinity, alignment: .top)
         .favsGlassPanel()
     }
 
-    /// Opens a place in its panel and marks its pin. From the list the map also moves to the place
-    /// when its pin is near the edge.
+    /// Opens a place in its panel and marks its pin. The map moves only when the panel would cover the
+    /// pin or, from the list, when the pin is near the edge.
     private func show(_ place: Place, movesMap: Bool = false) {
         withAnimation(.snappy) {
             focused = place
             selected = place
-            guard movesMap, let region else { return }
-            let nearEdge = abs(place.coordinates.latitude - region.center.latitude) > region.span.latitudeDelta * 0.3
-                || abs(place.coordinates.longitude - region.center.longitude) > region.span.longitudeDelta * 0.3
-            if nearEdge { camera = .region(MKCoordinateRegion(center: place.coordinates.clLocation, span: region.span)) }
+            guard let region else { return }
+            // Offsets from the middle of the map beside the list, as shares of its size.
+            let x = (place.coordinates.longitude - region.center.longitude) / region.span.longitudeDelta
+            let y = (place.coordinates.latitude - region.center.latitude) / region.span.latitudeDelta
+            let panel = Self.panelWidth + Spacing.md
+            let covered = showsBothPanels ? panel / (size.width - panel) : 0
+            let underPanel = covered > 0 && x > 0.45 - covered
+            let nearEdge = abs(y) > 0.4 || x < -0.4 || x > 0.4 - covered
+            guard underPanel || (movesMap && nearEdge) else { return }
+            // Into the middle of the part that stays free.
+            let center = CLLocationCoordinate2D(latitude: place.coordinates.latitude,
+                                                longitude: place.coordinates.longitude + region.span.longitudeDelta * covered / 2)
+            camera = .region(MKCoordinateRegion(center: center, span: region.span))
         }
     }
 
@@ -353,7 +366,9 @@ struct ExploreView: View {
         var groups: [[Place]] = []
         var centers: [CLLocationCoordinate2D] = []
         func center(_ g: [Place]) -> CLLocationCoordinate2D { PlaceGroup(places: g).center }
-        for p in places.sorted(by: { $0.id < $1.id }) {
+        // iPad: the place open in the panel keeps its own pin, even among close neighbours.
+        let open = isWide ? focused : nil
+        for p in places.sorted(by: { $0.id < $1.id }) where p.id != open?.id {
             if let i = centers.firstIndex(where: { near($0, p.coordinates.clLocation) }) {
                 groups[i].append(p)
                 centers[i] = center(groups[i])
@@ -376,6 +391,7 @@ struct ExploreView: View {
                 }
             }
         }
+        if let open { groups.append([open]) }
         return groups.map { PlaceGroup(places: $0.sorted { $0.name < $1.name }) }
     }
 
