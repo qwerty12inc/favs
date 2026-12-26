@@ -56,6 +56,7 @@ struct FavsApp: App {
 
 struct RootView: View {
     @Environment(CatalogStore.self) private var catalog
+    @Environment(TripsStore.self) private var trips
     @AppStorage("root.tab") private var tab = "guides"
     @State private var sharedList: SharedList?
 
@@ -85,7 +86,9 @@ struct RootView: View {
                 Tab("Ask", systemImage: "sparkles", value: "ask", role: askRole) { AskView() }
             }
             .tabViewStyle(.sidebarAdaptable)
-            .tabViewSidebarFooter { SidebarShortcuts() }
+            // The stores are passed by hand: while a window changes between the tab bar and the sidebar,
+            // the footer is built without the app's environment and would crash.
+            .tabViewSidebarFooter { SidebarShortcuts().environment(catalog).environment(trips) }
             .minimizingTabBar()
         } else {
             TabView(selection: $tab) {

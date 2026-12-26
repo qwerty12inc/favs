@@ -329,6 +329,6 @@ private struct TripRow: View {
         let range = trip.dayCount == 1
             ? first.formatted(.dateTime.day().month(.abbreviated))
             : (first..<last.addingTimeInterval(1)).formatted(.interval.day().month(.abbreviated))
-        return String(localized: "\(range) · \(trip.stops.count) places")
+        return "\(range) · " + String(localized: "\(trip.stops.count) places")
     }
 }
