@@ -70,6 +70,7 @@ struct GuidesView: View {
                 .padding(.top, Spacing.xs)
                 .padding(.bottom, 120)
             }
+            .scrollContentClearsWindowControls()
             .background(Color.favsCanvas)
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Guide.self) { GuideDetailView(guide: $0) }
@@ -306,6 +307,8 @@ struct GuideDetailView: View {
 
     enum Mode: Hashable { case list, map, route }
     @State private var mode: Mode = .list
+    /// iPad window buttons: the title and the buttons above it move down by this much.
+    @State private var controlsHeight: CGFloat = 0
 
     private var places: [Place] { catalog.places(for: guide) }
     private var tone: GuideCover.Tone { GuideCover.tone(for: guide.id) }
@@ -338,7 +341,9 @@ struct GuideDetailView: View {
         .background(Color.favsCanvas)
         .ignoresSafeArea(edges: .top)
         .toolbar(.hidden, for: .navigationBar)
-        .overlay(alignment: .top) { navButtons }
+        .overlay(alignment: .top) {
+            navButtons.padding(.top, controlsHeight).onWindowControlsHeight { controlsHeight = $0 }
+        }
     }
 
     private var hero: some View {
@@ -359,7 +364,7 @@ struct GuideDetailView: View {
         .foregroundStyle(tone.foreground)
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, Spacing.lg)
-        .padding(.top, 130)
+        .padding(.top, 130 + controlsHeight)
         .padding(.bottom, 28)
         .background(tone.background, in: UnevenRoundedRectangle(bottomLeadingRadius: 40, bottomTrailingRadius: 40, style: .continuous))
     }
@@ -515,6 +520,8 @@ struct EventDetailView: View {
 
     @State private var trip: TripRoute?
     @State private var calendarResult: String?
+    /// iPad window buttons: the title and the buttons above it move down by this much.
+    @State private var controlsHeight: CGFloat = 0
 
     private var places: [Place] { catalog.places(for: guide) }
     private var tone: GuideCover.Tone { .lime }
@@ -542,7 +549,9 @@ struct EventDetailView: View {
         .background(Color.favsCanvas)
         .ignoresSafeArea(edges: .top)
         .toolbar(.hidden, for: .navigationBar)
-        .overlay(alignment: .top) { navButtons }
+        .overlay(alignment: .top) {
+            navButtons.padding(.top, controlsHeight).onWindowControlsHeight { controlsHeight = $0 }
+        }
         .sheet(item: $trip) { route in
             NavigationStack { TripView(tripID: route.id) }
         }
@@ -570,7 +579,7 @@ struct EventDetailView: View {
         .foregroundStyle(tone.foreground)
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, Spacing.lg)
-        .padding(.top, 116)
+        .padding(.top, 116 + controlsHeight)
         .padding(.bottom, 28)
         .background(alignment: .bottomTrailing) {
             Image("MapWalker").resizable().scaledToFit().frame(height: 228)

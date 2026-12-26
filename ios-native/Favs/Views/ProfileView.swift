@@ -33,6 +33,7 @@ struct ProfileView: View {
                 .padding(.top, Spacing.xs)
                 .padding(.bottom, 120)
             }
+            .scrollContentClearsWindowControls()
             .background(Color.favsCanvas)
             .toolbar(.hidden, for: .navigationBar)
             .disabled(auth.isWorking)

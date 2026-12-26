@@ -56,6 +56,12 @@ targets:
           # favs://l?… from the shared-list web page ("Open in Favs").
           - CFBundleURLSchemes:
               - favs
+        # iPhone stays portrait (INFOPLIST_KEY below); on iPad the window turns with the device, or it would lie on its side.
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
         # Launch screen: the logo on the brand cream, so launch never looks like a blank (black in dark mode) screen.
         UILaunchScreen:
           UIColorName: LaunchBackground

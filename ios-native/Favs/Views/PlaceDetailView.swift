@@ -45,7 +45,7 @@ struct PlaceDetailView: View {
         }
         .ignoresSafeArea(edges: .top)
         .background(Color.favsCanvas)
-        .overlay(alignment: .top) { navButtons }
+        .overlay(alignment: .top) { navButtons.clearsWindowControls() }
         .toolbar(.hidden, for: .navigationBar)
         .task(id: place.id) { await loadGoogle() }
         .task(id: place.id) { instagram = await InstagramFeed.account(for: place.id) }

@@ -75,6 +75,7 @@ struct SavedView: View {
                 .padding(.top, Spacing.xs)
                 .padding(.bottom, 120)
             }
+            .scrollContentClearsWindowControls()
             .background(Color.favsCanvas)
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0) }
