@@ -23,6 +23,9 @@ struct ExploreView: View {
     @State private var label: String?
     /// "Open now" chip: only places whose hours say they are open at this moment.
     @State private var openNow = false
+    /// "Open from … to …" chip: only places open that whole time on the chosen day.
+    @State private var openWindow: OpenWindow?
+    @State private var editingWindow = false
     /// The bottom card shows a long list instead of two places.
     @State private var expanded = false
     /// A tapped pin: drawn as a dark capsule with its name and shown alone in the bottom card.
@@ -56,6 +59,7 @@ struct ExploreView: View {
         cityPlaces.filter { p in
             (category == nil || p.category == category) && (label == nil || p.labels.contains(label!))
                 && (!openNow || isOpenNow(p))
+                && (openWindow.map { PlaceMatcher.isOpen(p.openingHours, weekday: $0.weekday, from: $0.from, to: $0.to) } ?? true)
                 && (!beenOnly || visits.hasVisited(p) || photoVisits.match(for: p) != nil)
         }
     }
@@ -86,6 +90,9 @@ struct ExploreView: View {
                 }
                 .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0) }
+            .sheet(isPresented: $editingWindow) {
+                OpenWindowSheet(window: $openWindow).presentationDetents([.medium])
+            }
             .sheet(item: $selectedGroup) { group in
                 NavigationStack {
                     List(group.places) { place in
@@ -191,10 +198,13 @@ struct ExploreView: View {
             VStack(spacing: 0) {
                 if !categories.isEmpty {
                     FilterBar(filters: categories, title: PlaceCategory.title, dot: PlaceCategory.color,
-                              onGlass: onGlass, openNow: $openNow, been: beenBinding, selected: $category)
+                              onGlass: onGlass, openNow: $openNow, openWindow: openWindow,
+                              onOpenWindow: { editingWindow = true }, been: beenBinding, selected: $category)
                 }
                 if !labels.isEmpty {
                     FilterBar(filters: labels, onGlass: onGlass, openNow: categories.isEmpty ? $openNow : nil,
+                              openWindow: openWindow,
+                              onOpenWindow: categories.isEmpty ? { editingWindow = true } : nil,
                               been: categories.isEmpty ? beenBinding : nil, selected: $label)
                 }
             }
@@ -427,6 +437,9 @@ struct FilterBar: View {
     var onGlass = false
     /// When set, an "Open now" chip comes first.
     var openNow: Binding<Bool>?
+    /// The "Open from … to …" filter, shown as a chip after "Open now" when `onOpenWindow` is set.
+    var openWindow: OpenWindow?
+    var onOpenWindow: (() -> Void)?
     /// When set, a "Been" chip (places I've been to) follows.
     var been: Binding<Bool>?
     @Binding var selected: String?
@@ -438,6 +451,10 @@ struct FilterBar: View {
                     FavsChip(title: String(localized: "Open now"), dot: .green, isOn: openNow.wrappedValue, onGlass: onGlass) {
                         openNow.wrappedValue.toggle()
                     }
+                }
+                if let onOpenWindow {
+                    FavsChip(title: openWindow?.title ?? String(localized: "Open from…"), dot: .green,
+                             isOn: openWindow != nil, onGlass: onGlass, action: onOpenWindow)
                 }
                 if let been {
                     FavsChip(title: String(localized: "Been"), dot: .favsLime, isOn: been.wrappedValue, onGlass: onGlass) {
@@ -452,6 +469,79 @@ struct FilterBar: View {
             .padding(.horizontal)
             .padding(.vertical, 6)
         }
+    }
+}
+
+/// A time window for the "Open from … to …" filter.
+struct OpenWindow: Equatable {
+    var date: Date
+    /// Minutes from midnight; `to` before `from` means past midnight.
+    var from: Int
+    var to: Int
+
+    var weekday: Int { Calendar.current.component(.weekday, from: date) }
+
+    /// "Open 10:00–14:00", with the day when it isn't today.
+    var title: String {
+        let range = "\(Self.clock(from))–\(Self.clock(to))"
+        if Calendar.current.isDateInToday(date) { return String(localized: "Open \(range)") }
+        let day = date.formatted(.dateTime.weekday(.abbreviated))
+        return String(localized: "Open \(day) \(range)")
+    }
+
+    static func clock(_ m: Int) -> String { String(format: "%02d:%02d", (m / 60) % 24, m % 60) }
+}
+
+/// Picks the day and the hours for "Open from … to …".
+struct OpenWindowSheet: View {
+    @Binding var window: OpenWindow?
+    @Environment(\.dismiss) private var dismiss
+    @State private var date = Date.now
+    @State private var from = Date.now
+    @State private var to = Date.now.addingTimeInterval(2 * 3600)
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                DatePicker("Day", selection: $date, in: Calendar.current.startOfDay(for: .now)..., displayedComponents: .date)
+                DatePicker("From", selection: $from, displayedComponents: .hourAndMinute)
+                DatePicker("To", selection: $to, displayedComponents: .hourAndMinute)
+                Section {
+                    Text("Shows places open the whole time.").font(.footnote).foregroundStyle(.secondary)
+                }
+            }
+            .navigationTitle("Open from… to…")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(window == nil ? "Cancel" : "Clear") { window = nil; dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") {
+                        window = OpenWindow(date: date, from: minutes(from), to: minutes(to))
+                        dismiss()
+                    }
+                }
+            }
+            .onAppear {
+                if let window {
+                    let day = Calendar.current.startOfDay(for: window.date)
+                    date = window.date
+                    from = day.addingTimeInterval(Double(window.from) * 60)
+                    to = day.addingTimeInterval(Double(window.to % (24 * 60)) * 60)
+                } else {
+                    // Start at the next full hour, for two hours.
+                    let next = Calendar.current.nextDate(after: .now, matching: DateComponents(minute: 0),
+                                                         matchingPolicy: .nextTime) ?? .now
+                    from = next
+                    to = next.addingTimeInterval(2 * 3600)
+                }
+            }
+        }
+    }
+
+    private func minutes(_ d: Date) -> Int {
+        Calendar.current.component(.hour, from: d) * 60 + Calendar.current.component(.minute, from: d)
     }
 }
 

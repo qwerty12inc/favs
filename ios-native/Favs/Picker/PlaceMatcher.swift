@@ -179,6 +179,14 @@ enum PlaceMatcher {
         return .closed(opens: today.first(where: { $0.0 > now }).map { clock($0.0) })
     }
 
+    /// Whether the place is open the whole time from `from` to `to` (minutes from midnight; `to` may be
+    /// past midnight) on a weekday (1 = Sunday). Unknown hours count as not open.
+    static func isOpen(_ hours: [String]?, weekday: Int, from: Int, to: Int) -> Bool {
+        guard let hours, let day = intervals(hours, weekday: weekday) else { return false }
+        let end = to <= from ? to + 24 * 60 : to
+        return day.contains { $0.0 <= from && $0.1 >= end }
+    }
+
     /// Whether the place is open for most of a time window today (used for "dinner", "breakfast").
     private static func isOpen(_ hours: [String], from: Int, to: Int, on date: Date) -> Bool {
         let weekday = Calendar.current.component(.weekday, from: date)
