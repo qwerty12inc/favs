@@ -172,6 +172,24 @@ private struct WelcomeMap: View {
     private static let street = Color(light: 0xFFF4DA, dark: 0x14110E)
 
     var body: some View {
+        GeometryReader { geometry in
+            you
+                .scaleEffect(min(1, max(0.7, geometry.size.height / 286)))
+                .frame(width: geometry.size.width, height: geometry.size.height)
+        }
+        // Small screens (iPhone SE) get a shorter map, so every reason below it is visible without scrolling.
+        .containerRelativeFrame(.vertical) { height, _ in min(286, max(150, height - 420)) }
+        .background {
+            Canvas(rendersAsynchronously: false) { context, size in drawCity(in: &context, size: size) }
+                .background(Self.street)
+                .clipShape(WelcomeHeroShape())
+                .padding(.top, -WelcomeHeroShape.bleed)
+        }
+        .accessibilityHidden(true)
+    }
+
+    /// You and the places around, centred on the map.
+    private var you: some View {
         ZStack {
             Circle().fill(Color.favsCobalt.opacity(0.14)).frame(width: 150, height: 150)
             Circle().fill(Color.favsCobalt).frame(width: 26, height: 26)
@@ -181,14 +199,6 @@ private struct WelcomeMap: View {
             pin("cup.and.saucer.fill", "food", x: 74, y: 66)
             pin("bed.double.fill", "stay", x: -136, y: 54)
         }
-        .frame(maxWidth: .infinity, minHeight: 286)
-        .background {
-            Canvas(rendersAsynchronously: false) { context, size in drawCity(in: &context, size: size) }
-                .background(Self.street)
-                .clipShape(WelcomeHeroShape())
-                .padding(.top, -WelcomeHeroShape.bleed)
-        }
-        .accessibilityHidden(true)
     }
 
     private func pin(_ icon: String, _ category: String, x: CGFloat, y: CGFloat) -> some View {
