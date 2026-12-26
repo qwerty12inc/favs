@@ -62,6 +62,10 @@ struct GuideMap: View {
         .onChange(of: places.map(\.id)) {
             withAnimation { position = fitted }
         }
+        // The city can arrive after the map (the app opened on this tab) or change.
+        .onChange(of: fallback?.center.latitude) {
+            if places.isEmpty { position = fitted }
+        }
     }
 }
 
