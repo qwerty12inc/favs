@@ -2869,12 +2869,12 @@
         }
       }
     },
-    "This iPhone doesn't support Apple Intelligence, so results are a simple keyword match.": {
+    "This device doesn't support Apple Intelligence, so results are a simple keyword match.": {
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Этот iPhone не поддерживает Apple Intelligence, поэтому ищем просто по словам."
+            "value": "Это устройство не поддерживает Apple Intelligence, поэтому ищем просто по словам."
           }
         }
       }
@@ -3219,12 +3219,12 @@
         }
       }
     },
-    "Favs looks at where your photos were taken, on this iPhone only, and marks the places you've been.": {
+    "Favs looks at where your photos were taken, on this device only, and marks the places you've been.": {
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Favs смотрит, где сделаны ваши фото (только на этом iPhone), и отмечает места, где вы были."
+            "value": "Favs смотрит, где сделаны ваши фото (только на этом устройстве), и отмечает места, где вы были."
           }
         }
       }
@@ -4231,12 +4231,12 @@
         }
       }
     },
-    "Apple Intelligence isn't available on this iPhone, so results are a simple keyword match.": {
+    "Apple Intelligence isn't available on this device, so results are a simple keyword match.": {
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple Intelligence недоступен на этом iPhone, поэтому ищем просто по словам."
+            "value": "Apple Intelligence недоступен на этом устройстве, поэтому ищем просто по словам."
           }
         }
       }

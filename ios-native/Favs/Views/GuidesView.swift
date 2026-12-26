@@ -12,6 +12,9 @@ struct GuidesView: View {
     @AppStorage("explore.jumpCityID") private var jumpCityID: String = ""
     @AppStorage("root.tab") private var tab = "guides"
     @AppStorage("ask.prefill") private var askPrefill = ""
+    /// Counts taps on a city in the iPad sidebar: each one goes back from an open guide to the city's page.
+    @AppStorage("guides.homeRequests") private var homeRequests = 0
+    @State private var path = NavigationPath()
 
     @State private var width = FavsWidth.initial
     private var isWide: Bool { width >= FavsWidth.twoColumns }
@@ -59,7 +62,7 @@ struct GuidesView: View {
     ]
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.xl) {
                     if isWide {
@@ -80,10 +83,11 @@ struct GuidesView: View {
             .readsWidth($width)
             .scrollContentClearsWindowControls()
             .background(Color.favsCanvas)
-            .toolbar(.hidden, for: .navigationBar)
+            .favsRootBar(isWide: isWide)
             .navigationDestination(for: Guide.self) { GuideDetailView(guide: $0) }
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0) }
             .onAppear { location.request() }
+            .onChange(of: homeRequests) { path = NavigationPath() }
         }
     }
 
@@ -466,7 +470,7 @@ struct GuideDetailView: View {
                 Text(String(localized: "\(places.count) places").uppercased()).font(.caption2.weight(.semibold))
             }
             Text(guide.title.uppercased())
-                .font(.favsDisplay(56))
+                .font(.favsDisplay(FavsTitle.size(for: guide.title, in: (isWide ? width * 0.58 : width) - Spacing.lg * 2)))
                 .lineSpacing(-6)
                 .minimumScaleFactor(0.5)
                 .lineLimit(4)
@@ -721,16 +725,22 @@ struct EventDetailView: View {
         .padding(Spacing.md)
     }
 
+    /// In two columns the title keeps clear of the picture at its right; on iPhone the picture is below it.
+    private var titleWidth: CGFloat {
+        (isWide ? width * 0.58 - 120 : width) - Spacing.lg * 2
+    }
+
     private var hero: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             if let kicker = guide.kicker(city: guide.city.flatMap(catalog.city(id:))) {
                 Text(kicker.uppercased()).font(.caption2.weight(.semibold))
             }
             Text(guide.title.uppercased())
-                .font(.favsDisplay(56))
+                .font(.favsDisplay(FavsTitle.size(for: guide.title, in: titleWidth)))
                 .lineSpacing(-6)
                 .minimumScaleFactor(0.5)
                 .lineLimit(4)
+                .frame(maxWidth: max(titleWidth, 120), alignment: .leading)
                 .accessibilityAddTraits(.isHeader)
             if let text = guide.subtitle ?? guide.body {
                 Text(text).font(.callout).frame(maxWidth: isWide ? max(width * 0.58 - 230, 180) : 225, alignment: .leading)

@@ -141,7 +141,7 @@ struct PhotoVisitsStatus: View {
         } else {
             switch photoVisits.access {
             case .notAsked:
-                Text("Favs looks at where your photos were taken, on this iPhone only, and marks the places you've been.")
+                Text("Favs looks at where your photos were taken, on this device only, and marks the places you've been.")
             case .denied:
                 Text("Photo access is off. Turn it on in Settings › Privacy & Security › Photos › Favs.")
             case .limited, .full:

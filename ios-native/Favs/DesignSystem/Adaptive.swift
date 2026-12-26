@@ -17,6 +17,18 @@ enum FavsWidth {
     }
 }
 
+enum FavsTitle {
+    /// The biggest size, up to `maxSize`, at which the longest word of a big uppercase title fits on
+    /// one line. The system only shrinks text when it runs out of lines, so it would break the word instead.
+    static func size(for title: String, in width: CGFloat, maxSize: CGFloat = 56) -> CGFloat {
+        let font = UIFont.systemFont(ofSize: maxSize, weight: .black)
+        let longest = title.uppercased().split(whereSeparator: \.isWhitespace)
+            .map { (String($0) as NSString).size(withAttributes: [.font: font]).width }.max() ?? 0
+        guard longest > 0, width > 0 else { return maxSize }
+        return min(maxSize, max((maxSize * width / longest * 0.98).rounded(.down), 24))
+    }
+}
+
 extension View {
     /// Keeps `inset` equal to the height of the bars above this view.
     func readsTopInset(_ inset: Binding<CGFloat>) -> some View {
@@ -40,6 +52,15 @@ extension View {
             .toolbar {
                 if systemBar { ToolbarItemGroup(placement: .topBarTrailing) { items() } }
             }
+    }
+
+    /// Bar of a tab's first screen, which draws its own title. On iPad the bar stays, empty and clear:
+    /// a hidden one loses the space of the tab bar after coming back from a page that shows its bar,
+    /// and the top of the screen ends up under the tabs.
+    func favsRootBar(isWide: Bool) -> some View {
+        toolbar(isWide ? .visible : .hidden, for: .navigationBar)
+            .toolbarBackground(.hidden, for: .navigationBar)
+            .navigationBarTitleDisplayMode(isWide ? .inline : .automatic)
     }
 
     /// Glass panel floating over the map.

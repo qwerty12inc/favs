@@ -283,11 +283,12 @@ struct GuideTile: View {
     var body: some View {
         Text(title.uppercased())
             .font(.system(size: 15, weight: .black))
-            .lineLimit(2)
-            .minimumScaleFactor(0.8)
+            // A single word gets smaller to fit; on two lines it would break in the middle.
+            .lineLimit(title.contains(" ") ? 2 : 1)
+            .minimumScaleFactor(title.contains(" ") ? 0.8 : 0.5)
             .multilineTextAlignment(.leading)
             .foregroundStyle(tone.foreground)
-            .padding(12)
+            .padding((width ?? 140) < 100 ? 8 : 12)
             .frame(width: width, height: height, alignment: .bottomLeading)
             .frame(maxWidth: width == nil ? .infinity : nil, alignment: .leading)
             .background(tone.background, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))

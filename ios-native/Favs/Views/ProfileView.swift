@@ -52,7 +52,7 @@ struct ProfileView: View {
             .readsWidth($width)
             .scrollContentClearsWindowControls()
             .background(Color.favsCanvas)
-            .toolbar(.hidden, for: .navigationBar)
+            .favsRootBar(isWide: width >= FavsWidth.twoColumns)
             .disabled(auth.isWorking)
             .overlay { if auth.isWorking { ProgressView() } }
             .alert("Something went wrong", isPresented: .init(get: { auth.errorMessage != nil },

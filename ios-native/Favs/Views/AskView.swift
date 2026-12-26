@@ -47,9 +47,9 @@ struct AskView: View {
             }
             .readsWidth($width)
             .background(Color.favsCanvas)
-            .navigationTitle("Ask Favs")
+            .navigationTitle(isWide ? "" : String(localized: "Ask Favs"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar(isWide ? .hidden : .visible, for: .navigationBar)
+            .toolbarBackground(isWide ? .hidden : .automatic, for: .navigationBar)
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0) }
             .onAppear { location.request(); askPrefill() }
             .onChange(of: prefill) { askPrefill() }

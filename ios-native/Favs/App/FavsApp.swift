@@ -133,6 +133,7 @@ private struct SidebarShortcuts: View {
     @AppStorage("explore.cityID") private var cityID = ""
     @AppStorage("explore.jumpCityID") private var jumpCityID = ""
     @AppStorage("saved.openTripID") private var openTripID = ""
+    @AppStorage("guides.homeRequests") private var homeRequests = 0
     @State private var showsAll = false
 
     private var cities: [(city: City, count: Int)] {
@@ -148,7 +149,7 @@ private struct SidebarShortcuts: View {
                 row(item.city.name, value: "\(item.count)", systemImage: "mappin.and.ellipse") {
                     cityID = item.city.id
                     jumpCityID = item.city.id
-                    if tab != "guides" { tab = "explore" }
+                    if tab == "guides" { homeRequests += 1 } else { tab = "explore" }
                 }
                 .accessibilityAddTraits(item.city.id == cityID ? .isSelected : [])
             }

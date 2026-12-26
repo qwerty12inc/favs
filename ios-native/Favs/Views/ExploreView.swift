@@ -135,6 +135,13 @@ struct ExploreView: View {
                                            description: Text("Check your connection and try again."))
                 }
             }
+            // Turning the iPad or resizing the window moves the panels: once the map has settled,
+            // the pin of the open place comes out from under them.
+            .task(id: size) {
+                try? await Task.sleep(for: .milliseconds(700))
+                guard !Task.isCancelled, isWide, let selected else { return }
+                withAnimation(.snappy) { reveal(selected, movesMap: true) }
+            }
             .onChange(of: titleCity?.id) { category = nil; label = nil }
             .onChange(of: jumpCityID) { handleJump() }
             .onChange(of: category) { label = nil; focused = nil }
@@ -245,20 +252,25 @@ struct ExploreView: View {
         withAnimation(.snappy) {
             focused = place
             selected = place
-            guard let region else { return }
-            // Offsets from the middle of the map beside the list, as shares of its size.
-            let x = (place.coordinates.longitude - region.center.longitude) / region.span.longitudeDelta
-            let y = (place.coordinates.latitude - region.center.latitude) / region.span.latitudeDelta
-            let panel = Self.panelWidth + Spacing.md
-            let covered = showsBothPanels ? panel / (size.width - panel) : 0
-            let underPanel = covered > 0 && x > 0.45 - covered
-            let nearEdge = abs(y) > 0.4 || x < -0.4 || x > 0.4 - covered
-            guard underPanel || (movesMap && nearEdge) else { return }
-            // Into the middle of the part that stays free.
-            let center = CLLocationCoordinate2D(latitude: place.coordinates.latitude,
-                                                longitude: place.coordinates.longitude + region.span.longitudeDelta * covered / 2)
-            camera = .region(MKCoordinateRegion(center: center, span: region.span))
+            reveal(place, movesMap: movesMap)
         }
+    }
+
+    /// Moves the map if the pin of an open place is under a panel (or, with `movesMap`, near the edge).
+    private func reveal(_ place: Place, movesMap: Bool) {
+        guard let region else { return }
+        // Offsets from the middle of the map beside the list, as shares of its size.
+        let x = (place.coordinates.longitude - region.center.longitude) / region.span.longitudeDelta
+        let y = (place.coordinates.latitude - region.center.latitude) / region.span.latitudeDelta
+        let panel = Self.panelWidth + Spacing.md
+        let covered = showsBothPanels ? panel / (size.width - panel) : 0
+        let underPanel = covered > 0 && x > 0.45 - covered
+        let nearEdge = abs(y) > 0.4 || x < -0.4 || x > 0.4 - covered
+        guard underPanel || (movesMap && nearEdge) else { return }
+        // Into the middle of the part that stays free.
+        let center = CLLocationCoordinate2D(latitude: place.coordinates.latitude,
+                                            longitude: place.coordinates.longitude + region.span.longitudeDelta * covered / 2)
+        camera = .region(MKCoordinateRegion(center: center, span: region.span))
     }
 
     /// City picker at the top (search lives in Ask), then the filter chips.
@@ -391,8 +403,24 @@ struct ExploreView: View {
                 }
             }
         }
-        if let open { groups.append([open]) }
+        if let open {
+            // Pins under its label are left out while it is open; they would lie over the name.
+            let map = CGSize(width: max(size.width - Self.panelWidth - Spacing.md, 1), height: max(size.height, 1))
+            let reach = CGSize(width: Self.labelWidth(open.name) / 2 + 22, height: 40)
+            groups.removeAll {
+                let c = center($0)
+                return abs(c.longitude - open.coordinates.longitude) / span.longitudeDelta * map.width < reach.width
+                    && abs(c.latitude - open.coordinates.latitude) / span.latitudeDelta * map.height < reach.height
+            }
+            groups.append([open])
+        }
         return groups.map { PlaceGroup(places: $0.sorted { $0.name < $1.name }) }
+    }
+
+    /// Width of the dark label of an open place: its icon, the name and the margins.
+    private static func labelWidth(_ name: String) -> CGFloat {
+        let font = UIFont.systemFont(ofSize: UIFont.preferredFont(forTextStyle: .subheadline).pointSize, weight: .semibold)
+        return 52 + (name as NSString).size(withAttributes: [.font: font]).width
     }
 
     private func open(_ group: PlaceGroup) {

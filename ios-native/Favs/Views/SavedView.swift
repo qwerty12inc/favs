@@ -70,7 +70,7 @@ struct SavedView: View {
             .readsWidth($width)
             .scrollContentClearsWindowControls()
             .background(Color.favsCanvas)
-            .toolbar(.hidden, for: .navigationBar)
+            .favsRootBar(isWide: isWide)
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0) }
             .navigationDestination(for: Guide.self) { GuideDetailView(guide: $0) }
             .navigationDestination(for: TripRoute.self) { TripView(tripID: $0.id) }
