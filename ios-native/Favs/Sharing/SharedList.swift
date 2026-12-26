@@ -46,7 +46,7 @@ struct SharedList: Identifiable, Equatable {
         if let packed = value("p") { ids = Self.unpack(packed) }
         if let plain = value("ids") { ids += plain.split(separator: ",").map(String.init) }
         guard !ids.isEmpty else { return nil }
-        self.init(name: value("n") ?? "Places", cityID: value("c"), placeIDs: ids)
+        self.init(name: value("n") ?? String(localized: "Places"), cityID: value("c"), placeIDs: ids)
     }
 
     // MARK: Compact ids: place ids are UUIDs, 16 bytes each, sent as base64url (22 characters per place).

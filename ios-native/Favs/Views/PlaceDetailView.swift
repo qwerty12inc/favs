@@ -218,7 +218,7 @@ struct PlaceDetailView: View {
                 .buttonStyle(.plain)
                 if showsHours, let hours = place.openingHours {
                     VStack(alignment: .leading, spacing: 4) {
-                        ForEach(hours, id: \.self) { Text($0).font(.footnote).foregroundStyle(Color.favsTextSecondary) }
+                        ForEach(hours, id: \.self) { Text(PlaceMatcher.localizedHours($0)).font(.footnote).foregroundStyle(Color.favsTextSecondary) }
                     }
                     .padding(.leading, 52).padding(.trailing, Spacing.md).padding(.bottom, Spacing.sm)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -281,7 +281,7 @@ struct PlaceDetailView: View {
                     let row = VStack(alignment: .leading, spacing: 2) {
                         Text(e.displayTitle).font(.subheadline.weight(.medium)).multilineTextAlignment(.leading)
                         HStack(spacing: 4) {
-                            Text(e.isUpcoming(.now) ? "Coming · \(e.dates)" : e.dates)
+                            Text(e.isUpcoming(.now) ? String(localized: "Coming · \(e.dates)") : e.dates)
                             if let note = e.venueNote, !note.isEmpty { Text("· \(note)") }
                         }
                         .font(.caption).foregroundStyle(.secondary)
@@ -375,7 +375,7 @@ struct PlaceDetailView: View {
     }
 
     private var shareText: String {
-        var text = "\(place.name) on Favs"
+        var text = String(localized: "\(place.name) on Favs")
         if let url = place.googleMapsURL { text += "\n\(url.absoluteString)" }
         return text
     }

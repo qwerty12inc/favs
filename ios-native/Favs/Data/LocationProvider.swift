@@ -13,6 +13,9 @@ final class LocationProvider: NSObject, CLLocationManagerDelegate {
         manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
     }
 
+    /// The system question hasn't been answered yet, so `request()` would show it.
+    var isUndecided: Bool { manager.authorizationStatus == .notDetermined }
+
     func request() {
         switch manager.authorizationStatus {
         case .notDetermined: manager.requestWhenInUseAuthorization()

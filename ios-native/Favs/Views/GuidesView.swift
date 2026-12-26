@@ -672,7 +672,7 @@ struct EventDetailView: View {
             Text(day.title).font(.title3.weight(.semibold)).foregroundStyle(Color.favsTextPrimary)
                 .lineLimit(2, reservesSpace: true).multilineTextAlignment(.leading)
             Text(km >= 0.5
-                 ? String(localized: "\(stops.count) places") + " · " + km.formatted(.number.precision(.fractionLength(0))) + " km"
+                 ? String(localized: "\(stops.count) places") + " · " + String(localized: "\(km.formatted(.number.precision(.fractionLength(0)))) km")
                  : String(localized: "\(stops.count) places"))
                 .font(.footnote).foregroundStyle(Color.favsTextSecondary)
         }

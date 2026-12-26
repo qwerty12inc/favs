@@ -6,7 +6,7 @@ struct PreferencesForm: View {
     @Environment(PreferencesStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     /// Shown as the sheet's main button. "Save" from Profile, "Continue" before planning a trip.
-    var doneTitle = "Save"
+    var doneTitle: LocalizedStringKey = "Save"
     var onDone: (() -> Void)?
 
     var body: some View {

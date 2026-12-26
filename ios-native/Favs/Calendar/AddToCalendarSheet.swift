@@ -49,11 +49,11 @@ enum PlaceCalendarEvent {
     private static func notes(for place: Place) -> String {
         var lines: [String] = []
         if let text = place.description, !text.isEmpty { lines.append(text) }
-        if !place.labels.isEmpty { lines.append(place.labels.joined(separator: " · ")) }
+        if !place.labels.isEmpty { lines.append(place.localizedLabels.joined(separator: " · ")) }
         if let url = place.googleMapsURL { lines.append("Google Maps: \(url.absoluteString)") }
         if let url = place.instagramURL { lines.append("Instagram: \(url.absoluteString)") }
-        if let url = place.website { lines.append("Website: \(url.absoluteString)") }
-        lines.append("Saved with Favs")
+        if let url = place.website { lines.append(String(localized: "Website: \(url.absoluteString)")) }
+        lines.append(String(localized: "Saved with Favs"))
         return lines.joined(separator: "\n\n")
     }
 }

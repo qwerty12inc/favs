@@ -46,18 +46,25 @@ struct FavsApp: App {
 struct RootView: View {
     @Environment(CatalogStore.self) private var catalog
     @AppStorage("root.tab") private var tab = "guides"
+    @AppStorage("welcome.seen") private var welcomeSeen = false
     @State private var sharedList: SharedList?
 
     var body: some View {
-        tabs
-            .tint(.favsAccent)
+        Group {
+            if welcomeSeen {
+                // A list opened from a link before the welcome was finished shows up right after it.
+                tabs.sheet(item: $sharedList) { list in
+                    SharedListView(list: list) { tab = "saved" }
+                }
+            } else {
+                WelcomeView { withAnimation { welcomeSeen = true } }
+            }
+        }
+        .tint(.favsAccent)
         .onAppear { if tab == "about" { tab = "profile" } }
         .onOpenURL { url in
             // A shared list (Universal Link or favs://), otherwise Google Sign-In coming back.
             if let list = SharedList(url: url) { sharedList = list } else { GIDSignIn.sharedInstance.handle(url) }
-        }
-        .sheet(item: $sharedList) { list in
-            SharedListView(list: list) { tab = "saved" }
         }
     }
 

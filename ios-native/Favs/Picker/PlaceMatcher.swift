@@ -148,6 +148,18 @@ enum PlaceMatcher {
 
     private static let weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 
+    /// A line of the catalog's hours in the app's language: "Monday: Closed" → "Понедельник: Закрыто".
+    static func localizedHours(_ line: String) -> String {
+        guard let index = weekdays.firstIndex(where: { line.hasPrefix($0) }) else { return line }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.locale = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en")
+        let day = calendar.standaloneWeekdaySymbols[index]
+        let hours = line.dropFirst(weekdays[index].count)
+            .replacingOccurrences(of: "Open 24 hours", with: String(localized: "24 hours"), options: .caseInsensitive)
+            .replacingOccurrences(of: "Closed", with: String(localized: "Closed"), options: .caseInsensitive)
+        return day.prefix(1).uppercased() + day.dropFirst() + hours
+    }
+
     /// Intervals for a weekday in minutes from midnight; the end can pass 24:00. Nil if the day isn't listed.
     static func intervals(_ hours: [String], weekday: Int) -> [(Int, Int)]? {
         let name = weekdays[(weekday - 1) % 7]

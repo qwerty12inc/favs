@@ -55,7 +55,7 @@ final class AuthStore {
             guard let credential = authorization.credential as? ASAuthorizationAppleIDCredential,
                   let nonce = currentNonce,
                   let token = credential.identityToken.flatMap({ String(data: $0, encoding: .utf8) })
-            else { errorMessage = "Apple did not return a sign-in token."; return }
+            else { errorMessage = String(localized: "Apple did not return a sign-in token."); return }
             let firebaseCredential = OAuthProvider.appleCredential(withIDToken: token, rawNonce: nonce,
                                                                    fullName: credential.fullName)
             run {
@@ -102,7 +102,7 @@ final class AuthStore {
                 let nonce = Self.randomNonce()
                 let credential = try await self.apple.authorize(nonce: Self.sha256(nonce))
                 guard let token = credential.identityToken.flatMap({ String(data: $0, encoding: .utf8) }) else {
-                    throw AuthError.message("Apple did not return a sign-in token.")
+                    throw AuthError.message(String(localized: "Apple did not return a sign-in token."))
                 }
                 try await user.reauthenticate(with: OAuthProvider.appleCredential(withIDToken: token, rawNonce: nonce,
                                                                                   fullName: nil))
@@ -126,11 +126,11 @@ final class AuthStore {
 
     private func googleCredential() async throws -> AuthCredential {
         guard let presenter = UIApplication.shared.topViewController else {
-            throw AuthError.message("Could not show Google sign-in.")
+            throw AuthError.message(String(localized: "Could not show Google sign-in."))
         }
         let result = try await GIDSignIn.sharedInstance.signIn(withPresenting: presenter)
         guard let idToken = result.user.idToken?.tokenString else {
-            throw AuthError.message("Google did not return a sign-in token.")
+            throw AuthError.message(String(localized: "Google did not return a sign-in token."))
         }
         return GoogleAuthProvider.credential(withIDToken: idToken, accessToken: result.user.accessToken.tokenString)
     }
@@ -196,7 +196,7 @@ private final class AppleAuthorization: NSObject, ASAuthorizationControllerDeleg
             if let credential = authorization.credential as? ASAuthorizationAppleIDCredential {
                 continuation?.resume(returning: credential)
             } else {
-                continuation?.resume(throwing: AuthError.message("Unexpected Apple credential."))
+                continuation?.resume(throwing: AuthError.message(String(localized: "Unexpected Apple credential.")))
             }
             continuation = nil
         }

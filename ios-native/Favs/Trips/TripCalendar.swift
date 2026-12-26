@@ -9,7 +9,7 @@ enum TripCalendar {
     enum Failure: LocalizedError {
         case denied
         var errorDescription: String? {
-            "Favs can't add events. Allow it in Settings › Privacy & Security › Calendars › Favs."
+            String(localized: "Favs can't add events. Allow it in Settings › Privacy & Security › Calendars › Favs.")
         }
     }
 

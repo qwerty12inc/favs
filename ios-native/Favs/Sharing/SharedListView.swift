@@ -55,9 +55,9 @@ struct SharedListView: View {
     }
 
     private var subtitle: String {
-        var parts = ["Shared with you"]
+        var parts = [String(localized: "Shared with you")]
         if let id = list.cityID, let city = catalog.city(id: id) { parts.append(city.name) }
-        parts.append("\(places.count) \(places.count == 1 ? "place" : "places")")
+        parts.append(String(localized: "\(places.count) places"))
         return parts.joined(separator: " · ")
     }
 }

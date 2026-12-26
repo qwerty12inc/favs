@@ -3940,6 +3940,306 @@
           }
         }
       }
+    },
+    "HI, THIS IS FAVS": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ПРИВЕТ, ЭТО FAVS"
+          }
+        }
+      }
+    },
+    "Good coffee, food and places in European cities": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хороший кофе, еда и места в городах Европы"
+          }
+        }
+      }
+    },
+    "A map of good places": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Карта хороших мест"
+          }
+        }
+      }
+    },
+    "Coffee shops, restaurants, museums and hotels. A filter shows what's open now.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кофейни, рестораны, музеи и отели. Фильтр покажет, что открыто сейчас."
+          }
+        }
+      }
+    },
+    "Picks for your mood": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подбор под настроение"
+          }
+        }
+      }
+    },
+    "Type what you feel like, for example “a quiet cafe to work on my laptop”, and get places.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Напишите, чего хочется, например «тихое кафе с ноутбуком», и получите места."
+          }
+        }
+      }
+    },
+    "A plan for your trip": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "План поездки"
+          }
+        }
+      }
+    },
+    "Save places, and Favs spreads them over your days and adds them to your calendar.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохраните места, и Favs разложит их по дням и добавит в календарь."
+          }
+        }
+      }
+    },
+    "Where you've been": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Где вы были"
+          }
+        }
+      }
+    },
+    "Favs finds places you know from your photos.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favs найдёт знакомые места по вашим фото."
+          }
+        }
+      }
+    },
+    "WHAT'S GOOD NEARBY?": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ЧТО ХОРОШЕГО РЯДОМ?"
+          }
+        }
+      }
+    },
+    "Next, the system will ask about access to your location. Favs needs it to:": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас система спросит про доступ к геопозиции. Она нужна, чтобы:"
+          }
+        }
+      }
+    },
+    "open the map in the city you're in": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "открыть карту в вашем городе"
+          }
+        }
+      }
+    },
+    "show places near you and how long the walk is": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "показать места рядом и сколько до них идти"
+          }
+        }
+      }
+    },
+    "pick what's closest to you": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "подбирать то, что ближе к вам"
+          }
+        }
+      }
+    },
+    "Your location stays on your device. You can change your choice in Settings.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Геопозиция остаётся на вашем устройстве. Решение можно поменять в Настройках."
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продолжить"
+          }
+        }
+      }
+    },
+    "Could not show Google sign-in.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось открыть вход через Google."
+          }
+        }
+      }
+    },
+    "Google did not return a sign-in token.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google не вернул токен входа."
+          }
+        }
+      }
+    },
+    "Unexpected Apple credential.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple вернул неожиданный ответ."
+          }
+        }
+      }
+    },
+    "Website: %@": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сайт: %@"
+          }
+        }
+      }
+    },
+    "Saved with Favs": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранено в Favs"
+          }
+        }
+      }
+    },
+    "Shared with you": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "С вами поделились"
+          }
+        }
+      }
+    },
+    "Favs can't add events. Allow it in Settings › Privacy & Security › Calendars › Favs.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favs не может добавить события. Разрешите доступ: Настройки › Конфиденциальность и безопасность › Календари › Favs."
+          }
+        }
+      }
+    },
+    "%@ trip": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поездка: %@"
+          }
+        }
+      }
+    },
+    "Coming · %@": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скоро · %@"
+          }
+        }
+      }
+    },
+    "%@ on Favs": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ в Favs"
+          }
+        }
+      }
+    },
+    "%@ km": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ км"
+          }
+        }
+      }
+    },
+    "24 hours": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Круглосуточно"
+          }
+        }
+      }
+    },
+    "Apple Intelligence isn't available on this iPhone, so results are a simple keyword match.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence недоступен на этом iPhone, поэтому ищем просто по словам."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -81,7 +81,7 @@ struct TripView: View {
         .navigationTitle(cityName(trip))
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                let list = SharedList(name: "\(cityName(trip)) trip", cityID: trip.cityID,
+                let list = SharedList(name: String(localized: "\(cityName(trip)) trip"), cityID: trip.cityID,
                                       placeIDs: trip.stops.sorted { ($0.day, $0.start) < ($1.day, $1.start) }.map(\.placeID))
                 ShareLink(item: list.url, subject: Text(list.name))
                     .disabled(trip.stops.isEmpty)
