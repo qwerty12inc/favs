@@ -14,6 +14,7 @@ struct ProfileView: View {
     @AppStorage("explore.jumpCityID") private var jumpCityID = ""
     @AppStorage("root.tab") private var tab = "guides"
     @State private var confirmDelete = false
+    @State private var width = FavsWidth.initial
 
     private var version: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
@@ -24,15 +25,31 @@ struct ProfileView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.xl) {
                     Text("Profile").font(.largeTitle.bold()).foregroundStyle(Color.favsTextPrimary)
-                    if auth.user == nil { loginCard } else { accountCard }
-                    interests
-                    settings
-                    about
+                    if width >= FavsWidth.twoColumns {
+                        // iPad (design iPad 08): the account on the left, everything else on the right.
+                        HStack(alignment: .top, spacing: Spacing.xxl) {
+                            account.frame(maxWidth: 480)
+                            VStack(alignment: .leading, spacing: Spacing.xl) {
+                                interests
+                                settings
+                                about
+                            }
+                            .frame(maxWidth: 640)
+                        }
+                    } else {
+                        account
+                        interests
+                        settings
+                        about
+                    }
                 }
+                // The two columns stop growing at some point; the page still fills the window.
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, Spacing.md)
                 .padding(.top, Spacing.xs)
                 .padding(.bottom, 120)
             }
+            .readsWidth($width)
             .scrollContentClearsWindowControls()
             .background(Color.favsCanvas)
             .toolbar(.hidden, for: .navigationBar)
@@ -57,13 +74,17 @@ struct ProfileView: View {
         }
     }
 
+    @ViewBuilder private var account: some View {
+        if auth.user == nil { loginCard } else { accountCard }
+    }
+
     /// Lime card with the map walker: optional sign-in with Apple or Google.
     private var loginCard: some View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 14) {
                 Text("SAVE PLACES EVERYWHERE")
                     .font(.favsDisplay(32))
-                    .frame(maxWidth: 210, alignment: .leading)
+                    .frame(maxWidth: 232, alignment: .leading)
                     .fixedSize(horizontal: false, vertical: true)
                 Text("Sign in to have your saved places and trips on all your devices. Everything works without signing in too.")
                     .font(.subheadline)
@@ -71,7 +92,8 @@ struct ProfileView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             .foregroundStyle(Color.favsTextOnHighlight)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            // Tall enough for the walker, however few lines the text takes.
+            .frame(maxWidth: .infinity, minHeight: 208, alignment: .topLeading)
             .background(alignment: .topTrailing) {
                 Image("MapWalker").resizable().scaledToFit().frame(height: 216)
                     .offset(x: 12, y: -8)

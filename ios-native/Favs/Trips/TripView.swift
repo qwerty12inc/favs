@@ -25,6 +25,7 @@ struct TripView: View {
             if let trip { content(trip) } else { ContentUnavailableView("Trip not found", systemImage: "suitcase") }
         }
         .navigationBarTitleDisplayMode(.inline)
+        .favsReadableWidth()
     }
 
     private func content(_ trip: Trip) -> some View {

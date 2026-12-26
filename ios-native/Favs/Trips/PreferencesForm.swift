@@ -60,6 +60,7 @@ struct PreferencesForm: View {
                 .listRowBackground(Color.clear)
             }
         }
+        .favsReadableWidth()
         .navigationTitle("About you")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

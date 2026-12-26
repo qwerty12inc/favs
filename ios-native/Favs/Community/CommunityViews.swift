@@ -409,6 +409,7 @@ struct LeaderboardView: View {
             }
         }
         .overlay { if isLoading && entries.isEmpty { ProgressView() } }
+        .favsReadableWidth()
         .navigationTitle("Leaderboard")
         .task(id: inCity && cityName != nil) { await load() }
         .refreshable { await load() }
@@ -455,6 +456,7 @@ struct ModerationView: View {
             }
             .padding(Spacing.md)
         }
+        .favsReadableWidth()
         .background(Color.favsCanvas)
         .navigationTitle("Moderation")
         .task { await load() }
