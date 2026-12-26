@@ -18,7 +18,12 @@ struct SavedView: View {
         }
     }
 
+    /// Set by a trip in the iPad sidebar: opened here, then cleared.
+    @AppStorage("saved.openTripID") private var openTripID = ""
+
     @State private var path = NavigationPath()
+    @State private var width = FavsWidth.initial
+    private var isWide: Bool { width >= FavsWidth.twoColumns }
     @State private var planning = false
     @State private var segment: Segment = .want
     /// City chip; nil is "All".
@@ -57,24 +62,12 @@ struct SavedView: View {
         NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.xl) {
-                    Text("My places").font(.largeTitle.bold()).foregroundStyle(Color.favsTextPrimary)
-                        .padding(.horizontal, Spacing.md)
-                    segmentPicker.padding(.horizontal, Spacing.md)
-                    switch segment {
-                    case .want, .been:
-                        if !cityCounts.isEmpty { cityChips }
-                        if segment == .want {
-                            tripsSection
-                            if !savedGuides.isEmpty { guidesSection }
-                        }
-                        placesSection
-                    case .lists:
-                        listsSection
-                    }
+                    if isWide { wideContent } else { content }
                 }
                 .padding(.top, Spacing.xs)
-                .padding(.bottom, 120)
+                .padding(.bottom, isWide ? Spacing.xxxl : 120)
             }
+            .readsWidth($width)
             .scrollContentClearsWindowControls()
             .background(Color.favsCanvas)
             .toolbar(.hidden, for: .navigationBar)
@@ -85,7 +78,63 @@ struct SavedView: View {
                 TripSetupView { trip in path.append(TripRoute(id: trip.id)) }
             }
             .onChange(of: segment) { cityFilter = nil }
+            .onChange(of: openTripID, initial: true) { openTrip() }
         }
+    }
+
+    private var title: some View {
+        Text("My places").font(.largeTitle.bold()).foregroundStyle(Color.favsTextPrimary)
+    }
+
+    @ViewBuilder private var content: some View {
+        title.padding(.horizontal, Spacing.md)
+        segmentPicker.padding(.horizontal, Spacing.md)
+        switch segment {
+        case .want, .been:
+            if !cityCounts.isEmpty { cityChips }
+            if segment == .want {
+                tripsSection
+                if !savedGuides.isEmpty { guidesSection }
+            }
+            placesSection
+        case .lists:
+            listsSection
+        }
+    }
+
+    /// iPad (design iPad 06): trips and guides on the left, places as a grid on the right.
+    @ViewBuilder private var wideContent: some View {
+        HStack {
+            title
+            Spacer(minLength: Spacing.md)
+            segmentPicker.frame(width: 340)
+        }
+        .padding(.horizontal, Spacing.md)
+        switch segment {
+        case .want:
+            HStack(alignment: .top, spacing: Spacing.xs) {
+                VStack(alignment: .leading, spacing: Spacing.xl) {
+                    tripsSection
+                    if !savedGuides.isEmpty { guidesSection }
+                }
+                .frame(width: width >= FavsWidth.threeColumns ? 352 : 296)
+                VStack(alignment: .leading, spacing: Spacing.md) {
+                    if !cityCounts.isEmpty { cityChips }
+                    placesSection
+                }
+            }
+        case .been:
+            if !cityCounts.isEmpty { cityChips }
+            placesSection
+        case .lists:
+            listsSection
+        }
+    }
+
+    private func openTrip() {
+        guard let id = UUID(uuidString: openTripID) else { return }
+        openTripID = ""
+        path = NavigationPath([TripRoute(id: id)])
     }
 
     private var segmentPicker: some View {
@@ -130,16 +179,28 @@ struct SavedView: View {
     private var guidesSection: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             FavsSectionHeader(title: String(localized: "Saved guides")).padding(.horizontal, Spacing.md)
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: Spacing.xs) {
+            if isWide {
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: Spacing.xs), GridItem(.flexible())], spacing: Spacing.xs) {
                     ForEach(savedGuides) { guide in
                         NavigationLink(value: guide) {
-                            GuideTile(title: guide.title, tone: GuideCover.tone(for: guide.id), width: 140, height: 120)
+                            GuideTile(title: guide.title, tone: GuideCover.tone(for: guide.id), width: nil, height: 120)
                         }
                         .buttonStyle(.plain)
                     }
                 }
                 .padding(.horizontal, Spacing.md)
+            } else {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: Spacing.xs) {
+                        ForEach(savedGuides) { guide in
+                            NavigationLink(value: guide) {
+                                GuideTile(title: guide.title, tone: GuideCover.tone(for: guide.id), width: 140, height: 120)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(.horizontal, Spacing.md)
+                }
             }
         }
     }
@@ -174,22 +235,35 @@ struct SavedView: View {
                 .buttonStyle(.plain)
                 .disabled(photoVisits.isScanning)
             }
-            ForEach(shownPlaces) { place in
-                NavigationLink(value: place) { PlaceRow(place: place).padding(.vertical, 6) }
-                    .buttonStyle(.plain)
-                    .contextMenu {
-                        if segment == .been {
-                            Button("Not been", systemImage: "xmark") {
-                                if visits.hasVisited(place) { visits.toggleVisited(place) }
-                                if photoVisits.match(for: place) != nil { photoVisits.hide(place) }
-                            }
-                        } else {
-                            Button("Remove", systemImage: "bookmark.slash", role: .destructive) { favorites.toggle(place) }
-                        }
+            if isWide {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 200), spacing: Spacing.md)], spacing: Spacing.md) {
+                    ForEach(shownPlaces) { place in
+                        NavigationLink(value: place) { PlaceTile(place: place) }
+                            .buttonStyle(.plain)
+                            .contextMenu { placeMenu(place) }
                     }
+                }
+                .padding(.top, Spacing.xs)
+            } else {
+                ForEach(shownPlaces) { place in
+                    NavigationLink(value: place) { PlaceRow(place: place).padding(.vertical, 6) }
+                        .buttonStyle(.plain)
+                        .contextMenu { placeMenu(place) }
+                }
             }
         }
         .padding(.horizontal, Spacing.md)
+    }
+
+    @ViewBuilder private func placeMenu(_ place: Place) -> some View {
+        if segment == .been {
+            Button("Not been", systemImage: "xmark") {
+                if visits.hasVisited(place) { visits.toggleVisited(place) }
+                if photoVisits.match(for: place) != nil { photoVisits.hide(place) }
+            }
+        } else {
+            Button("Remove", systemImage: "bookmark.slash", role: .destructive) { favorites.toggle(place) }
+        }
     }
 
     /// Saved places as a list per city, each one shareable as a link.

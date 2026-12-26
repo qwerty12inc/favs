@@ -1,5 +1,6 @@
 import SwiftUI
 import CoreLocation
+import MapKit
 
 /// "Ask Favs": type what you feel like, get a few places from the catalog with a reason for each.
 struct AskView: View {
@@ -17,6 +18,10 @@ struct AskView: View {
     @State private var answer: PickerAnswer?
     @State private var isThinking = false
     @FocusState private var focused: Bool
+    @State private var width = FavsWidth.initial
+    /// iPad: the pick highlighted on the map.
+    @State private var selection: String?
+    private var isWide: Bool { width >= FavsWidth.twoColumns }
 
     private var city: City? { catalog.city(id: cityID) ?? catalog.cities.first }
 
@@ -29,28 +34,22 @@ struct AskView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    if let asked {
-                        Text(asked).font(.title3.weight(.semibold))
+            Group {
+                if isWide {
+                    // iPad (design iPad 07): the answer on the left, its places on the map.
+                    HStack(spacing: 0) {
+                        conversation.frame(width: min(width * 0.46, 560))
+                        GuideMap(places: answer?.picks.map(\.candidate.place) ?? [], selection: $selection, fallback: cityRegion)
                     }
-                    if isThinking {
-                        HStack(spacing: 8) { ProgressView(); Text("Looking through \(city?.name ?? "the city")…") }
-                            .foregroundStyle(.secondary)
-                    } else if let answer {
-                        results(answer)
-                    } else {
-                        intro
-                    }
+                } else {
+                    conversation
                 }
-                .padding()
-                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .scrollDismissesKeyboard(.interactively)
-            .safeAreaInset(edge: .bottom) { inputBar }
+            .readsWidth($width)
             .background(Color.favsCanvas)
             .navigationTitle("Ask Favs")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar(isWide ? .hidden : .visible, for: .navigationBar)
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0) }
             .onAppear { location.request(); askPrefill() }
             .onChange(of: prefill) { askPrefill() }
@@ -58,6 +57,33 @@ struct AskView: View {
                 NavigationStack { PreferencesForm() }
             }
         }
+    }
+
+    private var cityRegion: MKCoordinateRegion? {
+        city.map { MKCoordinateRegion(center: $0.center.clLocation,
+                                      span: MKCoordinateSpan(latitudeDelta: 0.06, longitudeDelta: 0.06)) }
+    }
+
+    private var conversation: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                if let asked {
+                    Text(asked).font(.title3.weight(.semibold))
+                }
+                if isThinking {
+                    HStack(spacing: 8) { ProgressView(); Text("Looking through \(city?.name ?? "the city")…") }
+                        .foregroundStyle(.secondary)
+                } else if let answer {
+                    results(answer)
+                } else {
+                    intro
+                }
+            }
+            .padding()
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .safeAreaInset(edge: .bottom) { inputBar }
     }
 
     private var intro: some View {
@@ -89,10 +115,13 @@ struct AskView: View {
             ContentUnavailableView("Nothing found", systemImage: "magnifyingglass",
                                    description: Text("Try asking differently, or pick another city in Explore."))
         }
-        ForEach(answer.picks) { pick in
+        ForEach(Array(answer.picks.enumerated()), id: \.element.id) { i, pick in
             NavigationLink(value: pick.candidate.place) {
                 VStack(alignment: .leading, spacing: 6) {
-                    PlaceRow(place: pick.candidate.place)
+                    HStack(spacing: Spacing.sm) {
+                        if isWide { NumberBadge(number: i + 1) }
+                        PlaceRow(place: pick.candidate.place)
+                    }
                     if let reason = pick.reason {
                         Text(reason).font(.subheadline)
                     }
@@ -102,6 +131,11 @@ struct AskView: View {
                 }
                 .padding(12)
                 .background(RoundedRectangle(cornerRadius: 12).fill(Color(.secondarySystemBackground)))
+                .overlay {
+                    if isWide && selection == pick.candidate.place.id {
+                        RoundedRectangle(cornerRadius: 12).strokeBorder(Color.favsAccent, lineWidth: 2)
+                    }
+                }
             }
             .buttonStyle(.plain)
         }
@@ -143,6 +177,7 @@ struct AskView: View {
         request = ""
         asked = text
         answer = nil
+        selection = nil
         isThinking = true
         let places = catalog.places(in: city.id)
         let here = location.location

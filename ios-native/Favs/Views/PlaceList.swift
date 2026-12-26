@@ -38,7 +38,7 @@ struct PlaceRow: View {
                 Text(place.name).font(.headline).foregroundStyle(Color.favsTextPrimary)
                 HStack(spacing: 6) {
                     Circle().fill(PlaceCategory.color(place.category)).frame(width: 8, height: 8)
-                    Text(meta).font(.subheadline).foregroundStyle(Color.favsTextSecondary).lineLimit(1)
+                    Text(place.shortMeta(from: location.location)).font(.subheadline).foregroundStyle(Color.favsTextSecondary).lineLimit(1)
                 }
                 // "Why go": the first line of the description, if there is one.
                 if let why = place.description?.split(separator: "\n").first, !why.isEmpty {
@@ -52,18 +52,18 @@ struct PlaceRow: View {
         }
         .padding(.vertical, 4)
     }
+}
 
+extension Place {
     /// Kind or first labels, then distance: "Specialty coffee · 350 m".
-    private var meta: String {
-        let what = place.kindTitle ?? place.localizedLabels.prefix(2).joined(separator: " · ")
-        return [what, distanceText].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
-    }
-
-    private var distanceText: String? {
-        guard let here = location.location else { return nil }
-        let meters = CLLocation(latitude: place.coordinates.latitude, longitude: place.coordinates.longitude).distance(from: here)
-        return Measurement(value: meters, unit: UnitLength.meters)
-            .formatted(.measurement(width: .abbreviated, usage: .road))
+    func shortMeta(from here: CLLocation?) -> String {
+        let what = kindTitle ?? localizedLabels.prefix(2).joined(separator: " · ")
+        let distance = here.map {
+            let meters = CLLocation(latitude: coordinates.latitude, longitude: coordinates.longitude).distance(from: $0)
+            return Measurement(value: meters, unit: UnitLength.meters)
+                .formatted(.measurement(width: .abbreviated, usage: .road))
+        }
+        return [what, distance].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
     }
 }
 

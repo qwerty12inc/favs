@@ -14,6 +14,7 @@ struct ProfileView: View {
     @AppStorage("explore.jumpCityID") private var jumpCityID = ""
     @AppStorage("root.tab") private var tab = "guides"
     @State private var confirmDelete = false
+    @State private var width = FavsWidth.initial
 
     private var version: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
@@ -24,15 +25,29 @@ struct ProfileView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.xl) {
                     Text("Profile").font(.largeTitle.bold()).foregroundStyle(Color.favsTextPrimary)
-                    if auth.user == nil { loginCard } else { accountCard }
-                    interests
-                    settings
-                    about
+                    if width >= FavsWidth.twoColumns {
+                        // iPad (design iPad 08): the account on the left, everything else on the right.
+                        HStack(alignment: .top, spacing: Spacing.xxl) {
+                            account.frame(maxWidth: 480)
+                            VStack(alignment: .leading, spacing: Spacing.xl) {
+                                interests
+                                settings
+                                about
+                            }
+                            .frame(maxWidth: 640)
+                        }
+                    } else {
+                        account
+                        interests
+                        settings
+                        about
+                    }
                 }
                 .padding(.horizontal, Spacing.md)
                 .padding(.top, Spacing.xs)
                 .padding(.bottom, 120)
             }
+            .readsWidth($width)
             .scrollContentClearsWindowControls()
             .background(Color.favsCanvas)
             .toolbar(.hidden, for: .navigationBar)
@@ -55,6 +70,10 @@ struct ProfileView: View {
                 Text("Your account, saved places and published photos will be deleted for good. You'll be asked to confirm with \(auth.providerName ?? "your sign-in") once more.")
             }
         }
+    }
+
+    @ViewBuilder private var account: some View {
+        if auth.user == nil { loginCard } else { accountCard }
     }
 
     /// Lime card with the map walker: optional sign-in with Apple or Google.

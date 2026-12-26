@@ -6,6 +6,8 @@ import CoreLocation
 /// actions, "Why go", an info group (hours, address, ask) and the guides the place is in.
 struct PlaceDetailView: View {
     let place: Place
+    /// Set when the page is a panel beside the map (iPad): its first button closes the panel.
+    var onClose: (() -> Void)?
     @Environment(CatalogStore.self) private var catalog
     @Environment(FavoritesStore.self) private var favorites
     @Environment(VisitsStore.self) private var visits
@@ -23,30 +25,24 @@ struct PlaceDetailView: View {
     /// The place's own Instagram account from the daily feed (design 04a, variant A).
     @State private var instagram: InstagramFeed.Account?
 
-    private static let heroHeight: CGFloat = 380
+    @State private var width = FavsWidth.initial
+    private var isWide: Bool { onClose == nil && width >= FavsWidth.twoColumns }
+    private var heroHeight: CGFloat { onClose == nil ? 380 : 260 }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.lg) {
-                hero
-                head.padding(.horizontal, Spacing.md)
-                actions
-                why.padding(.horizontal, Spacing.md)
-                if let match = photoVisits.match(for: place) {
-                    PhotoVisitsBlock(place: place, match: match).padding(.horizontal, Spacing.md)
-                }
-                CommunityPhotosBlock(place: place).padding(.horizontal, Spacing.md)
-                if let instagram { InstagramBlock(account: instagram).padding(.horizontal, Spacing.md) }
-                exhibitions.padding(.horizontal, Spacing.md)
-                info.padding(.horizontal, Spacing.md)
-                inGuides
-            }
-            .padding(.bottom, 120)
+        Group {
+            if isWide { columns } else { page }
         }
-        .ignoresSafeArea(edges: .top)
+        .readsWidth($width)
         .background(Color.favsCanvas)
-        .overlay(alignment: .top) { navButtons.clearsWindowControls() }
-        .toolbar(.hidden, for: .navigationBar)
+        .favsDetailBar(systemBar: isWide) {
+            ShareLink(item: shareText) { Image(systemName: "square.and.arrow.up") }
+                .accessibilityLabel("Share")
+            Button { favorites.toggle(place) } label: {
+                Image(systemName: favorites.contains(place) ? "bookmark.fill" : "bookmark")
+            }
+            .accessibilityLabel(favorites.contains(place) ? "Remove from saved" : "Save")
+        }
         .task(id: place.id) { await loadGoogle() }
         .task(id: place.id) { instagram = await InstagramFeed.account(for: place.id) }
         .sheet(isPresented: $showsCalendar) {
@@ -54,12 +50,67 @@ struct PlaceDetailView: View {
         }
     }
 
+    /// iPhone and the panel beside the map: one column under the photo.
+    private var page: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Spacing.lg) {
+                hero
+                details
+            }
+            .padding(.bottom, onClose == nil ? 120 : Spacing.xl)
+        }
+        .ignoresSafeArea(edges: onClose == nil ? .top : [])
+        .overlay(alignment: .top) {
+            if onClose == nil { navButtons.clearsWindowControls() } else { navButtons.padding(.top, Spacing.xs) }
+        }
+    }
+
+    /// iPad (design iPad 05): the photo fills the left side, everything else scrolls on the right.
+    private var columns: some View {
+        HStack(spacing: 0) {
+            photos
+                .overlay(alignment: .bottomLeading) {
+                    photoCredit
+                        .padding(.horizontal, Spacing.xs).padding(.vertical, Spacing.xxs)
+                        .background(.regularMaterial, in: Capsule())
+                        .padding(Spacing.md)
+                        .opacity(photoItems.isEmpty ? 0 : 1)
+                }
+                .frame(width: width * 0.46)
+                .ignoresSafeArea()
+            ScrollView {
+                VStack(alignment: .leading, spacing: Spacing.lg) { details }
+                    .padding(.horizontal, Spacing.md)
+                    .padding(.top, Spacing.md)
+                    .padding(.bottom, Spacing.xxxl)
+            }
+        }
+    }
+
+    @ViewBuilder private var details: some View {
+        head.padding(.horizontal, Spacing.md)
+        actions
+        why.padding(.horizontal, Spacing.md)
+        if let match = photoVisits.match(for: place) {
+            PhotoVisitsBlock(place: place, match: match).padding(.horizontal, Spacing.md)
+        }
+        CommunityPhotosBlock(place: place).padding(.horizontal, Spacing.md)
+        if let instagram { InstagramBlock(account: instagram).padding(.horizontal, Spacing.md) }
+        exhibitions.padding(.horizontal, Spacing.md)
+        info.padding(.horizontal, Spacing.md)
+        inGuides
+    }
+
     // MARK: Photo
 
     /// Glass back / share / bookmark buttons floating over the photo.
     private var navButtons: some View {
         HStack {
-            FavsIconButton(systemImage: "chevron.left", label: "Back") { dismiss() }
+            if let onClose {
+                FavsIconButton(systemImage: "xmark", label: "Close", action: onClose)
+            } else {
+                FavsIconButton(systemImage: "chevron.left", label: "Back") { dismiss() }
+            }
             Spacer()
             HStack(spacing: Spacing.xs) {
                 ShareLink(item: shareText) {
@@ -87,27 +138,30 @@ struct PlaceDetailView: View {
     }
 
     /// Full-bleed photo pager; a warm gradient when the place has no photo.
-    @ViewBuilder private var hero: some View {
-        let items = photoItems
+    private var hero: some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
-            ZStack(alignment: .bottom) {
-                LinearGradient(colors: [Color(red: 0.96, green: 0.83, blue: 0.62), Color(red: 0.62, green: 0.38, blue: 0.22)],
-                               startPoint: .topLeading, endPoint: .bottomTrailing)
-                if !items.isEmpty {
-                    TabView(selection: $photoIndex) {
-                        ForEach(Array(items.enumerated()), id: \.offset) { i, item in
-                            RemoteImage(url: item.0)
-                                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                                .clipped()
-                                .tag(i)
-                        }
-                    }
-                    .tabViewStyle(.page(indexDisplayMode: items.count > 1 ? .always : .never))
-                }
-            }
-            .frame(height: Self.heroHeight)
-            .clipped()
+            photos.frame(height: heroHeight).clipped()
             photoCredit.padding(.horizontal, Spacing.md)
+        }
+    }
+
+    private var photos: some View {
+        let items = photoItems
+        return ZStack(alignment: .bottom) {
+            LinearGradient(colors: [Color(red: 0.96, green: 0.83, blue: 0.62), Color(red: 0.62, green: 0.38, blue: 0.22)],
+                           startPoint: .topLeading, endPoint: .bottomTrailing)
+            if !items.isEmpty {
+                TabView(selection: $photoIndex) {
+                    ForEach(Array(items.enumerated()), id: \.offset) { i, item in
+                        // The photo is an overlay, so its own size never widens the page.
+                        Color.clear
+                            .overlay { RemoteImage(url: item.0) }
+                            .clipped()
+                            .tag(i)
+                    }
+                }
+                .tabViewStyle(.page(indexDisplayMode: items.count > 1 ? .always : .never))
+            }
         }
     }
 

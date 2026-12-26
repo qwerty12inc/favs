@@ -38,6 +38,12 @@ struct ExploreView: View {
     /// Pin taps go through the map's own selection, so a pin MapKit has shrunk to a dot
     /// (it overlaps another pin's name) still opens on the first tap.
     @State private var pinSelection: String?
+    @State private var size = CGSize(width: FavsWidth.initial, height: 800)
+
+    /// iPad: the list floats beside the map, a place opens next to it instead of in a sheet.
+    private var isWide: Bool { size.width >= FavsWidth.twoColumns }
+    /// Landscape has room for the list and the place; in portrait the place takes the list's spot.
+    private var showsBothPanels: Bool { size.width >= FavsWidth.threeColumns }
 
     private var city: City? { catalog.city(id: cityID) ?? catalog.cities.first }
 
@@ -80,16 +86,24 @@ struct ExploreView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            // Design 05: the map runs full screen; search, chips and the city float on glass above,
-            // a glass card with the nearest places sits at the bottom.
-            map
-                .safeAreaInset(edge: .top, spacing: 0) { topControls }
-                .safeAreaInset(edge: .bottom, spacing: 0) {
-                    if !zoomedOut && !places.isEmpty { nearbyCard }
+        Group {
+            if isWide {
+                wideMap
+            } else {
+                NavigationStack {
+                    // Design 05: the map runs full screen; search, chips and the city float on glass above,
+                    // a glass card with the nearest places sits at the bottom.
+                    map
+                        .safeAreaInset(edge: .top, spacing: 0) { topControls }
+                        .safeAreaInset(edge: .bottom, spacing: 0) {
+                            if !zoomedOut && !places.isEmpty { nearbyCard }
+                        }
+                        .toolbar(.hidden, for: .navigationBar)
+                        .navigationDestination(for: Place.self) { PlaceDetailView(place: $0) }
                 }
-                .toolbar(.hidden, for: .navigationBar)
-            .navigationDestination(for: Place.self) { PlaceDetailView(place: $0) }
+            }
+        }
+            .onGeometryChange(for: CGSize.self) { $0.size } action: { if $0.width > 0 { size = $0 } }
             .sheet(isPresented: $editingWindow) {
                 OpenWindowSheet(window: $openWindow).presentationDetents([.medium])
             }
@@ -105,7 +119,7 @@ struct ExploreView: View {
                 }
                 .presentationDetents([.medium, .large])
             }
-            .sheet(item: $selected) { place in
+            .sheet(item: sheetPlace) { place in
                 NavigationStack { PlaceDetailView(place: place) }
                     .presentationDetents([.medium, .large])
             }
@@ -131,6 +145,106 @@ struct ExploreView: View {
                 placedMap = false
                 placeMap()
             }
+    }
+
+    /// In two columns the place is a panel, not a sheet.
+    private var sheetPlace: Binding<Place?> {
+        Binding { isWide ? nil : selected } set: { if !isWide { selected = $0 } }
+    }
+
+    // MARK: iPad
+
+    /// iPad (design iPad 02 and 10): the map under everything, glass panels at its sides.
+    private var wideMap: some View {
+        map
+            .safeAreaInset(edge: .leading, spacing: 0) {
+                Group {
+                    if let selected, !showsBothPanels { placePanel(selected) } else { listPanel }
+                }
+                .padding([.leading, .vertical], Spacing.md)
+            }
+            .safeAreaInset(edge: .trailing, spacing: 0) {
+                if let selected, showsBothPanels {
+                    placePanel(selected)
+                        .padding([.trailing, .vertical], Spacing.md)
+                        .transition(.move(edge: .trailing).combined(with: .opacity))
+                }
+            }
+    }
+
+    private func placePanel(_ place: Place) -> some View {
+        NavigationStack {
+            PlaceDetailView(place: place) { withAnimation(.snappy) { selected = nil; focused = nil } }
+        }
+        // A new place starts from its own top, not from where the last one was scrolled to.
+        .id(place.id)
+        .frame(width: 372)
+        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .shadow(color: .black.opacity(0.14), radius: 16, y: 8)
+    }
+
+    /// City, filters and every place on the map, nearest first.
+    private var listPanel: some View {
+        let list = nearestPlaces
+        return VStack(alignment: .leading, spacing: Spacing.sm) {
+            Menu { cityButtons } label: {
+                HStack(spacing: 6) {
+                    Text(titleCity?.name ?? String(localized: "City")).font(.title2.bold())
+                    Image(systemName: "chevron.down").font(.footnote.weight(.bold))
+                }
+                .foregroundStyle(Color.favsTextPrimary)
+            }
+            .accessibilityLabel("City: \(titleCity?.name ?? "none"). Choose a city")
+            .padding(.horizontal, Spacing.md)
+            filters(onGlass: false)
+            HStack(alignment: .firstTextBaseline) {
+                Text("\(list.count) places").font(.headline).foregroundStyle(Color.favsTextPrimary)
+                Spacer()
+                Text("By distance").font(.subheadline).foregroundStyle(Color.favsTextSecondary)
+            }
+            .padding(.horizontal, Spacing.md)
+            ScrollViewReader { scroll in
+                ScrollView {
+                    LazyVStack(spacing: Spacing.xxs) {
+                        ForEach(list) { place in
+                            Button { show(place, movesMap: true) } label: {
+                                PlaceRow(place: place)
+                                    .padding(.horizontal, Spacing.xs).padding(.vertical, Spacing.xxs)
+                                    .background {
+                                        if focused?.id == place.id {
+                                            RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.favsSurfaceSecondary)
+                                        }
+                                    }
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityAddTraits(focused?.id == place.id ? .isSelected : [])
+                        }
+                    }
+                    .padding(.horizontal, Spacing.xs)
+                    .padding(.bottom, Spacing.md)
+                }
+                .onChange(of: focused?.id) { _, id in
+                    if let id { withAnimation { scroll.scrollTo(id) } }
+                }
+            }
+        }
+        .padding(.top, Spacing.md)
+        .frame(width: 340)
+        .frame(maxHeight: .infinity, alignment: .top)
+        .favsGlassPanel()
+    }
+
+    /// Opens a place in its panel and marks its pin. From the list the map also moves to the place
+    /// when its pin is near the edge.
+    private func show(_ place: Place, movesMap: Bool = false) {
+        withAnimation(.snappy) {
+            focused = place
+            selected = place
+            guard movesMap, let region else { return }
+            let nearEdge = abs(place.coordinates.latitude - region.center.latitude) > region.span.latitudeDelta * 0.3
+                || abs(place.coordinates.longitude - region.center.longitude) > region.span.longitudeDelta * 0.3
+            if nearEdge { camera = .region(MKCoordinateRegion(center: place.coordinates.clLocation, span: region.span)) }
         }
     }
 
@@ -198,11 +312,11 @@ struct ExploreView: View {
             VStack(spacing: 0) {
                 if !categories.isEmpty {
                     FilterBar(filters: categories, title: PlaceCategory.title, dot: PlaceCategory.color,
-                              onGlass: onGlass, openNow: $openNow, openWindow: openWindow,
+                              onGlass: onGlass, wraps: isWide, openNow: $openNow, openWindow: openWindow,
                               onOpenWindow: { editingWindow = true }, been: beenBinding, selected: $category)
                 }
                 if !labels.isEmpty {
-                    FilterBar(filters: labels, onGlass: onGlass, openNow: categories.isEmpty ? $openNow : nil,
+                    FilterBar(filters: labels, onGlass: onGlass, wraps: isWide && categories.isEmpty, openNow: categories.isEmpty ? $openNow : nil,
                               openWindow: openWindow,
                               onOpenWindow: categories.isEmpty ? { editingWindow = true } : nil,
                               been: categories.isEmpty ? beenBinding : nil, selected: $label)
@@ -226,8 +340,10 @@ struct ExploreView: View {
     /// Places whose pins would overlap at the current zoom are merged into one pin with a count.
     private var groups: [PlaceGroup] {
         let span = region?.span ?? MKCoordinateSpan(latitudeDelta: 0.08, longitudeDelta: 0.08)
-        // A pin with its name is ~44 x 55 pt on a map ~600 pt tall and ~400 pt wide.
-        let cellLat = max(span.latitudeDelta * 0.09, 1e-6), cellLon = max(span.longitudeDelta * 0.11, 1e-6)
+        // A pin with its name is ~44 x 55 pt on a map ~600 pt tall and ~400 pt wide on iPhone;
+        // a bigger iPad map fits more pins side by side.
+        let cellLat = max(span.latitudeDelta * (isWide ? 55 / max(size.height, 600) : 0.09), 1e-6)
+        let cellLon = max(span.longitudeDelta * (isWide ? 60 / size.width : 0.11), 1e-6)
         // Distance on screen, in pin sizes: below 1 the two pins would overlap.
         func near(_ a: CLLocationCoordinate2D, _ b: CLLocationCoordinate2D) -> Bool {
             let x = (a.longitude - b.longitude) / cellLon, y = (a.latitude - b.latitude) / cellLat
@@ -266,6 +382,7 @@ struct ExploreView: View {
     private func open(_ group: PlaceGroup) {
         if group.places.count == 1 {
             let place = group.places[0]
+            if isWide { return show(place) }
             // Second tap on the same pin opens the place.
             if focused?.id == place.id { selected = place } else { withAnimation(.snappy) { focused = place } }
             return
@@ -340,15 +457,17 @@ struct ExploreView: View {
         }
     }
 
+    private var cityButtons: some View {
+        ForEach(catalog.cities.sorted { $0.name < $1.name }) { c in
+            Button { jump(to: c) } label: {
+                if c.id == titleCity?.id { Label(c.name, systemImage: "checkmark") } else { Text(c.name) }
+            }
+        }
+    }
+
     /// Title in the middle of the bar: the city in view; tapping it lists all cities to fly to.
     private var cityMenu: some View {
-        Menu {
-            ForEach(catalog.cities.sorted { $0.name < $1.name }) { c in
-                Button { jump(to: c) } label: {
-                    if c.id == titleCity?.id { Label(c.name, systemImage: "checkmark") } else { Text(c.name) }
-                }
-            }
-        } label: {
+        Menu { cityButtons } label: {
             HStack(spacing: 4) {
                 Image(systemName: "mappin.and.ellipse").foregroundStyle(Color.favsAccent)
                 Text(titleCity?.name ?? String(localized: "City"))
@@ -434,6 +553,8 @@ struct FilterBar: View {
     var dot: ((String) -> Color)?
     /// Chips over the map get a glass background.
     var onGlass = false
+    /// Chips wrap onto several lines instead of scrolling sideways (the panel on iPad).
+    var wraps = false
     /// When set, an "Open now" chip comes first.
     var openNow: Binding<Bool>?
     /// The "Open from … to …" filter, shown as a chip after "Open now" when `onOpenWindow` is set.
@@ -444,29 +565,37 @@ struct FilterBar: View {
     @Binding var selected: String?
 
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                if let openNow {
-                    FavsChip(title: String(localized: "Open now"), dot: .green, isOn: openNow.wrappedValue, onGlass: onGlass) {
-                        openNow.wrappedValue.toggle()
-                    }
-                }
-                if let onOpenWindow {
-                    FavsChip(title: openWindow?.title ?? String(localized: "Open from…"), dot: .green,
-                             isOn: openWindow != nil, onGlass: onGlass, action: onOpenWindow)
-                }
-                if let been {
-                    FavsChip(title: String(localized: "Been"), dot: .favsLime, isOn: been.wrappedValue, onGlass: onGlass) {
-                        been.wrappedValue.toggle()
-                    }
-                }
-                FavsChip(title: String(localized: "All"), isOn: selected == nil, onGlass: onGlass) { selected = nil }
-                ForEach(filters, id: \.self) { f in
-                    FavsChip(title: title(f), dot: dot?(f), isOn: selected == f, onGlass: onGlass) { selected = f }
-                }
+        if wraps {
+            FlowLayout(spacing: 8) { chips }
+                .padding(.horizontal)
+                .padding(.vertical, 6)
+        } else {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) { chips }
+                    .padding(.horizontal)
+                    .padding(.vertical, 6)
             }
-            .padding(.horizontal)
-            .padding(.vertical, 6)
+        }
+    }
+
+    @ViewBuilder private var chips: some View {
+        if let openNow {
+            FavsChip(title: String(localized: "Open now"), dot: .green, isOn: openNow.wrappedValue, onGlass: onGlass) {
+                openNow.wrappedValue.toggle()
+            }
+        }
+        if let onOpenWindow {
+            FavsChip(title: openWindow?.title ?? String(localized: "Open from…"), dot: .green,
+                     isOn: openWindow != nil, onGlass: onGlass, action: onOpenWindow)
+        }
+        if let been {
+            FavsChip(title: String(localized: "Been"), dot: .favsLime, isOn: been.wrappedValue, onGlass: onGlass) {
+                been.wrappedValue.toggle()
+            }
+        }
+        FavsChip(title: String(localized: "All"), isOn: selected == nil, onGlass: onGlass) { selected = nil }
+        ForEach(filters, id: \.self) { f in
+            FavsChip(title: title(f), dot: dot?(f), isOn: selected == f, onGlass: onGlass) { selected = f }
         }
     }
 }

@@ -276,7 +276,8 @@ extension GuideCover.Tone {
 struct GuideTile: View {
     let title: String
     let tone: GuideCover.Tone
-    var width: CGFloat = 140
+    /// Nil fills the space the tile is given.
+    var width: CGFloat? = 140
     var height: CGFloat = 84
 
     var body: some View {
@@ -288,7 +289,22 @@ struct GuideTile: View {
             .foregroundStyle(tone.foreground)
             .padding(12)
             .frame(width: width, height: height, alignment: .bottomLeading)
+            .frame(maxWidth: width == nil ? .infinity : nil, alignment: .leading)
             .background(tone.background, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
+    }
+}
+
+/// Number of a place in a list; the pin on the map beside it carries the same number.
+struct NumberBadge: View {
+    let number: Int
+
+    var body: some View {
+        Text("\(number)")
+            .font(.footnote.weight(.bold))
+            .foregroundStyle(Color.favsTextInverse)
+            .frame(width: 28, height: 28)
+            .background(Color.favsInverse, in: Circle())
+            .accessibilityHidden(true)
     }
 }
 

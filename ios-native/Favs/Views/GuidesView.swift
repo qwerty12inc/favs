@@ -13,6 +13,9 @@ struct GuidesView: View {
     @AppStorage("root.tab") private var tab = "guides"
     @AppStorage("ask.prefill") private var askPrefill = ""
 
+    @State private var width = FavsWidth.initial
+    private var isWide: Bool { width >= FavsWidth.twoColumns }
+
     private var city: City? { catalog.city(id: cityID) ?? catalog.cities.first }
 
     /// Guides with dates that haven't ended yet, soonest first.
@@ -59,17 +62,22 @@ struct GuidesView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.xl) {
-                    header
-                    searchField
-                    if let event = events.first { eventSection(event) }
-                    if !cityGuides.isEmpty { guidesSection }
-                    moodSection
-                    if !nearby.isEmpty { nearbySection }
+                    if isWide {
+                        wideContent
+                    } else {
+                        header
+                        searchField
+                        if let event = events.first { eventSection(event) }
+                        if !cityGuides.isEmpty { guidesSection }
+                        moodSection
+                        if !nearby.isEmpty { nearbySection }
+                    }
                 }
                 .padding(.horizontal, Spacing.md)
                 .padding(.top, Spacing.xs)
-                .padding(.bottom, 120)
+                .padding(.bottom, isWide ? Spacing.xxxl : 120)
             }
+            .readsWidth($width)
             .scrollContentClearsWindowControls()
             .background(Color.favsCanvas)
             .toolbar(.hidden, for: .navigationBar)
@@ -77,6 +85,30 @@ struct GuidesView: View {
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0) }
             .onAppear { location.request() }
         }
+    }
+
+    /// iPad (design iPad 01 and 09): search beside the title, moods beside the event when there is
+    /// room, guides and places as grids.
+    @ViewBuilder private var wideContent: some View {
+        HStack(alignment: .bottom, spacing: Spacing.xl) {
+            header
+            searchField.frame(width: 320)
+        }
+        if let event = events.first {
+            if width >= 820 {
+                HStack(alignment: .top, spacing: Spacing.lg) {
+                    eventSection(event)
+                    moodSection.frame(width: 260)
+                }
+            } else {
+                eventSection(event)
+                moodSection
+            }
+        } else {
+            moodSection
+        }
+        if !cityGuides.isEmpty { guidesSection }
+        if !nearby.isEmpty { nearbySection }
     }
 
     // MARK: Header
@@ -99,13 +131,16 @@ struct GuidesView: View {
                 Text("Guides").font(.largeTitle.bold()).foregroundStyle(Color.favsTextPrimary)
             }
             Spacer()
-            Button { tab = "profile" } label: {
-                Circle()
-                    .fill(LinearGradient(colors: [.favsLime, .favsCobalt], startPoint: .topLeading, endPoint: .bottomTrailing))
-                    .frame(width: 40, height: 40)
-                    .overlay(Image(systemName: "person.fill").foregroundStyle(.white).font(.system(size: 17)))
+            // On iPad Profile is always in view in the bar at the top.
+            if !isWide {
+                Button { tab = "profile" } label: {
+                    Circle()
+                        .fill(LinearGradient(colors: [.favsLime, .favsCobalt], startPoint: .topLeading, endPoint: .bottomTrailing))
+                        .frame(width: 40, height: 40)
+                        .overlay(Image(systemName: "person.fill").foregroundStyle(.white).font(.system(size: 17)))
+                }
+                .accessibilityLabel("Profile")
             }
-            .accessibilityLabel("Profile")
         }
     }
 
@@ -134,7 +169,7 @@ struct GuidesView: View {
             NavigationLink(value: event) {
                 GuideCover(title: event.title, kicker: event.kicker(city: event.city.flatMap(catalog.city(id:))),
                            meta: String(localized: "\(catalog.places(for: event).count) places"),
-                           tone: .lime, illustration: true)
+                           tone: .lime, height: isWide ? 280 : 240, illustration: true)
             }
             .buttonStyle(.plain)
         }
@@ -143,19 +178,30 @@ struct GuidesView: View {
     private var guidesSection: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             FavsSectionHeader(title: city.map { String(localized: "Guides to \($0.name)") } ?? String(localized: "Guides"))
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: Spacing.sm) {
+            if isWide {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 190), spacing: Spacing.md)], spacing: Spacing.md) {
                     ForEach(cityGuides) { guide in
-                        NavigationLink(value: guide) { guideTile(guide) }.buttonStyle(.plain)
+                        NavigationLink(value: guide) { guideTile(guide, width: nil, height: 200) }
+                            .buttonStyle(.plain)
+                            .hoverEffect(.lift)
                     }
                 }
+            } else {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: Spacing.sm) {
+                        ForEach(cityGuides) { guide in
+                            NavigationLink(value: guide) { guideTile(guide) }.buttonStyle(.plain)
+                        }
+                    }
+                }
+                .scrollClipDisabled()
             }
-            .scrollClipDisabled()
         }
     }
 
     /// 200 × 250 tile: title in display caps on top, places and author at the bottom.
-    private func guideTile(_ guide: Guide) -> some View {
+    /// Without a width it fills its grid cell.
+    private func guideTile(_ guide: Guide, width: CGFloat? = 200, height: CGFloat = 250) -> some View {
         let tone = GuideCover.tone(for: guide.id)
         return VStack(alignment: .leading, spacing: 2) {
             Text(guide.title.uppercased())
@@ -167,7 +213,8 @@ struct GuidesView: View {
         }
         .foregroundStyle(tone.foreground)
         .padding(Spacing.md)
-        .frame(width: 200, height: 250, alignment: .topLeading)
+        .frame(maxWidth: width ?? .infinity, alignment: .leading)
+        .frame(width: width, height: height, alignment: .topLeading)
         .background(tone.background, in: RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
     }
 
@@ -195,8 +242,19 @@ struct GuidesView: View {
     private var nearbySection: some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
             FavsSectionHeader(title: String(localized: "Nearby now"), action: String(localized: "On map")) { tab = "explore" }
-            ForEach(nearby) { place in
-                NavigationLink(value: place) { PlaceRow(place: place) }.buttonStyle(.plain)
+            if isWide {
+                HStack(spacing: Spacing.md) {
+                    ForEach(nearby) { place in
+                        NavigationLink(value: place) { PlaceTile(place: place) }.buttonStyle(.plain)
+                    }
+                    // One or two places keep the size of three.
+                    ForEach(nearby.count..<3, id: \.self) { _ in Color.clear.frame(maxWidth: .infinity, maxHeight: 1) }
+                }
+                .padding(.top, Spacing.xs)
+            } else {
+                ForEach(nearby) { place in
+                    NavigationLink(value: place) { PlaceRow(place: place) }.buttonStyle(.plain)
+                }
             }
         }
     }
@@ -310,6 +368,11 @@ struct GuideDetailView: View {
     /// iPad window buttons: the title and the buttons above it move down by this much.
     @State private var controlsHeight: CGFloat = 0
 
+    @State private var width = FavsWidth.initial
+    private var isWide: Bool { width >= FavsWidth.twoColumns }
+    /// iPad: the place picked on the map, marked in the list too.
+    @State private var selection: String?
+
     private var places: [Place] { catalog.places(for: guide) }
     private var tone: GuideCover.Tone { GuideCover.tone(for: guide.id) }
 
@@ -322,6 +385,21 @@ struct GuideDetailView: View {
     }
 
     private var listPage: some View {
+        Group {
+            if isWide { columns } else { page }
+        }
+        .readsWidth($width)
+        .background(Color.favsCanvas)
+        .favsDetailBar(systemBar: isWide) {
+            shareLink { Image(systemName: "square.and.arrow.up") }
+            Button { visits.toggleSaved(guide) } label: {
+                Image(systemName: visits.isSaved(guide) ? "bookmark.fill" : "bookmark")
+            }
+            .accessibilityLabel(visits.isSaved(guide) ? "Remove from saved" : "Save guide")
+        }
+    }
+
+    private var page: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 hero
@@ -338,12 +416,42 @@ struct GuideDetailView: View {
             }
             .padding(.bottom, 120)
         }
-        .background(Color.favsCanvas)
         .ignoresSafeArea(edges: .top)
-        .toolbar(.hidden, for: .navigationBar)
         .overlay(alignment: .top) {
             navButtons.padding(.top, controlsHeight).onWindowControlsHeight { controlsHeight = $0 }
         }
+    }
+
+    /// iPad (design iPad 04): the guide on the left, its places with the same numbers on the map.
+    private var columns: some View {
+        HStack(spacing: 0) {
+            ScrollViewReader { scroll in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: Spacing.lg) {
+                        hero
+                        if guide.author != nil || guide.subtitle != nil || guide.body != nil { about }
+                        FavsSegmented(options: [Mode.list, .route], selection: wideMode) { m in
+                            m == .route ? "Route" : "List"
+                        }
+                        .frame(maxWidth: 320)
+                        .padding(.horizontal, Spacing.md)
+                        if mode == .route { route } else { list }
+                    }
+                    .padding(.bottom, Spacing.xxxl)
+                }
+                .ignoresSafeArea(edges: .top)
+                .onChange(of: selection) { _, id in
+                    if let id { withAnimation { scroll.scrollTo(id, anchor: .center) } }
+                }
+            }
+            .frame(width: width * 0.58)
+            GuideMap(places: places, selection: $selection, showsRoute: mode == .route)
+        }
+    }
+
+    /// The map is always there in two columns, so "Map" counts as the list.
+    private var wideMode: Binding<Mode> {
+        Binding { mode == .route ? .route : .list } set: { mode = $0 }
     }
 
     private var hero: some View {
@@ -364,9 +472,10 @@ struct GuideDetailView: View {
         .foregroundStyle(tone.foreground)
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, Spacing.lg)
-        .padding(.top, 130 + controlsHeight)
+        .padding(.top, 130 + (isWide ? 0 : controlsHeight))
         .padding(.bottom, 28)
-        .background(tone.background, in: UnevenRoundedRectangle(bottomLeadingRadius: 40, bottomTrailingRadius: 40, style: .continuous))
+        .background(tone.background, in: UnevenRoundedRectangle(bottomLeadingRadius: isWide ? 0 : 40,
+                                                               bottomTrailingRadius: isWide ? 0 : 40, style: .continuous))
     }
 
     private var about: some View {
@@ -386,15 +495,13 @@ struct GuideDetailView: View {
         HStack {
             FavsIconButton(systemImage: "chevron.left", label: "Back") { dismiss() }
             Spacer()
-            ShareLink(item: SharedList(name: guide.title, cityID: guide.city, placeIDs: guide.placeIDs).url,
-                      subject: Text(guide.title)) {
+            shareLink {
                 Image(systemName: "square.and.arrow.up")
                     .font(.body.weight(.semibold))
                     .foregroundStyle(Color.favsTextPrimary)
                     .frame(width: 44, height: 44)
                     .favsGlass(in: Circle())
             }
-            .accessibilityLabel("Share")
             FavsIconButton(systemImage: visits.isSaved(guide) ? "bookmark.fill" : "bookmark",
                            label: visits.isSaved(guide) ? "Remove from saved" : "Save guide") {
                 visits.toggleSaved(guide)
@@ -403,27 +510,36 @@ struct GuideDetailView: View {
         .padding(.horizontal, Spacing.md)
     }
 
-    private func index(_ n: Int) -> some View {
-        Text("\(n)")
-            .font(.footnote.weight(.bold))
-            .foregroundStyle(Color.favsTextInverse)
-            .frame(width: 28, height: 28)
-            .background(Color.favsInverse, in: Circle())
-            .accessibilityHidden(true)
+    private func shareLink<Icon: View>(@ViewBuilder icon: () -> Icon) -> some View {
+        ShareLink(item: SharedList(name: guide.title, cityID: guide.city, placeIDs: guide.placeIDs).url,
+                  subject: Text(guide.title), label: icon)
+            .accessibilityLabel("Share")
+    }
+
+    /// Numbered place; on iPad the one picked on the map is highlighted.
+    private func placeLink(_ place: Place, number: Int) -> some View {
+        NavigationLink(value: place) {
+            HStack(spacing: Spacing.sm) {
+                NumberBadge(number: number)
+                PlaceRow(place: place)
+            }
+            .padding(.vertical, 6)
+            .padding(.horizontal, isWide ? Spacing.xs : 0)
+            .background {
+                if isWide && selection == place.id {
+                    RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.favsSurfaceSecondary)
+                }
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .id(place.id)
     }
 
     private var list: some View {
         VStack(spacing: 0) {
             ForEach(Array(places.enumerated()), id: \.element.id) { i, place in
-                NavigationLink(value: place) {
-                    HStack(spacing: Spacing.sm) {
-                        index(i + 1)
-                        PlaceRow(place: place)
-                    }
-                    .padding(.vertical, 6)
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
+                placeLink(place, number: i + 1)
             }
         }
         .padding(.horizontal, Spacing.md)
@@ -463,17 +579,9 @@ struct GuideDetailView: View {
                         .padding(.leading, 6)
                         .padding(.vertical, 2)
                 }
-                NavigationLink(value: place) {
-                    HStack(spacing: Spacing.sm) {
-                        index(i + 1)
-                        PlaceRow(place: place)
-                    }
-                    .padding(.vertical, 6)
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
+                placeLink(place, number: i + 1)
             }
-            if let url = routeURL {
+            if let url = walkingRouteURL(places) {
                 Button { openURL(url) } label: {
                     Label("Open walking route", systemImage: "arrow.triangle.turn.up.right.diamond.fill")
                         .frame(maxWidth: .infinity)
@@ -489,22 +597,6 @@ struct GuideDetailView: View {
         // ~80 m a minute on foot, straight-line distance times 1.3 for streets.
         let minutes = max(1, Int((meters * 1.3 / 80).rounded()))
         return String(localized: "\(minutes) min walk")
-    }
-
-    /// Google Maps directions through the guide's places (up to 9 stops in between).
-    private var routeURL: URL? {
-        guard places.count >= 2 else { return nil }
-        func ll(_ p: Place) -> String { "\(p.coordinates.latitude),\(p.coordinates.longitude)" }
-        var c = URLComponents(string: "https://www.google.com/maps/dir/")!
-        let stops = places.prefix(11)
-        c.queryItems = [
-            .init(name: "api", value: "1"),
-            .init(name: "origin", value: ll(stops.first!)),
-            .init(name: "destination", value: ll(stops.last!)),
-            .init(name: "waypoints", value: stops.dropFirst().dropLast().map(ll).joined(separator: "|")),
-            .init(name: "travelmode", value: "walking"),
-        ]
-        return c.url
     }
 }
 
@@ -523,6 +615,13 @@ struct EventDetailView: View {
     /// iPad window buttons: the title and the buttons above it move down by this much.
     @State private var controlsHeight: CGFloat = 0
 
+    @State private var width = FavsWidth.initial
+    private var isWide: Bool { width >= FavsWidth.twoColumns }
+    /// iPad: the day whose walk is on the map, and the pin picked there.
+    @State private var selectedDay = 0
+    @State private var selection: String?
+    @Environment(\.openURL) private var openURL
+
     private var places: [Place] { catalog.places(for: guide) }
     private var tone: GuideCover.Tone { .lime }
 
@@ -536,21 +635,17 @@ struct EventDetailView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.lg) {
-                hero
-                actions
-                if let districts = guide.districts, !districts.isEmpty { districtsSection(districts) }
-                if let days = guide.days, !days.isEmpty { routesSection(days) }
-                placesSection
-            }
-            .padding(.bottom, 120)
+        Group {
+            if isWide { columns } else { page }
         }
+        .readsWidth($width)
         .background(Color.favsCanvas)
-        .ignoresSafeArea(edges: .top)
-        .toolbar(.hidden, for: .navigationBar)
-        .overlay(alignment: .top) {
-            navButtons.padding(.top, controlsHeight).onWindowControlsHeight { controlsHeight = $0 }
+        .favsDetailBar(systemBar: isWide) {
+            shareLink { Image(systemName: "square.and.arrow.up") }
+            Button { visits.toggleSaved(guide) } label: {
+                Image(systemName: visits.isSaved(guide) ? "heart.fill" : "heart")
+            }
+            .accessibilityLabel(visits.isSaved(guide) ? "Remove from saved" : "Save guide")
         }
         .sheet(item: $trip) { route in
             NavigationStack { TripView(tripID: route.id) }
@@ -558,6 +653,66 @@ struct EventDetailView: View {
         .alert(calendarResult ?? "", isPresented: .init(get: { calendarResult != nil }, set: { if !$0 { calendarResult = nil } })) {
             Button("OK", role: .cancel) {}
         }
+    }
+
+    private var page: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Spacing.lg) { content }
+                .padding(.bottom, 120)
+        }
+        .ignoresSafeArea(edges: .top)
+        .overlay(alignment: .top) {
+            navButtons.padding(.top, controlsHeight).onWindowControlsHeight { controlsHeight = $0 }
+        }
+    }
+
+    @ViewBuilder private var content: some View {
+        hero
+        actions
+        if let districts = guide.districts, !districts.isEmpty { districtsSection(districts) }
+        if let days = guide.days, !days.isEmpty { routesSection(days) }
+        placesSection
+    }
+
+    /// iPad (design iPad 03): the event on the left, the chosen day's walk on the map.
+    private var columns: some View {
+        HStack(spacing: 0) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: Spacing.lg) { content }
+                    .padding(.bottom, Spacing.xxxl)
+            }
+            .ignoresSafeArea(edges: .top)
+            .frame(width: width * 0.58)
+            GuideMap(places: mapPlaces, selection: $selection, showsRoute: day != nil)
+                .safeAreaInset(edge: .bottom) {
+                    if let day { dayBar(day) }
+                }
+        }
+    }
+
+    private var day: Guide.Day? {
+        guard let days = guide.days, days.indices.contains(selectedDay) else { return nil }
+        return days[selectedDay]
+    }
+
+    private var mapPlaces: [Place] { day.map { $0.placeIDs.compactMap(catalog.place(id:)) } ?? places }
+
+    /// Glass bar on the map: the chosen day and its walk in Google Maps.
+    private func dayBar(_ day: Guide.Day) -> some View {
+        HStack(spacing: Spacing.sm) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(String(localized: "Day \(selectedDay + 1)") + " · " + day.title)
+                    .font(.headline).foregroundStyle(Color.favsTextPrimary).lineLimit(1)
+                Text(routeSummary(mapPlaces)).font(.footnote).foregroundStyle(Color.favsTextSecondary)
+            }
+            Spacer(minLength: 0)
+            if let url = walkingRouteURL(mapPlaces) {
+                Button("Route") { openURL(url) }.buttonStyle(.favsPrimary)
+            }
+        }
+        .padding(.leading, Spacing.lg).padding(.trailing, Spacing.sm).padding(.vertical, Spacing.sm)
+        .favsGlass()
+        .padding(Spacing.md)
     }
 
     private var hero: some View {
@@ -572,42 +727,47 @@ struct EventDetailView: View {
                 .lineLimit(4)
                 .accessibilityAddTraits(.isHeader)
             if let text = guide.subtitle ?? guide.body {
-                Text(text).font(.callout).frame(maxWidth: 225, alignment: .leading)
+                Text(text).font(.callout).frame(maxWidth: isWide ? max(width * 0.58 - 230, 180) : 225, alignment: .leading)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
         .foregroundStyle(tone.foreground)
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, Spacing.lg)
-        .padding(.top, 116 + controlsHeight)
+        .padding(.top, 116 + (isWide ? 0 : controlsHeight))
         .padding(.bottom, 28)
         .background(alignment: .bottomTrailing) {
             Image("MapWalker").resizable().scaledToFit().frame(height: 228)
                 .padding(.trailing, 4).padding(.bottom, 24)
                 .accessibilityHidden(true)
         }
-        .background(tone.background, in: UnevenRoundedRectangle(bottomLeadingRadius: 40, bottomTrailingRadius: 40, style: .continuous))
+        .background(tone.background, in: UnevenRoundedRectangle(bottomLeadingRadius: isWide ? 0 : 40,
+                                                               bottomTrailingRadius: isWide ? 0 : 40, style: .continuous))
     }
 
     private var navButtons: some View {
         HStack {
             FavsIconButton(systemImage: "chevron.left", label: "Back") { dismiss() }
             Spacer()
-            ShareLink(item: SharedList(name: guide.title, cityID: guide.city, placeIDs: guide.placeIDs).url,
-                      subject: Text(guide.title)) {
+            shareLink {
                 Image(systemName: "square.and.arrow.up")
                     .font(.body.weight(.semibold))
                     .foregroundStyle(Color.favsTextPrimary)
                     .frame(width: 44, height: 44)
                     .favsGlass(in: Circle())
             }
-            .accessibilityLabel("Share")
             FavsIconButton(systemImage: visits.isSaved(guide) ? "heart.fill" : "heart",
                            label: visits.isSaved(guide) ? "Remove from saved" : "Save guide") {
                 visits.toggleSaved(guide)
             }
         }
         .padding(.horizontal, Spacing.md)
+    }
+
+    private func shareLink<Icon: View>(@ViewBuilder icon: () -> Icon) -> some View {
+        ShareLink(item: SharedList(name: guide.title, cityID: guide.city, placeIDs: guide.placeIDs).url,
+                  subject: Text(guide.title), label: icon)
+            .accessibilityLabel("Share")
     }
 
     private var actions: some View {
@@ -648,13 +808,22 @@ struct EventDetailView: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: Spacing.sm) {
                     ForEach(Array(days.enumerated()), id: \.offset) { i, day in
-                        NavigationLink {
-                            GuideDetailView(guide: Guide(id: "\(guide.id)-day\(i + 1)", title: day.title, city: guide.city,
-                                                         placeIDs: day.placeIDs), showsEventPage: false)
-                        } label: {
-                            routeCard(index: i, day: day)
+                        if isWide {
+                            // The day's walk is right there on the map.
+                            Button { withAnimation(.snappy) { selectedDay = i; selection = nil } } label: {
+                                routeCard(index: i, day: day, isOn: i == selectedDay)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityAddTraits(i == selectedDay ? .isSelected : [])
+                        } else {
+                            NavigationLink {
+                                GuideDetailView(guide: Guide(id: "\(guide.id)-day\(i + 1)", title: day.title, city: guide.city,
+                                                             placeIDs: day.placeIDs), showsEventPage: false)
+                            } label: {
+                                routeCard(index: i, day: day)
+                            }
+                            .buttonStyle(.plain)
                         }
-                        .buttonStyle(.plain)
                     }
                 }
                 .padding(.horizontal, Spacing.md)
@@ -662,24 +831,28 @@ struct EventDetailView: View {
         }
     }
 
-    private func routeCard(index: Int, day: Guide.Day) -> some View {
-        let stops = day.placeIDs.compactMap(catalog.place(id:))
+    /// "8 places · 6 km".
+    private func routeSummary(_ stops: [Place]) -> String {
         let meters = zip(stops, stops.dropFirst()).reduce(0.0) { $0 + $1.0.coordinates.location.distance(from: $1.1.coordinates.location) }
         let km = meters * 1.3 / 1000
-        return VStack(alignment: .leading, spacing: Spacing.xs) {
+        return km >= 0.5
+            ? String(localized: "\(stops.count) places") + " · " + km.formatted(.number.precision(.fractionLength(0))) + " km"
+            : String(localized: "\(stops.count) places")
+    }
+
+    private func routeCard(index: Int, day: Guide.Day, isOn: Bool = false) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             Text(String(localized: "Day \(index + 1)").uppercased())
                 .font(.caption2.weight(.semibold)).foregroundStyle(Color.favsAccent)
             Text(day.title).font(.title3.weight(.semibold)).foregroundStyle(Color.favsTextPrimary)
                 .lineLimit(2, reservesSpace: true).multilineTextAlignment(.leading)
-            Text(km >= 0.5
-                 ? String(localized: "\(stops.count) places") + " · " + km.formatted(.number.precision(.fractionLength(0))) + " km"
-                 : String(localized: "\(stops.count) places"))
+            Text(routeSummary(day.placeIDs.compactMap(catalog.place(id:))))
                 .font(.footnote).foregroundStyle(Color.favsTextSecondary)
         }
         .padding(Spacing.md)
         .frame(width: 220, alignment: .leading)
         .background(RoundedRectangle(cornerRadius: Radius.lg, style: .continuous).fill(Color.favsSurface)
-            .overlay(RoundedRectangle(cornerRadius: Radius.lg, style: .continuous).strokeBorder(Color.favsBorder)))
+            .overlay(RoundedRectangle(cornerRadius: Radius.lg, style: .continuous).strokeBorder(isOn ? Color.favsAccent : Color.favsBorder, lineWidth: isOn ? 2 : 1)))
     }
 
     private var placesSection: some View {
@@ -693,12 +866,22 @@ struct EventDetailView: View {
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(Color.favsAccent)
             }
-            ForEach(places.prefix(3)) { place in
-                NavigationLink(value: place) { PlaceRow(place: place).padding(.vertical, 6) }
-                    .buttonStyle(.plain)
+            if isWide {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 270), spacing: Spacing.lg)], spacing: 0) {
+                    placeRows(8)
+                }
+            } else {
+                placeRows(3)
             }
         }
         .padding(.horizontal, Spacing.md)
+    }
+
+    private func placeRows(_ count: Int) -> some View {
+        ForEach(places.prefix(count)) { place in
+            NavigationLink(value: place) { PlaceRow(place: place).padding(.vertical, 6) }
+                .buttonStyle(.plain)
+        }
     }
 
     /// The guide's places spread over the event's days, saved as a trip and opened.

@@ -13,6 +13,7 @@ struct FavsApp: App {
     @State private var photoVisits = PhotoVisitsStore()
     @State private var community = CommunityStore()
     @State private var auth: AuthStore
+    @AppStorage("root.tab") private var tab = "guides"
 
     init() {
         FirebaseApp.configure()
@@ -40,6 +41,16 @@ struct FavsApp: App {
                 .task(id: auth.uid) { favorites.bind(uid: auth.uid) }
                 .task(id: auth.uid) { await community.bind(uid: auth.uid) }
         }
+        // iPad menu bar and keyboard: ⌘1–⌘5 switch sections.
+        .commands {
+            CommandGroup(after: .sidebar) {
+                Button("Guides", systemImage: "book") { tab = "guides" }.keyboardShortcut("1")
+                Button("Map", systemImage: "map") { tab = "explore" }.keyboardShortcut("2")
+                Button("My places", systemImage: "bookmark") { tab = "saved" }.keyboardShortcut("3")
+                Button("Profile", systemImage: "person.crop.circle") { tab = "profile" }.keyboardShortcut("4")
+                Button("Ask", systemImage: "sparkles") { tab = "ask" }.keyboardShortcut("5")
+            }
+        }
     }
 }
 
@@ -63,6 +74,7 @@ struct RootView: View {
 
     /// Design 01–07: Guides (home), Map, Saved, Profile, and Ask as the
     /// search tab. On iOS 26 the bar is Liquid Glass, floats, and shrinks while scrolling.
+    /// On iPad the bar sits at the top and opens into a sidebar with cities and trips.
     @ViewBuilder private var tabs: some View {
         if #available(iOS 18.0, *) {
             TabView(selection: $tab) {
@@ -70,8 +82,10 @@ struct RootView: View {
                 Tab("Map", systemImage: "map", value: "explore") { ExploreView() }
                 Tab("My places", systemImage: "bookmark", value: "saved") { SavedView() }
                 Tab("Profile", systemImage: "person.crop.circle", value: "profile") { ProfileView() }
-                Tab("Ask", systemImage: "sparkles", value: "ask", role: .search) { AskView() }
+                Tab("Ask", systemImage: "sparkles", value: "ask", role: askRole) { AskView() }
             }
+            .tabViewStyle(.sidebarAdaptable)
+            .tabViewSidebarFooter { SidebarShortcuts() }
             .minimizingTabBar()
         } else {
             TabView(selection: $tab) {
@@ -92,6 +106,79 @@ struct RootView: View {
                     .tag("ask")
             }
         }
+    }
+}
+
+/// iPhone shows Ask as the round search tab; the iPad bar has room for its name.
+@available(iOS 18.0, *)
+@MainActor private var askRole: TabRole? {
+    UIDevice.current.userInterfaceIdiom == .pad ? nil : .search
+}
+
+/// Under the sections in the iPad sidebar: the biggest cities and the user's trips.
+private struct SidebarShortcuts: View {
+    @Environment(CatalogStore.self) private var catalog
+    @Environment(TripsStore.self) private var trips
+    @AppStorage("root.tab") private var tab = "guides"
+    @AppStorage("explore.cityID") private var cityID = ""
+    @AppStorage("explore.jumpCityID") private var jumpCityID = ""
+    @AppStorage("saved.openTripID") private var openTripID = ""
+    @State private var showsAll = false
+
+    private var cities: [(city: City, count: Int)] {
+        let counts = Dictionary(catalog.allPlaces.map { ($0.city, 1) }, uniquingKeysWith: +)
+        return catalog.cities.map { (city: $0, count: counts[$0.id] ?? 0) }
+            .sorted { $0.count != $1.count ? $0.count > $1.count : $0.city.name < $1.city.name }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            header("Cities")
+            ForEach(cities.prefix(showsAll ? cities.count : 5), id: \.city.id) { item in
+                row(item.city.name, value: "\(item.count)", systemImage: "mappin.and.ellipse") {
+                    cityID = item.city.id
+                    jumpCityID = item.city.id
+                    if tab != "guides" { tab = "explore" }
+                }
+                .accessibilityAddTraits(item.city.id == cityID ? .isSelected : [])
+            }
+            if !showsAll && cities.count > 5 {
+                row(String(localized: "All cities"), systemImage: "ellipsis") { withAnimation { showsAll = true } }
+            }
+            if !trips.trips.isEmpty {
+                header("Trips")
+                ForEach(trips.trips) { trip in
+                    row(catalog.city(id: trip.cityID)?.name ?? trip.cityID.capitalized,
+                        value: trip.date(ofDay: 0)?.formatted(.dateTime.day().month(.abbreviated)),
+                        systemImage: "suitcase") {
+                        openTripID = trip.id.uuidString
+                        tab = "saved"
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func header(_ title: LocalizedStringKey) -> some View {
+        Text(title).font(.headline).foregroundStyle(Color.favsTextPrimary)
+            .padding(.top, Spacing.lg).padding(.bottom, Spacing.xs)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    private func row(_ title: String, value: String? = nil, systemImage: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: Spacing.sm) {
+                Image(systemName: systemImage).foregroundStyle(Color.favsAccent).frame(width: 24)
+                Text(title).foregroundStyle(Color.favsTextPrimary).lineLimit(1)
+                Spacer(minLength: Spacing.xs)
+                if let value { Text(value).font(.subheadline).foregroundStyle(Color.favsTextTertiary) }
+            }
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .hoverEffect(.highlight)
     }
 }
 
