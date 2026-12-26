@@ -74,9 +74,9 @@ targets:
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.travel
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
-        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Favs uses your location to show places near you."
-        INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription: "Favs adds the places of your trip to your calendar."
-        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "Favs looks at where your photos were taken to show the places you've been. Photos stay on your iPhone."
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Favs uses your location to open the map in the city you are in and show cafés and places near you, for example the coffee shops within walking distance. Your location stays on your device."
+        INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription: "Favs adds the places of your trip to your calendar, for example a 9:00 breakfast at a café on the first day, with its address."
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "Favs looks at where your photos were taken to show the places you've been, for example a café you visited in Paris. Photos stay on your device unless you choose to publish one."
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         # Apple Intelligence (Ask tab) exists only on iOS 26+; the app still runs on iOS 17.
         OTHER_LDFLAGS: ["$(inherited)", "-weak_framework", "FoundationModels"]
