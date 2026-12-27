@@ -4410,6 +4410,16 @@
           }
         }
       }
+    },
+    "Moscow": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Москва"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

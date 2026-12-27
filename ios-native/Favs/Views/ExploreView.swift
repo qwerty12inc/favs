@@ -29,7 +29,7 @@ struct ExploreView: View {
     /// The bottom card shows a long list instead of two places.
     @State private var expanded = false
     /// How far the card's handle is being dragged right now (negative = up).
-    @GestureState private var drag: CGFloat = 0
+    @GestureState(resetTransaction: Transaction(animation: .snappy)) private var drag: CGFloat = 0
     /// A tapped pin: drawn as a dark capsule with its name and shown alone in the bottom card.
     @State private var focused: Place?
     @AppStorage("root.tab") private var tab = "guides"
@@ -293,11 +293,12 @@ struct ExploreView: View {
         return String(localized: "Open…")
     }
 
-    /// Places on screen, nearest first: to the user when they are on this map, else to its middle.
+    /// Places on screen, nearest to the user first (to the map's middle when location is off).
     private var nearestPlaces: [Place] {
         guard let region else { return places }
         let middle = CLLocation(latitude: region.center.latitude, longitude: region.center.longitude)
-        let origin = location.location.flatMap { $0.distance(from: middle) < 3_000 ? $0 : nil } ?? middle
+        // Same origin as the distances on the rows (from the user), so the order matches the numbers.
+        let origin = location.location ?? middle
         func d(_ p: Place) -> CLLocationDistance {
             origin.distance(from: CLLocation(latitude: p.coordinates.latitude, longitude: p.coordinates.longitude))
         }
@@ -331,7 +332,7 @@ struct ExploreView: View {
             .contentShape(Rectangle())
             .onTapGesture { withAnimation(.snappy) { expanded.toggle(); focused = nil } }
             .gesture(
-                DragGesture(minimumDistance: 6)
+                DragGesture(minimumDistance: 6, coordinateSpace: .global)
                     .updating($drag) { value, state, _ in state = value.translation.height }
                     .onEnded { value in
                         // Decide by where the finger was heading, so a short flick is enough.
@@ -539,7 +540,7 @@ struct ExploreView: View {
             }
         }
         Section {
-            ForEach(catalog.cities.filter { $0.id != titleCity?.id }.sorted { $0.name < $1.name }) { c in
+            ForEach(catalog.cities.filter { $0.id != titleCity?.id }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }) { c in
                 Button(c.name) { jump(to: c) }
             }
         }
