@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "description": "Cover photo for the Belgrade 3-day guide (Knez Mihailova; Luciani Koroshec, Unsplash)",
+ "approvedBy": "Nikolai, 2026-12-27 18:00 UTC (\"ну найди фото, но не с храмом конечно\")",
+ "mode": "publish",
+ "updateGuides": [
+  {
+   "id": "3days-belgrade",
+   "coverURL": "https://images.unsplash.com/photo-1764640816489-bca24a4b261a?fm=jpg&q=75&w=720&h=960&fit=crop&crop=bottom"
+  }
+ ]
+}
