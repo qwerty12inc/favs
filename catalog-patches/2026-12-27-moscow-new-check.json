@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "description": "36 new Moscow places: Google check only",
+  "mode": "check",
+  "addCities": [
+    {
+      "id": "moscow",
+      "name": "Moscow",
+      "center": {
+        "latitude": 55.7558,
+        "longitude": 37.6176
+      },
+      "categories": [
+        {
+          "name": "food",
+          "labels": []
+        },
+        {
+          "name": "drinks",
+          "labels": []
+        },
+        {
+          "name": "stay",
+          "labels": []
+        },
+        {
+          "name": "culture",
+          "labels": []
+        },
+        {
+          "name": "shop",
+          "labels": []
+        }
+      ]
+    }
+  ],
+  "addPlaces": [
+    {
+      "id": "2dc20f57-5fa1-5042-829f-4b4d95773f5b",
+      "name": "Mashenka Машенька ресторан",
+      "city": "moscow",
+      "category": "food",
+      "address": "Варварка, 14, Москва"
+    },
+    {
+      "id": "bfb05535-79dc-5438-856d-fce4b748dab7",
+      "name": "IMA ресторан",
+      "city": "moscow",
+      "category": "food",
+      "address": "Варварка, 14, Москва"
+    },
+    {
+      "id": "3feeaa18-a6e7-568b-8758-721947b753d4",
+      "name": "Magritte ресторан",
+      "city": "moscow",
+      "category": "food",
+      "address": "Варварка, 14, Москва"
+    },
+    {
+      "id": "8d35ebc4-9826-5b77-8b00-7aae7777a655",
+      "name": "Motto Azabu",
+      "city": "moscow",
+      "category": "food",
+      "address": "Театральный проезд, 2, Москва"
+    },
+    {
+      "id": "3c6f12a3-2df2-5ebf-8bde-cb4174f4997d",
+      "name": "Savras",
+      "city": "moscow",
+      "category": "food",
+      "address": "Большая Дмитровка, 9с1, Москва"
+    },
+    {
+      "id": "1ca3fe3a-e0cf-535d-8a8f-f80ce5f0d230",
+      "name": "Bus Hand Roll Bar",
+      "city": "moscow",
+      "category": "food",
+      "address": "Патриаршие пруды, Москва"
+    },
+    {
+      "id": "0466468e-2c92-54c8-81bf-a0f546e415db",
+      "name": "Nuance Нюанс ресторан",
+      "city": "moscow",
+      "category": "food",
+      "address": "Столешников переулок, 11, Москва"
+    },
+    {
+      "id": "bbaa1aaf-3903-509a-8f06-1e697d00b6e6",
+      "name": "Telets-Tunets Телец-Тунец",
+      "city": "moscow",
+      "category": "food",
+      "address": "Поварская, 8/1к1, Москва"
+    },
+    {
+      "id": "5c0c67ad-d5d6-5378-8742-739964628bf9",
+      "name": "Rubel Рубель ресторан ГУМ",
+      "city": "moscow",
+      "category": "food",
+      "address": "Красная площадь, 3, Москва"
+    },
+    {
+      "id": "2ea7801f-4308-53ba-8e04-6d1635c3b29e",
+      "name": "Atlantica ресторан",
+      "city": "moscow",
+      "category": "food",
+      "address": "проспект Вернадского, 80, Москва"
+    },
+    {
+      "id": "a5f4bf43-57c5-57f9-8e06-edcb0d6f5738",
+      "name": "Loro ресторан",
+      "city": "moscow",
+      "category": "food",
+      "address": "Колокольников переулок, 2, Москва"
+    },
+    {
+      "id": "45003271-5db2-5818-8cb4-8b7abba07cb7",
+      "name": "Joli",
+      "city": "moscow",
+      "category": "food",
+      "address": "2-я Звенигородская, 12с21, Москва"
+    },
+    {
+      "id": "459d28c0-0754-5df0-8e0f-3ca200650d26",
+      "name": "Ömankö Döm",
+      "city": "moscow",
+      "category": "food",
+      "address": "Покровский бульвар, 16-18с4, Москва"
+    },
+    {
+      "id": "1b6ff8aa-1814-5e4f-8cb6-346466081ff3",
+      "name": "Debut Дебют винное бистро",
+      "city": "moscow",
+      "category": "food",
+      "address": "Столешников переулок, 11, Москва"
+    },
+    {
+      "id": "8fe3eeda-4eb5-557d-80b7-d8fdee654c4e",
+      "name": "Jep ресторан",
+      "city": "moscow",
+      "category": "food",
+      "address": "Пречистенская набережная, 43, Москва"
+    },
+    {
+      "id": "cb77cde1-8213-5226-8ba5-70f8ca8c4f17",
+      "name": "Senti Menti",
+      "city": "moscow",
+      "category": "food",
+      "address": "Льва Толстого, 18Б, Москва"
+    },
+    {
+      "id": "e27319b1-3be8-5d80-877b-8d75c3dc3efe",
+      "name": "Monomakh ресторан",
+      "city": "moscow",
+      "category": "food",
+      "address": "Пресненская набережная, 12, Москва"
+    },
+    {
+      "id": "e5144b8e-32eb-5361-8070-053855ebca75",
+      "name": "Äkta Экта ресторан",
+      "city": "moscow",
+      "category": "food",
+      "address": "Чистопрудный бульвар, 21, Москва"
+    },
+    {
+      "id": "ca255d57-5065-5458-8bf6-5dfd04c8454d",
+      "name": "Peshka Пешка шахматный клуб бистро",
+      "city": "moscow",
+      "category": "food",
+      "address": "Рождественский бульвар, 10/7с1, Москва"
+    },
+    {
+      "id": "801031e1-9ce6-55f1-8796-371e0f2fe802",
+      "name": "Fab.33 бистро",
+      "city": "moscow",
+      "category": "food",
+      "address": "Большой Сухаревский переулок, 2/24, Москва"
+    },
+    {
+      "id": "731dbb84-add0-54b1-8eea-375bf83efd43",
+      "name": "Rusty Rat & Pizza",
+      "city": "moscow",
+      "category": "food",
+      "address": "Большой Черкасский переулок, 13с4, Москва"
+    },
+    {
+      "id": "059b332e-f843-5b5e-887d-3307dffd9371",
+      "name": "Substance Kebab",
+      "city": "moscow",
+      "category": "food",
+      "address": "Рождественский бульвар, 5/7с1, Москва"
+    },
+    {
+      "id": "8d910ec7-f549-5dd8-8bdd-0ce4edd85e83",
+      "name": "Lovin бургерная",
+      "city": "moscow",
+      "category": "food",
+      "address": "Кривоколенный переулок, 3, Москва"
+    },
+    {
+      "id": "e15f6ea4-ca92-51ea-8250-efdbf87dfe92",
+      "name": "Tverskoy. Dom Vkusa Тверской Дом вкуса",
+      "city": "moscow",
+      "category": "food",
+      "address": "Тверской бульвар, 27с6, Москва"
+    },
+    {
+      "id": "988fd3ef-0ca3-5ca1-894b-fb585b7977ca",
+      "name": "Finch кафе",
+      "city": "moscow",
+      "category": "food",
+      "address": "Крылатская улица, 2с31, Москва"
+    },
+    {
+      "id": "66a164d9-5a65-5f4d-819d-a4307e1e698c",
+      "name": "Chtivo Dom Чтиво Дом",
+      "city": "moscow",
+      "category": "food",
+      "address": "Зубовский бульвар, 2с7, Москва"
+    },
+    {
+      "id": "eefbc58e-c1d8-5284-8e09-b1fdb4b9d924",
+      "name": "DNA пекарня",
+      "city": "moscow",
+      "category": "food",
+      "address": "Спиридоньевский переулок, 24/1, Москва"
+    },
+    {
+      "id": "920ba1bb-d69f-5b0b-8b3c-d54f8bb8ff45",
+      "name": "La Poste пекарня",
+      "city": "moscow",
+      "category": "food",
+      "address": "Остоженка, 27к3, Москва"
+    },
+    {
+      "id": "0b50fb19-3ca3-5d8b-848c-d15d43a633ba",
+      "name": "Meltisss",
+      "city": "moscow",
+      "category": "food",
+      "address": "Большая Бронная, 25с3, Москва"
+    },
+    {
+      "id": "1b6e15dd-0684-57c8-821e-8adbf4d62d4e",
+      "name": "Niki Piano Bar",
+      "city": "moscow",
+      "category": "drinks",
+      "address": "Большая Никитская, 22/2, Москва"
+    },
+    {
+      "id": "2f9e17c1-a3f1-5c6e-8018-6e74c9a86c22",
+      "name": "Shosha Шоша бар",
+      "city": "moscow",
+      "category": "drinks",
+      "address": "Красная Пресня, 46с1, Москва"
+    },
+    {
+      "id": "5b0d5ae0-c670-553d-8623-832a4591b9d0",
+      "name": "That Place кофейня",
+      "city": "moscow",
+      "category": "food",
+      "address": "Подсосенский переулок, 8с2, Москва"
+    },
+    {
+      "id": "9ebe28e3-a534-5e15-8e41-494fb185c0ee",
+      "name": "Vigor Maker кофейня",
+      "city": "moscow",
+      "category": "food",
+      "address": "Ленинградский проспект, 70, Москва"
+    },
+    {
+      "id": "457f2f05-ac83-541d-87ff-aefc0e61cf46",
+      "name": "YCP",
+      "city": "moscow",
+      "category": "food",
+      "address": "Мясницкая улица, Москва"
+    },
+    {
+      "id": "c63f7ffd-a5a1-5428-81a3-fb0263ff1053",
+      "name": "Rockets Concept Store",
+      "city": "moscow",
+      "category": "food",
+      "address": "Садовническая улица, Москва"
+    },
+    {
+      "id": "001135ae-e3a2-51c0-8bd9-bfd3549bb3a1",
+      "name": "Salut Салют велокафе",
+      "city": "moscow",
+      "category": "food",
+      "address": "Страстной бульвар, Москва"
+    }
+  ]
+}

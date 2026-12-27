@@ -1,0 +1,1622 @@
+{
+  "version": 1,
+  "description": "75 Moscow places",
+  "approvedBy": "Nikolai, 2026-12-27 10:34 UTC, 'да' in Favs thread 'Добавить московские места в каталог'",
+  "mode": "publish",
+  "addCities": [
+    {
+      "id": "moscow",
+      "name": "Moscow",
+      "center": {
+        "latitude": 55.7558,
+        "longitude": 37.6176
+      },
+      "categories": [
+        {
+          "name": "food",
+          "labels": []
+        },
+        {
+          "name": "drinks",
+          "labels": []
+        },
+        {
+          "name": "stay",
+          "labels": []
+        },
+        {
+          "name": "culture",
+          "labels": []
+        },
+        {
+          "name": "shop",
+          "labels": []
+        }
+      ]
+    }
+  ],
+  "addPlaces": [
+    {
+      "id": "312fec92-d3f7-5c7a-8fc7-fb9bb6b77f8e",
+      "name": "Double B Coffee & Tea",
+      "city": "moscow",
+      "category": "food",
+      "kind": "coffee_shop",
+      "labels": [],
+      "address": "Milyutinskiy Pereulok, 3, Moskva, Russia, 101000",
+      "coordinates": {
+        "latitude": 55.761413,
+        "longitude": 37.6315398
+      },
+      "website": "https://www.double-b.ru/",
+      "telegram": "https://t.me/doublebcoffeetea",
+      "googlePlaceId": "ChIJvYYd6F1KtUYRmiOTS2EJQhA",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Double%20B%20Coffee%20%26%20Tea&query_place_id=ChIJvYYd6F1KtUYRmiOTS2EJQhA",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "d313f1e5-7751-50bb-828a-d61f0a97fc61",
+      "name": "Kooperativ Cherny",
+      "city": "moscow",
+      "category": "food",
+      "kind": "coffee_shop",
+      "labels": [],
+      "address": "Lyalin Pereulok, 5 стр 1, Moskva, Russia, 105062",
+      "coordinates": {
+        "latitude": 55.7599485,
+        "longitude": 37.651916
+      },
+      "website": "https://chernyi.coffee/",
+      "googlePlaceId": "ChIJ25htvYpKtUYRAGYWtaJvYlA",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Kooperativ%20Cherny&query_place_id=ChIJ25htvYpKtUYRAGYWtaJvYlA",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "24dac559-1ee4-5c59-898a-da829485b2cd",
+      "name": "Skuratov Coffee",
+      "city": "moscow",
+      "category": "food",
+      "kind": "coffee_shop",
+      "labels": [],
+      "address": "Kalashnyy Pereulok, 5, Moskva, Russia, 119019",
+      "coordinates": {
+        "latitude": 55.7549013,
+        "longitude": 37.601514099999996
+      },
+      "website": "https://skuratovcoffee.ru/",
+      "telegram": "https://t.me/skuratov_coffee",
+      "googlePlaceId": "ChIJAcsohU5KtUYRvcT5O1l4ImA",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Skuratov%20Coffee&query_place_id=ChIJAcsohU5KtUYRvcT5O1l4ImA",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "4338516c-5d13-5679-8e39-4d91047cc013",
+      "name": "Kafema",
+      "city": "moscow",
+      "category": "food",
+      "kind": "coffee_shop",
+      "labels": [],
+      "address": "4-Ya Tverskaya-Yamskaya Ulitsa, 9, Moskva, Russia, 125047",
+      "coordinates": {
+        "latitude": 55.772082,
+        "longitude": 37.5973551
+      },
+      "googlePlaceId": "ChIJ0W9PzT1KtUYR5vzZOCGe638",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Kafema&query_place_id=ChIJ0W9PzT1KtUYR5vzZOCGe638",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "aed0df2c-5694-589a-8263-981c44343521",
+      "name": "Surf Coffee",
+      "city": "moscow",
+      "category": "food",
+      "kind": "coffee_shop",
+      "labels": [],
+      "address": "Ulitsa Okhotnyy Ryad, 2, Moskva, Russia, 109012",
+      "coordinates": {
+        "latitude": 55.7569531,
+        "longitude": 37.6175953
+      },
+      "website": "https://www.surfcoffee.ru/",
+      "googlePlaceId": "ChIJ1zCWLp9LtUYRCyN3fvKBw6Y",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Surf%20Coffee&query_place_id=ChIJ1zCWLp9LtUYRCyN3fvKBw6Y",
+      "sources": [
+        "own pick",
+        "OpenStreetMap",
+        "Yandex Maps"
+      ]
+    },
+    {
+      "id": "883359dc-9538-57fc-8b91-6789f249a204",
+      "name": "Pravda Coffee",
+      "city": "moscow",
+      "category": "food",
+      "kind": "coffee_shop",
+      "labels": [],
+      "address": "Nikolskaya St, 11-13с3, Moskva, Russia, 109012",
+      "coordinates": {
+        "latitude": 55.756831,
+        "longitude": 37.621696
+      },
+      "website": "https://pravdacoffee.ru/",
+      "telegram": "https://t.me/pravdacoffee10",
+      "googlePlaceId": "ChIJt1FmoDtJtUYRzSHi3rBRils",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Pravda%20Coffee&query_place_id=ChIJt1FmoDtJtUYRzSHi3rBRils",
+      "sources": [
+        "own pick",
+        "OpenStreetMap",
+        "Yandex Maps"
+      ]
+    },
+    {
+      "id": "9884ce21-8859-5f27-8486-51a068d60f5c",
+      "name": "Coffeemania",
+      "city": "moscow",
+      "category": "food",
+      "kind": "coffee_shop",
+      "labels": [],
+      "address": "Bol'shaya Nikitskaya Ulitsa, 13, Moskva, Russia, 125009",
+      "coordinates": {
+        "latitude": 55.756386,
+        "longitude": 37.604942
+      },
+      "website": "https://coffeemania.ru/",
+      "instagram": "https://www.instagram.com/coffeemania.ru/",
+      "telegram": "https://t.me/coffeemaniaru",
+      "googlePlaceId": "ChIJOZWrTUhKtUYRXmlln8m_oRQ",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Coffeemania&query_place_id=ChIJOZWrTUhKtUYRXmlln8m_oRQ",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "bf8cd427-5d77-553a-826c-25b0957d019c",
+      "name": "Chaynaya Vysota",
+      "city": "moscow",
+      "category": "food",
+      "kind": "coffee_shop",
+      "labels": [],
+      "address": "Tverskaya St, 6 строение 1, Moskva, Russia, 125009",
+      "coordinates": {
+        "latitude": 55.760326,
+        "longitude": 37.61128780000001
+      },
+      "website": "https://cha108.ru/",
+      "telegram": "https://t.me/cha108",
+      "googlePlaceId": "ChIJJUOGS0RKtUYRGlcgcNn3BCM",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Chaynaya%20Vysota&query_place_id=ChIJJUOGS0RKtUYRGlcgcNn3BCM",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "e2e7e1b5-40b8-5f89-8907-5c385e1cda0b",
+      "name": "Twins Garden",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "labels": [],
+      "address": "Strastnoy Blvd, 8А, Moskva, Russia, 125009",
+      "coordinates": {
+        "latitude": 55.7661976,
+        "longitude": 37.6105567
+      },
+      "googlePlaceId": "ChIJhyk3SEhKtUYRhkdfyI7yKG8",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Twins%20Garden&query_place_id=ChIJhyk3SEhKtUYRhkdfyI7yKG8",
+      "sources": [
+        "own pick",
+        "OpenStreetMap",
+        "Yandex Maps"
+      ],
+      "badges": [
+        {
+          "source": "michelin",
+          "value": "2 stars",
+          "year": 2022,
+          "via": "own"
+        }
+      ]
+    },
+    {
+      "id": "b016f93e-a7ae-5fa0-84ce-7132512cf1d6",
+      "name": "Artest",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "labels": [],
+      "address": "Trubnikovskiy Pereulok, 15 строение 2, Moskva, Russia, 121069",
+      "coordinates": {
+        "latitude": 55.754430799999994,
+        "longitude": 37.5864459
+      },
+      "googlePlaceId": "ChIJD2AfAilLtUYR7gWzJ6S9nhM",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Artest&query_place_id=ChIJD2AfAilLtUYR7gWzJ6S9nhM",
+      "sources": [
+        "own pick"
+      ],
+      "badges": [
+        {
+          "source": "michelin",
+          "value": "2 stars",
+          "year": 2022,
+          "via": "own"
+        }
+      ]
+    },
+    {
+      "id": "b48ae746-e1e2-5863-80b5-1056a16d8802",
+      "name": "Beluga",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "labels": [],
+      "address": "Mokhovaya St, 15/1, стр. 1, Moskva, Russia, 125009",
+      "coordinates": {
+        "latitude": 55.7565202,
+        "longitude": 37.6139581
+      },
+      "googlePlaceId": "ChIJJXXJr1pKtUYR0QmxHQ70YqY",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Beluga&query_place_id=ChIJJXXJr1pKtUYR0QmxHQ70YqY",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ],
+      "badges": [
+        {
+          "source": "michelin",
+          "value": "1 star",
+          "year": 2022,
+          "via": "own"
+        }
+      ]
+    },
+    {
+      "id": "272b53df-20a5-514d-8fae-df34a2205e97",
+      "name": "Grand Cru",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "labels": [],
+      "address": "Malaya Bronnaya St, 22 с2, 1 Etazh, Moskva, Russia, 123104",
+      "coordinates": {
+        "latitude": 55.762877599999996,
+        "longitude": 37.594969899999995
+      },
+      "website": "https://grandcru.ru/",
+      "instagram": "https://www.instagram.com/grandcru_restaurant/",
+      "googlePlaceId": "ChIJ26Kw-TdKtUYRn6xh7-sGi5Y",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Grand%20Cru&query_place_id=ChIJ26Kw-TdKtUYRn6xh7-sGi5Y",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ],
+      "badges": [
+        {
+          "source": "michelin",
+          "value": "1 star",
+          "year": 2022,
+          "via": "own"
+        }
+      ]
+    },
+    {
+      "id": "12c71802-5a67-5367-853c-210486f96442",
+      "name": "Savva",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "labels": [],
+      "address": "Teatral'nyy Proyezd, д.2, Moskva, Russia, 109012",
+      "coordinates": {
+        "latitude": 55.7586479,
+        "longitude": 37.6208767
+      },
+      "website": "https://savvarest.ru/",
+      "instagram": "https://www.instagram.com/savva.restaurant/",
+      "telegram": "https://t.me/savvarestaurant",
+      "googlePlaceId": "ChIJSfnrCltKtUYRcAlz6yqSYv8",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Savva&query_place_id=ChIJSfnrCltKtUYRcAlz6yqSYv8",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ],
+      "badges": [
+        {
+          "source": "michelin",
+          "value": "1 star",
+          "year": 2022,
+          "via": "own"
+        }
+      ]
+    },
+    {
+      "id": "3bf8b6ae-be36-5127-8147-ef63df249da2",
+      "name": "Sakhalin",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "labels": [],
+      "address": "Smolenskaya Ulitsa, 8, Moskva, Russia, 121099",
+      "coordinates": {
+        "latitude": 55.746194599999995,
+        "longitude": 37.580165
+      },
+      "website": "https://sakhalin-moscow.ru/",
+      "telegram": "https://t.me/sakhalin_rest",
+      "googlePlaceId": "ChIJM2z9uZ1LtUYReyiU6NV929w",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Sakhalin&query_place_id=ChIJM2z9uZ1LtUYReyiU6NV929w",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ],
+      "badges": [
+        {
+          "source": "michelin",
+          "value": "1 star",
+          "year": 2022,
+          "via": "own"
+        }
+      ]
+    },
+    {
+      "id": "30b35a76-81ec-56e4-81c6-3feb8cc51ddb",
+      "name": "Selfie",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "labels": [],
+      "address": "Novinskiy Bul'var, 31, Tts Novinskiy Passazh, Moskva, Russia, 123242",
+      "coordinates": {
+        "latitude": 55.757902699999995,
+        "longitude": 37.5831198
+      },
+      "website": "https://selfiemoscow.ru/",
+      "googlePlaceId": "ChIJs3luqjVKtUYRk4_RNf3NS0g",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Selfie&query_place_id=ChIJs3luqjVKtUYRk4_RNf3NS0g",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ],
+      "badges": [
+        {
+          "source": "michelin",
+          "value": "1 star",
+          "year": 2022,
+          "via": "own"
+        }
+      ]
+    },
+    {
+      "id": "37c4ed1b-cc1b-598c-8bd2-e153e494ce39",
+      "name": "White Rabbit",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "labels": [],
+      "address": "Smolenskaya Square, 3, Moskva, Russia, 121099",
+      "coordinates": {
+        "latitude": 55.747439,
+        "longitude": 37.581393999999996
+      },
+      "website": "http://www.whiterabbitmoscow.com/",
+      "googlePlaceId": "ChIJDdZnvLZLtUYRBIZ3iG6k_Y0",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=White%20Rabbit&query_place_id=ChIJDdZnvLZLtUYRBIZ3iG6k_Y0",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ],
+      "badges": [
+        {
+          "source": "michelin",
+          "value": "1 star",
+          "year": 2022,
+          "via": "own"
+        }
+      ]
+    },
+    {
+      "id": "e26c6742-d767-5ee6-8f34-1e58772bbc60",
+      "name": "Severyane",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "labels": [],
+      "address": "Bol'shaya Nikitskaya Ulitsa, 12 стр 1, Moskva, Russia, 125009",
+      "coordinates": {
+        "latitude": 55.7565173,
+        "longitude": 37.6063482
+      },
+      "website": "https://severyane.moscow/",
+      "instagram": "https://www.instagram.com/severyane.moscow/",
+      "telegram": "https://t.me/Severyanerest",
+      "googlePlaceId": "ChIJv-9wr09KtUYR2k_XnRM03Gg",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Severyane&query_place_id=ChIJv-9wr09KtUYR2k_XnRM03Gg",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "2bad0b73-2ba4-5e5f-8d79-68128265537e",
+      "name": "Ugolek",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "labels": [],
+      "address": "Bol'shaya Nikitskaya Ulitsa, 12, Moskva, Russia, 125009",
+      "coordinates": {
+        "latitude": 55.756476799999994,
+        "longitude": 37.6066734
+      },
+      "website": "https://www.facebook.com/Ugolek.Moscow/",
+      "googlePlaceId": "ChIJm0wpr09KtUYRs0OMCA4eNGw",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Ugolek&query_place_id=ChIJm0wpr09KtUYRs0OMCA4eNGw",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "b73562e8-fa8c-54f7-89fe-1bc7b8288ae2",
+      "name": "Bjorn",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "labels": [],
+      "address": "Ulitsa Pyatnitskaya, 3/4 ст1, 1 этаж, Moskva, Russia, 115035",
+      "coordinates": {
+        "latitude": 55.745506600000006,
+        "longitude": 37.6270068
+      },
+      "website": "https://bjorn.rest/",
+      "telegram": "https://t.me/BjornRestaurant",
+      "googlePlaceId": "ChIJabccKvlKtUYR1RlzHZbNPjI",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Bjorn&query_place_id=ChIJabccKvlKtUYR1RlzHZbNPjI",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "0589b4de-06e7-5e27-8a87-2b11c3e4daf6",
+      "name": "Dizengof99",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "labels": [],
+      "address": "Pokrovsky Blvd, 8 строение 1, Moskva, Russia, 109028",
+      "coordinates": {
+        "latitude": 55.7572056,
+        "longitude": 37.6467417
+      },
+      "website": "https://www.dizengof99.com/",
+      "googlePlaceId": "ChIJa-AY1PRKtUYRHjcJHLsAOAM",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Dizengof99&query_place_id=ChIJa-AY1PRKtUYRHjcJHLsAOAM",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "8a3f0e35-9a27-5f36-8845-8c3e14088e23",
+      "name": "Saperavi Café",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "labels": [],
+      "address": "Pokrovka St, д. 5, стр. 5, Moskva, Russia, 101000",
+      "coordinates": {
+        "latitude": 55.7588204,
+        "longitude": 37.640871499999996
+      },
+      "website": "https://www.saperavicafe.com/",
+      "telegram": "https://t.me/saperavicafe",
+      "googlePlaceId": "ChIJ0XCK8F9KtUYRhU_UVIq1pq8",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Saperavi%20Caf%C3%A9&query_place_id=ChIJ0XCK8F9KtUYRhU_UVIq1pq8",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "190acee8-8d54-51cf-84a9-0b6b30aac655",
+      "name": "Lavka Lavka",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "labels": [],
+      "address": "Petrovka Ulitsa, 21, Moskva, Russia, 127051",
+      "coordinates": {
+        "latitude": 55.7655579,
+        "longitude": 37.615835
+      },
+      "googlePlaceId": "ChIJEUKyLEJKtUYR2EzglypvATY",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Lavka%20Lavka&query_place_id=ChIJEUKyLEJKtUYR2EzglypvATY",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "85524360-4dc4-5cf1-8a36-1bb3914697c0",
+      "name": "Dr. Zhivago",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "labels": [],
+      "address": "Mokhovaya St, 15с1, Moskva, Russia, 125009",
+      "coordinates": {
+        "latitude": 55.756843499999995,
+        "longitude": 37.6141223
+      },
+      "website": "https://www.drzhivago.ru/",
+      "instagram": "https://www.instagram.com/grandcafezhivago/",
+      "telegram": "https://t.me/grandcafezhivago",
+      "googlePlaceId": "ChIJJXXJr1pKtUYR3KROfZSs7-E",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Dr.%20Zhivago&query_place_id=ChIJJXXJr1pKtUYR3KROfZSs7-E",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "ffc89c24-91ea-5930-8f23-a279e757dfe9",
+      "name": "Café Pushkin",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "labels": [],
+      "address": "Tverskoy Blvd, 26А, Moskva, Russia, 125009",
+      "coordinates": {
+        "latitude": 55.763739199999996,
+        "longitude": 37.6049078
+      },
+      "website": "https://cafe-pushkin.ru/",
+      "telegram": "https://t.me/cafepushkin_official",
+      "googlePlaceId": "ChIJV9zPi_xLtUYR_N-oIGSHxJ8",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Pushkin&query_place_id=ChIJV9zPi_xLtUYR_N-oIGSHxJ8",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "221f21ac-28ba-5225-8198-e10ef2f2fba9",
+      "name": "Matryoshka",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "labels": [],
+      "address": "Kutuzovsky Ave, 2/1с6, 2/1, стр.6, Moskva, Russia, 121248",
+      "coordinates": {
+        "latitude": 55.752337,
+        "longitude": 37.5673005
+      },
+      "website": "https://matrioshka.su/",
+      "telegram": "https://t.me/matreshka_restaurant",
+      "googlePlaceId": "ChIJ__-vTslLtUYRqB3WRb22ku4",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Matryoshka&query_place_id=ChIJ__-vTslLtUYRqB3WRb22ku4",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "69e34118-a34d-55a9-8b13-17e6625b3620",
+      "name": "Erwin. RekaMoreOkean",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "labels": [],
+      "address": "Kutuzovsky Ave, 2/1, стр. 6, 2/1, стр. 6, Moskva, Russia, 121248",
+      "coordinates": {
+        "latitude": 55.7521286,
+        "longitude": 37.568633999999996
+      },
+      "googlePlaceId": "ChIJ4fWeLslLtUYRoV9E7OrXJJY",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Erwin.%20RekaMoreOkean&query_place_id=ChIJ4fWeLslLtUYRoV9E7OrXJJY",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "d4a23db8-82a7-576e-87d9-a6fa6bcfe096",
+      "name": "Mendeleev Bar",
+      "city": "moscow",
+      "category": "drinks",
+      "kind": "cocktail_bar",
+      "labels": [],
+      "address": "Petrovka Ulitsa, 20/1, Moskva, Russia, 127051",
+      "coordinates": {
+        "latitude": 55.7642463,
+        "longitude": 37.6176896
+      },
+      "googlePlaceId": "ChIJByu_yuxPtUYRwPg-gkgBUQs",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Mendeleev%20Bar&query_place_id=ChIJByu_yuxPtUYRwPg-gkgBUQs",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "c48d17a3-2c77-595b-86bd-23ab07f9eb8c",
+      "name": "Chainaya",
+      "city": "moscow",
+      "category": "drinks",
+      "kind": "cocktail_bar",
+      "labels": [],
+      "address": "1-Ya Tverskaya-Yamskaya Ulitsa, 29, Moskva, Russia, 125047",
+      "coordinates": {
+        "latitude": 55.7760124,
+        "longitude": 37.5852813
+      },
+      "googlePlaceId": "ChIJn3Q1GSNKtUYRW11Xj5ZHJ4Q",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Chainaya&query_place_id=ChIJn3Q1GSNKtUYRW11Xj5ZHJ4Q",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "42ec5075-f869-5eec-8f29-6d3535634283",
+      "name": "Noor Bar",
+      "city": "moscow",
+      "category": "drinks",
+      "kind": "cocktail_bar",
+      "labels": [],
+      "address": "Tverskaya St, 23/1, Moskva, Russia, 103050",
+      "coordinates": {
+        "latitude": 55.7670579,
+        "longitude": 37.6007666
+      },
+      "website": "https://www.noorbar.com/",
+      "telegram": "https://t.me/noorbarlive",
+      "googlePlaceId": "ChIJ4d8EtzhKtUYRa7KrhEMStQ8",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Noor%20Bar&query_place_id=ChIJ4d8EtzhKtUYRa7KrhEMStQ8",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "8aae83de-b1d1-5e9a-8aa3-30aed6a4d710",
+      "name": "Insider Bar",
+      "city": "moscow",
+      "category": "drinks",
+      "kind": "cocktail_bar",
+      "labels": [],
+      "address": "Ulitsa Sretenka, 22/1, стр. 1, Moskva, Russia, 107078",
+      "coordinates": {
+        "latitude": 55.7695132,
+        "longitude": 37.6324852
+      },
+      "website": "http://insiderbar.ru/",
+      "googlePlaceId": "ChIJDa09WHtKtUYRovZDt_7u2yM",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Insider%20Bar&query_place_id=ChIJDa09WHtKtUYRovZDt_7u2yM",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "cdcf5ecd-aa23-5397-8bd4-d529c672f915",
+      "name": "Delicatessen",
+      "city": "moscow",
+      "category": "drinks",
+      "kind": "cocktail_bar",
+      "labels": [],
+      "address": "Sadovaya-Karetnaya Ulitsa, 20, стр. 2, Moskva, Russia, 127051",
+      "coordinates": {
+        "latitude": 55.7726432,
+        "longitude": 37.610934
+      },
+      "website": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FDelicatessenMoscow",
+      "googlePlaceId": "ChIJx54sFBVKtUYRObYIYTr5Vvg",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Delicatessen&query_place_id=ChIJx54sFBVKtUYRObYIYTr5Vvg",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "e36b748c-1511-59cd-8da1-171000ef570e",
+      "name": "Kitayskiy Lyotchik Jao Da",
+      "city": "moscow",
+      "category": "drinks",
+      "kind": "bar",
+      "labels": [],
+      "address": "Lubyanskiy Proyezd, 25с1, Moskva, Russia, 101000",
+      "coordinates": {
+        "latitude": 55.754914799999995,
+        "longitude": 37.634553
+      },
+      "website": "https://jao-da.ru/",
+      "telegram": "https://t.me/jao_da_official",
+      "googlePlaceId": "ChIJJRIIqFhKtUYRsb3cqgRopbM",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Kitayskiy%20Lyotchik%20Jao%20Da&query_place_id=ChIJJRIIqFhKtUYRsb3cqgRopbM",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "614fc965-5560-5f79-8539-e82080ccb735",
+      "name": "Rovesnik",
+      "city": "moscow",
+      "category": "drinks",
+      "kind": "bar",
+      "labels": [],
+      "address": "Malyy Gnezdnikovskiy Pereulok, 9с1, Moskva, Russia, 127055",
+      "coordinates": {
+        "latitude": 55.762411799999995,
+        "longitude": 37.6059109
+      },
+      "googlePlaceId": "ChIJXfeN1B5LtUYRfhW7hhEe6iA",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Rovesnik&query_place_id=ChIJXfeN1B5LtUYRfhW7hhEe6iA",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "ed387b85-c3a4-593d-8154-91793df8fb80",
+      "name": "Hotel Metropol",
+      "city": "moscow",
+      "category": "stay",
+      "kind": "hotel",
+      "labels": [],
+      "address": "Teatral'nyy Proyezd, 2, Moskva, Russia, 109012",
+      "coordinates": {
+        "latitude": 55.758323,
+        "longitude": 37.621583
+      },
+      "website": "http://metmos.ru/",
+      "googlePlaceId": "ChIJSfnrCltKtUYR1ZUj1Hj3tjE",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Hotel%20Metropol&query_place_id=ChIJSfnrCltKtUYR1ZUj1Hj3tjE",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "d07e9a3f-6894-5889-828b-aa87f32d9500",
+      "name": "Hotel National",
+      "city": "moscow",
+      "category": "stay",
+      "kind": "hotel",
+      "labels": [],
+      "address": "15/1 Mokhovaya Str. Bld. 1, Moskva, Russia, 125009",
+      "coordinates": {
+        "latitude": 55.756869699999996,
+        "longitude": 37.6144526
+      },
+      "website": "https://www.national.ru/",
+      "googlePlaceId": "ChIJlV8YrlpKtUYRNDA2QVDuudc",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Hotel%20National&query_place_id=ChIJlV8YrlpKtUYRNDA2QVDuudc",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "c3285d78-60aa-5ca5-82f3-4757fab3e6f8",
+      "name": "Ararat Park Hyatt",
+      "city": "moscow",
+      "category": "stay",
+      "kind": "hotel",
+      "labels": [],
+      "address": "Neglinnaya St, 4, Moskva, Russia, 109012",
+      "coordinates": {
+        "latitude": 55.759897099999996,
+        "longitude": 37.6216504
+      },
+      "website": "https://araratparkhotel.ru/en/hotel/",
+      "telegram": "https://t.me/AraratParkHyattMoscow",
+      "googlePlaceId": "ChIJWR4XYFtKtUYRSWgFyDWYfJE",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Ararat%20Park%20Hyatt&query_place_id=ChIJWR4XYFtKtUYRSWgFyDWYfJE",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "6365d0c5-3903-5134-8007-2c56f14a0978",
+      "name": "KM20",
+      "city": "moscow",
+      "category": "shop",
+      "kind": "concept_store",
+      "labels": [],
+      "address": "Pereulok Stoleshnikov, 2, стр. 1, Moskva, Russia, 125009",
+      "coordinates": {
+        "latitude": 55.761992199999995,
+        "longitude": 37.611924099999996
+      },
+      "website": "https://kuznetskymost20.ru/",
+      "googlePlaceId": "ChIJzT5y3lxKtUYRFFIWZIOTNFY",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=KM20&query_place_id=ChIJzT5y3lxKtUYRFFIWZIOTNFY",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "7c1ccebe-634d-576d-8796-0235f034cf05",
+      "name": "Leform",
+      "city": "moscow",
+      "category": "shop",
+      "kind": "concept_store",
+      "labels": [],
+      "address": "Dmitrovskiy Pereulok, 7, Moskva, Russia, 125009",
+      "coordinates": {
+        "latitude": 55.7623274,
+        "longitude": 37.6161469
+      },
+      "website": "https://leform.ru",
+      "googlePlaceId": "ChIJ_4wAvUtKtUYR9W-_m6OSeyE",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Leform&query_place_id=ChIJ_4wAvUtKtUYR9W-_m6OSeyE",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "ac766f3c-8243-549b-838c-bd1edf7ba11f",
+      "name": "Sanduny Baths",
+      "city": "moscow",
+      "category": "culture",
+      "kind": "bathhouse",
+      "labels": [],
+      "address": "Neglinnaya St, 14 стр. 3-7, Moskva, Russia, 107031",
+      "coordinates": {
+        "latitude": 55.764559999999996,
+        "longitude": 37.621157
+      },
+      "website": "https://msk.sanduny.ru/",
+      "telegram": "https://t.me/sanduny1808",
+      "googlePlaceId": "ChIJM12l40JKtUYRAk16cypQQMc",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Sanduny%20Baths&query_place_id=ChIJM12l40JKtUYRAk16cypQQMc",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "32e56d56-38d3-5f47-8f72-2f2b50b70e56",
+      "name": "Aptekarsky Ogorod",
+      "city": "moscow",
+      "category": "culture",
+      "kind": "garden",
+      "labels": [],
+      "address": "Prospekt Mira, 26, строение 1, Moskva, Russia, 129090",
+      "coordinates": {
+        "latitude": 55.7782639,
+        "longitude": 37.634825
+      },
+      "website": "https://www.hortus.ru/",
+      "googlePlaceId": "ChIJKVjUIHJKtUYRRiYkdLfmOTM",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Aptekarsky%20Ogorod&query_place_id=ChIJKVjUIHJKtUYRRiYkdLfmOTM",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "48108ec3-a011-52ab-8f0d-344342bd498b",
+      "name": "Hermitage Garden",
+      "city": "moscow",
+      "category": "culture",
+      "kind": "garden",
+      "labels": [],
+      "address": "Ulitsa Karetnyy Ryad, 3, Moskva, Russia, 127006",
+      "coordinates": {
+        "latitude": 55.770815299999995,
+        "longitude": 37.609507799999996
+      },
+      "website": "https://www.mosgorsad.ru/",
+      "googlePlaceId": "ChIJkz1i_j9KtUYRhVgN45-67z8",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Hermitage%20Garden&query_place_id=ChIJkz1i_j9KtUYRhVgN45-67z8",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "17501746-a739-5fa2-8059-8f83b7eb98b8",
+      "name": "Zaryadye Park",
+      "city": "moscow",
+      "category": "culture",
+      "kind": "park",
+      "labels": [],
+      "address": "улица Варварка домовладение 6, строение 1, Moskva, Russia, 109012",
+      "coordinates": {
+        "latitude": 55.7514578,
+        "longitude": 37.6287988
+      },
+      "website": "https://www.zaryadyepark.ru/",
+      "googlePlaceId": "ChIJIa7uAFhKtUYRRWeoyNDZL6U",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Zaryadye%20Park&query_place_id=ChIJIa7uAFhKtUYRRWeoyNDZL6U",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "f7e82903-4631-5ae3-8026-f2871bdf70b3",
+      "name": "GES-2",
+      "city": "moscow",
+      "category": "culture",
+      "kind": "museum",
+      "labels": [],
+      "address": "Болотная набережная, вл. 15, корп. 1, Bolotnaya Naberezhnaya, 15 строение 9, 2,4, Moskva, Russia, 119072",
+      "coordinates": {
+        "latitude": 55.7425456,
+        "longitude": 37.6129491
+      },
+      "website": "https://ges-2.org/",
+      "telegram": "https://t.me/vacges2",
+      "googlePlaceId": "ChIJ0Wr7ajhLtUYRJnto4_I8-sE",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=GES-2&query_place_id=ChIJ0Wr7ajhLtUYRJnto4_I8-sE",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "4ab6c5d2-9a68-5c38-8386-92399ebcd3c4",
+      "name": "Moscow Museum of Modern Art",
+      "city": "moscow",
+      "category": "culture",
+      "kind": "museum",
+      "labels": [],
+      "address": "Petrovka Ulitsa, 25, Moskva, Russia, 125009",
+      "coordinates": {
+        "latitude": 55.767213899999994,
+        "longitude": 37.61393100000001
+      },
+      "website": "https://mmoma.ru/",
+      "telegram": "https://t.me/mmoma",
+      "googlePlaceId": "ChIJ5eldWMAn8UARbMTjyzbhSt4",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Moscow%20Museum%20of%20Modern%20Art&query_place_id=ChIJ5eldWMAn8UARbMTjyzbhSt4",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "7f7ad724-7a0d-5136-842d-1e4dc4f267f3",
+      "name": "New Tretyakov Gallery",
+      "city": "moscow",
+      "category": "culture",
+      "kind": "museum",
+      "labels": [],
+      "address": "Krymsky Val, 10, Moskva, Russia, 119049",
+      "coordinates": {
+        "latitude": 55.734660399999996,
+        "longitude": 37.6060114
+      },
+      "website": "https://www.tretyakovgallery.ru/for-visitors/museums/novaya-tretyakovka/",
+      "googlePlaceId": "ChIJl4N5hgdLtUYRfT4NoMWpVBQ",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=New%20Tretyakov%20Gallery&query_place_id=ChIJl4N5hgdLtUYRfT4NoMWpVBQ",
+      "sources": [
+        "own pick",
+        "OpenStreetMap"
+      ]
+    },
+    {
+      "id": "af79ea13-2ff3-5914-87a6-88b47af2d5e5",
+      "name": "Tretyakov Gallery",
+      "city": "moscow",
+      "category": "culture",
+      "kind": "museum",
+      "labels": [],
+      "address": "Lavrushinsky Ln, 10, Moskva, Russia, 119017",
+      "coordinates": {
+        "latitude": 55.741389000000005,
+        "longitude": 37.620863899999996
+      },
+      "website": "https://www.tretyakovgallery.ru/",
+      "instagram": "https://www.instagram.com/tretyakov_gallery/",
+      "googlePlaceId": "ChIJV4MHMv5KtUYRjwJ7motuDaU",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Tretyakov%20Gallery&query_place_id=ChIJV4MHMv5KtUYRjwJ7motuDaU",
+      "sources": [
+        "Wikidata",
+        "own pick"
+      ]
+    },
+    {
+      "id": "37b7d6c6-bc0f-52ac-8dce-10f5fb258140",
+      "name": "State Museum of Oriental Art",
+      "city": "moscow",
+      "category": "culture",
+      "kind": "museum",
+      "labels": [],
+      "address": "Nikitsky Blvd, 12А, Moskva, Russia, 119019",
+      "coordinates": {
+        "latitude": 55.7561111,
+        "longitude": 37.6
+      },
+      "website": "https://new.orientmuseum.ru/?lang=en",
+      "googlePlaceId": "ChIJSQZst05KtUYRxKecj726F2c",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=State%20Museum%20of%20Oriental%20Art&query_place_id=ChIJSQZst05KtUYRxKecj726F2c",
+      "sources": [
+        "Wikidata",
+        "own pick"
+      ]
+    },
+    {
+      "id": "02c05291-d867-56e9-8f94-cbf1b54da9ff",
+      "name": "State Historical Museum",
+      "city": "moscow",
+      "category": "culture",
+      "kind": "museum",
+      "labels": [],
+      "address": "Krasnaya ploshad, 1, Moskva, Russia, 109012",
+      "coordinates": {
+        "latitude": 55.755334,
+        "longitude": 37.6178473
+      },
+      "website": "https://shm.ru/",
+      "instagram": "https://www.instagram.com/state_historical_museum/",
+      "telegram": "https://t.me/state_historical_museum",
+      "googlePlaceId": "ChIJfRJDflpKtUYRl0UbgcrmUUk",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=State%20Historical%20Museum&query_place_id=ChIJfRJDflpKtUYRl0UbgcrmUUk",
+      "sources": [
+        "Wikidata",
+        "own pick"
+      ]
+    },
+    {
+      "id": "0879abbb-9ab8-5bd7-8fe2-7ea712f165eb",
+      "name": "Museum of Cosmonautics",
+      "city": "moscow",
+      "category": "culture",
+      "kind": "museum",
+      "labels": [],
+      "address": "Prospekt Mira, 111, Moskva, Russia, 129223",
+      "coordinates": {
+        "latitude": 55.8229932,
+        "longitude": 37.6398367
+      },
+      "website": "http://www.space-museum.ru/",
+      "googlePlaceId": "ChIJjRmla3E2tUYRSrj5im6bhKs",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Museum%20of%20Cosmonautics&query_place_id=ChIJjRmla3E2tUYRSrj5im6bhKs",
+      "sources": [
+        "Wikidata",
+        "own pick"
+      ]
+    },
+    {
+      "id": "69b0aeb3-5333-530f-84c0-cc8069941e02",
+      "name": "Melnikov House",
+      "city": "moscow",
+      "category": "culture",
+      "kind": "museum",
+      "labels": [],
+      "address": "Krivoarbatsky Ln, 10, Moskva, Russia, 119002",
+      "coordinates": {
+        "latitude": 55.748049599999995,
+        "longitude": 37.589464299999996
+      },
+      "website": "https://muar.ru/dom-melnikova",
+      "telegram": "https://t.me/archmuseum",
+      "googlePlaceId": "ChIJqeWlpLNLtUYRv6f-VxTdgzM",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Melnikov%20House&query_place_id=ChIJqeWlpLNLtUYRv6f-VxTdgzM",
+      "sources": [
+        "Wikidata",
+        "own pick"
+      ]
+    },
+    {
+      "id": "157d7e04-c088-5c85-89be-dbde4dfdbee0",
+      "name": "Jewish Museum and Tolerance Center",
+      "city": "moscow",
+      "category": "culture",
+      "kind": "museum",
+      "labels": [],
+      "address": "Ulitsa Obraztsova, 11, Moskva, Russia, 127055",
+      "coordinates": {
+        "latitude": 55.7892807,
+        "longitude": 37.6077125
+      },
+      "website": "https://www.jewish-museum.ru/",
+      "telegram": "https://t.me/jewishmuseum",
+      "googlePlaceId": "ChIJ_Q6wSgRKtUYRFUrjD6z_m5o",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Jewish%20Museum%20and%20Tolerance%20Center&query_place_id=ChIJ_Q6wSgRKtUYRFUrjD6z_m5o",
+      "sources": [
+        "Wikidata",
+        "own pick"
+      ]
+    },
+    {
+      "id": "2a78e957-abaf-54d0-8542-f4a97091eb86",
+      "name": "Garage Museum of Contemporary Art",
+      "city": "moscow",
+      "category": "culture",
+      "kind": "museum",
+      "labels": [],
+      "address": "Krymsky Val, 9, стр.32, Moskva, Russia, 119049",
+      "coordinates": {
+        "latitude": 55.727828200000005,
+        "longitude": 37.601609599999996
+      },
+      "website": "https://garagemca.org/en",
+      "telegram": "https://t.me/garagemca",
+      "googlePlaceId": "ChIJOQJfzQ5LtUYR7WVSCYSiZ14",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Garage%20Museum%20of%20Contemporary%20Art&query_place_id=ChIJOQJfzQ5LtUYR7WVSCYSiZ14",
+      "sources": [
+        "Wikidata",
+        "own pick"
+      ]
+    },
+    {
+      "id": "4cee0d73-caaa-5ad1-88f2-1494102a17b5",
+      "name": "Kremlin Armoury",
+      "city": "moscow",
+      "category": "culture",
+      "kind": "museum",
+      "labels": [],
+      "address": "Moscow, Russia, 103132",
+      "coordinates": {
+        "latitude": 55.7495732,
+        "longitude": 37.6134111
+      },
+      "website": "https://kreml.ru/en/main/kremlin/buildings/Orugeynaya_Palata",
+      "telegram": "https://t.me/kremlinmuseums",
+      "googlePlaceId": "ChIJOW1DflpKtUYRF8gLIoMaAiM",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Kremlin%20Armoury&query_place_id=ChIJOW1DflpKtUYRF8gLIoMaAiM",
+      "sources": [
+        "Wikidata",
+        "own pick"
+      ]
+    },
+    {
+      "id": "81c413b4-0e4c-5161-8ced-c0bda0f59853",
+      "name": "Multimedia Art Museum",
+      "city": "moscow",
+      "category": "culture",
+      "kind": "museum",
+      "labels": [],
+      "address": "Ulitsa Ostozhenka, 16, Moskva, Russia, 119034",
+      "coordinates": {
+        "latitude": 55.7415369,
+        "longitude": 37.598729899999995
+      },
+      "website": "https://mamm.art/",
+      "instagram": "https://www.instagram.com/mamm_mdf/",
+      "telegram": "https://t.me/multimediaartmuseum",
+      "googlePlaceId": "ChIJ3XeYpa5LtUYRmBx6VevD0LQ",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Multimedia%20Art%20Museum&query_place_id=ChIJ3XeYpa5LtUYRmBx6VevD0LQ",
+      "sources": [
+        "Wikidata",
+        "own pick"
+      ]
+    },
+    {
+      "id": "91c24723-f5ae-5a17-8b60-6afd2a62fac6",
+      "name": "Shchusev State Museum of Architecture",
+      "city": "moscow",
+      "category": "culture",
+      "kind": "museum",
+      "labels": [],
+      "address": "Vozdvizhenka St., 5/25, Moskva, Russia, 119019",
+      "coordinates": {
+        "latitude": 55.752520999999994,
+        "longitude": 37.6063573
+      },
+      "website": "https://muar.ru/new/en/",
+      "telegram": "https://t.me/archmuseum",
+      "googlePlaceId": "ChIJiS4N91FKtUYRH_t5cFtzhwU",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Shchusev%20State%20Museum%20of%20Architecture&query_place_id=ChIJiS4N91FKtUYRH_t5cFtzhwU",
+      "sources": [
+        "Wikidata",
+        "own pick"
+      ]
+    },
+    {
+      "id": "ed4f64da-eda6-596b-827e-23777bee52c5",
+      "name": "Bunker-42 on Taganka",
+      "city": "moscow",
+      "category": "culture",
+      "kind": "museum",
+      "labels": [],
+      "address": "5-Y Kotel'nicheskiy Pereulok, 11, Moskva, Russia, 115172",
+      "coordinates": {
+        "latitude": 55.741715199999994,
+        "longitude": 37.6490247
+      },
+      "website": "http://bunker42.com/",
+      "telegram": "https://t.me/b42coldwar",
+      "googlePlaceId": "ChIJr9Y0v-VKtUYRUSnjqQpvXOQ",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Bunker-42%20on%20Taganka&query_place_id=ChIJr9Y0v-VKtUYRUSnjqQpvXOQ",
+      "sources": [
+        "Wikidata",
+        "own pick"
+      ]
+    },
+    {
+      "id": "bef7e622-da91-59bb-80e1-5c54b07ba18e",
+      "name": "Museum of Russian Impressionism",
+      "city": "moscow",
+      "category": "culture",
+      "kind": "museum",
+      "labels": [],
+      "address": "Leningradský prospekt, 15 строение 11, Moskva, Russia, 125040",
+      "coordinates": {
+        "latitude": 55.7803435,
+        "longitude": 37.5702006
+      },
+      "website": "https://www.rusimp.su/",
+      "instagram": "https://www.instagram.com/rusimp_museum/",
+      "telegram": "https://t.me/rusimp_museum",
+      "googlePlaceId": "ChIJO5PrQYpJtUYRSm4d-3Fi-oA",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Museum%20of%20Russian%20Impressionism&query_place_id=ChIJO5PrQYpJtUYRSm4d-3Fi-oA",
+      "sources": [
+        "Wikidata",
+        "own pick"
+      ]
+    },
+    {
+      "id": "57bbca11-1f15-5038-8372-e70f10f5487b",
+      "name": "Muzeon Park",
+      "city": "moscow",
+      "category": "culture",
+      "kind": "park",
+      "labels": [],
+      "address": "Krymsky Val, 2, Moskva, Russia, 119049",
+      "coordinates": {
+        "latitude": 55.7340647,
+        "longitude": 37.6067956
+      },
+      "website": "https://www.park-gorkogo.ru/muzeon",
+      "instagram": "https://www.instagram.com/muzeon/",
+      "googlePlaceId": "ChIJtVgCvAdLtUYRjM7J4LABXk8",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Muzeon%20Park&query_place_id=ChIJtVgCvAdLtUYRjM7J4LABXk8",
+      "sources": [
+        "Wikidata",
+        "own pick"
+      ]
+    },
+    {
+      "id": "75af5aaf-0323-587c-87df-8466ea9d8c31",
+      "name": "Pushkin Museum of Fine Arts",
+      "city": "moscow",
+      "category": "culture",
+      "kind": "museum",
+      "labels": [],
+      "address": "ulitsa Volkhonka, 12, Moskva, Russia, 119019",
+      "coordinates": {
+        "latitude": 55.7472115,
+        "longitude": 37.6054363
+      },
+      "website": "https://pushkinmuseum.art/",
+      "instagram": "https://www.instagram.com/theartsmuseum/",
+      "telegram": "https://t.me/theartsmuseum",
+      "googlePlaceId": "ChIJ-4GgOlNKtUYRJAfJskWS2Sc",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Pushkin%20Museum%20of%20Fine%20Arts&query_place_id=ChIJ-4GgOlNKtUYRJAfJskWS2Sc",
+      "sources": [
+        "Wikidata",
+        "own pick"
+      ]
+    },
+    {
+      "id": "b9559612-1a63-516e-8602-682d84c1388b",
+      "name": "ABC Coffee Roasters",
+      "city": "moscow",
+      "category": "food",
+      "kind": "coffee_shop",
+      "labels": [],
+      "address": "Pokrovka St, 7, Moskva, Russia, 101000",
+      "coordinates": {
+        "latitude": 55.7590484,
+        "longitude": 37.6422591
+      },
+      "googlePlaceId": "ChIJN5w9-QNLtUYRwEm0s-A__R8",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=ABC%20Coffee%20Roasters&query_place_id=ChIJN5w9-QNLtUYRwEm0s-A__R8",
+      "sources": [
+        "Google search",
+        "own pick"
+      ]
+    },
+    {
+      "id": "6953b2ba-3100-5b30-87f2-6f37107b316a",
+      "name": "Black Milk",
+      "city": "moscow",
+      "category": "food",
+      "kind": "coffee_shop",
+      "labels": [],
+      "address": "Chistoprudny Blvd, 12к4, Moskva, Russia, 101000",
+      "coordinates": {
+        "latitude": 55.762181299999995,
+        "longitude": 37.642521099999996
+      },
+      "googlePlaceId": "ChIJn_9RSGBKtUYRsDXqXVrsZW8",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Black%20Milk&query_place_id=ChIJn_9RSGBKtUYRsDXqXVrsZW8",
+      "sources": [
+        "Google search",
+        "own pick",
+        "Yandex Maps"
+      ]
+    },
+    {
+      "id": "83dccc3a-9231-5284-8135-0b065eef9d3f",
+      "name": "Corner Coffee Roasters",
+      "city": "moscow",
+      "category": "food",
+      "kind": "coffee_shop",
+      "labels": [],
+      "address": "Pokrovsky Blvd, д14/6, Moskva, Russia, 109028",
+      "coordinates": {
+        "latitude": 55.7550969,
+        "longitude": 37.6478484
+      },
+      "googlePlaceId": "ChIJucT8AaZLtUYRcnn-P9-lvB0",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Corner%20Coffee%20Roasters&query_place_id=ChIJucT8AaZLtUYRcnn-P9-lvB0",
+      "sources": [
+        "Google search",
+        "own pick"
+      ]
+    },
+    {
+      "id": "acdff277-d3e2-5782-8203-5dcc863d9c13",
+      "name": "Seadog Coffee Roasters",
+      "city": "moscow",
+      "category": "food",
+      "kind": "coffee_shop",
+      "labels": [],
+      "address": "Ulitsa Bol'shaya Ordynka, 7, Moskva, Russia, 115035",
+      "coordinates": {
+        "latitude": 55.744699,
+        "longitude": 37.6248942
+      },
+      "googlePlaceId": "ChIJu75TMS9LtUYREIyuqhfeXZQ",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Seadog%20Coffee%20Roasters&query_place_id=ChIJu75TMS9LtUYREIyuqhfeXZQ",
+      "sources": [
+        "Google search",
+        "own pick"
+      ]
+    },
+    {
+      "id": "37e2fdf9-a08f-59e2-8a3c-99efadc2d777",
+      "name": "Cannibal Coffee",
+      "city": "moscow",
+      "category": "food",
+      "kind": "coffee_shop",
+      "labels": [],
+      "address": "Ulitsa Bol'shaya Yakimanka, 19, Moskva, Russia, 119180",
+      "coordinates": {
+        "latitude": 55.737376499999996,
+        "longitude": 37.615193999999995
+      },
+      "googlePlaceId": "ChIJyyjqtQZLtUYRbfrcIQNI6p8",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Cannibal%20Coffee&query_place_id=ChIJyyjqtQZLtUYRbfrcIQNI6p8",
+      "sources": [
+        "Google search",
+        "own pick"
+      ]
+    },
+    {
+      "id": "a4b6aa5b-b7e0-5cd1-8782-e1abf3502363",
+      "name": "Old Grinder",
+      "city": "moscow",
+      "category": "food",
+      "kind": "coffee_shop",
+      "labels": [],
+      "address": "Kropotkinskiy Pereulok, 9, Moskva, Russia, 119034",
+      "coordinates": {
+        "latitude": 55.7380335,
+        "longitude": 37.5928255
+      },
+      "googlePlaceId": "ChIJJ6dP9qVLtUYRat5rMhkLEXg",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Old%20Grinder&query_place_id=ChIJJ6dP9qVLtUYRat5rMhkLEXg",
+      "sources": [
+        "Google search",
+        "own pick"
+      ]
+    },
+    {
+      "id": "f18eef57-51b7-589a-8ca7-d1134674d0a1",
+      "name": "Station 3",
+      "city": "moscow",
+      "category": "food",
+      "kind": "coffee_shop",
+      "labels": [],
+      "address": "Bol'shaya Novodmitrovskaya Ulitsa, 36 ст2, Moskva, Russia, 127015",
+      "coordinates": {
+        "latitude": 55.805232,
+        "longitude": 37.58531490000001
+      },
+      "googlePlaceId": "ChIJxdlq7ddJtUYRhEz7VJekYPw",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Station%203&query_place_id=ChIJxdlq7ddJtUYRhEz7VJekYPw",
+      "sources": [
+        "Google search",
+        "own pick"
+      ]
+    },
+    {
+      "id": "423c5b54-d5e2-5dd3-84ef-9397739b4fa8",
+      "name": "Eastbrew Coffee",
+      "city": "moscow",
+      "category": "food",
+      "kind": "coffee_shop",
+      "labels": [],
+      "address": "Ol'khovskaya Ulitsa, 14 строение 8, Moskva, Russia, 105066",
+      "coordinates": {
+        "latitude": 55.774881,
+        "longitude": 37.670387999999996
+      },
+      "googlePlaceId": "ChIJL_PVUWJLtUYRcnN_-_0L4ks",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Eastbrew%20Coffee&query_place_id=ChIJL_PVUWJLtUYRcnN_-_0L4ks",
+      "sources": [
+        "Google search",
+        "own pick"
+      ]
+    },
+    {
+      "id": "cc2b415a-24cc-5a98-88ef-44de48c3ec9d",
+      "name": "Fine",
+      "city": "moscow",
+      "category": "food",
+      "kind": "coffee_shop",
+      "labels": [],
+      "address": "ulitsa Volkhonka, 9с2, Moskva, Russia, 119019",
+      "coordinates": {
+        "latitude": 55.747150999999995,
+        "longitude": 37.607923
+      },
+      "googlePlaceId": "ChIJo7RRk6hLtUYRL3kRXDNQHno",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Fine&query_place_id=ChIJo7RRk6hLtUYRL3kRXDNQHno",
+      "sources": [
+        "Google search",
+        "own pick"
+      ]
+    },
+    {
+      "id": "39a048f0-5411-5aa0-8a3e-3f736c838d67",
+      "name": "Mitzva Bar",
+      "city": "moscow",
+      "category": "drinks",
+      "kind": "cocktail_bar",
+      "labels": [],
+      "address": "Ulitsa Pyatnitskaya, 3/4 стр. 1, Moskva, Russia, 115035",
+      "coordinates": {
+        "latitude": 55.745475799999994,
+        "longitude": 37.6270716
+      },
+      "googlePlaceId": "ChIJDbH9K_lKtUYRnxE1TOybxZs",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Mitzva%20Bar&query_place_id=ChIJDbH9K_lKtUYRnxE1TOybxZs",
+      "sources": [
+        "Google search",
+        "own pick"
+      ]
+    },
+    {
+      "id": "f744380c-268c-5875-827b-c0f3394135dd",
+      "name": "Dictatura Estetica",
+      "city": "moscow",
+      "category": "drinks",
+      "kind": "cocktail_bar",
+      "labels": [],
+      "address": "Bersenevskaya Naberezhnaya, 6, строение 2, Moskva, Russia, 119072",
+      "coordinates": {
+        "latitude": 55.7405395,
+        "longitude": 37.6086387
+      },
+      "googlePlaceId": "ChIJf2FdE6pLtUYR8SQEQP4es-M",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Dictatura%20Estetica&query_place_id=ChIJf2FdE6pLtUYR8SQEQP4es-M",
+      "sources": [
+        "Google search",
+        "own pick"
+      ]
+    },
+    {
+      "id": "24e69c57-435c-55af-81d9-f34c270c475f",
+      "name": "Korobok",
+      "city": "moscow",
+      "category": "drinks",
+      "kind": "cocktail_bar",
+      "labels": [],
+      "address": "Ulitsa Bol'shaya Dmitrovka, 7/5, корп.2, Moskva, Russia, 125009",
+      "coordinates": {
+        "latitude": 55.7602925,
+        "longitude": 37.6150112
+      },
+      "googlePlaceId": "ChIJsy78jERKtUYRp3mt_eVYjDE",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Korobok&query_place_id=ChIJsy78jERKtUYRp3mt_eVYjDE",
+      "sources": [
+        "Google search",
+        "own pick"
+      ]
+    },
+    {
+      "id": "83b21b83-af07-570f-857a-467f656c1b27",
+      "name": "Dosage",
+      "city": "moscow",
+      "category": "drinks",
+      "kind": "wine_bar",
+      "labels": [],
+      "address": "Bol'shoy Tishinskiy Pereulok, 45, Moskva, Russia, 123557",
+      "coordinates": {
+        "latitude": 55.7694555,
+        "longitude": 37.5669235
+      },
+      "googlePlaceId": "ChIJXV3hhnJLtUYRVGSFgOZaQ6M",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Dosage&query_place_id=ChIJXV3hhnJLtUYRVGSFgOZaQ6M",
+      "sources": [
+        "Google search",
+        "own pick"
+      ]
+    },
+    {
+      "id": "1ab86969-6836-5dbf-8e33-e3284ae89f18",
+      "name": "Big Wine Freaks",
+      "city": "moscow",
+      "category": "drinks",
+      "kind": "wine_bar",
+      "labels": [],
+      "address": "Bol'shaya Nikitskaya Ulitsa, 62/3, Moskva, Russia, 121069",
+      "coordinates": {
+        "latitude": 55.758892800000005,
+        "longitude": 37.5851209
+      },
+      "googlePlaceId": "ChIJk9HOxTVKtUYRRSeBxeQ5Ak8",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Big%20Wine%20Freaks&query_place_id=ChIJk9HOxTVKtUYRRSeBxeQ5Ak8",
+      "sources": [
+        "Google search",
+        "own pick"
+      ]
+    },
+    {
+      "id": "9c62d898-4e6b-5b0a-8118-81afa5034cf7",
+      "name": "Delo ne v vine",
+      "city": "moscow",
+      "category": "drinks",
+      "kind": "wine_bar",
+      "labels": [],
+      "address": "Ulitsa Maroseyka, 13с1, Moskva, Russia, 101000",
+      "coordinates": {
+        "latitude": 55.7581029,
+        "longitude": 37.6364789
+      },
+      "googlePlaceId": "ChIJORnvpcBLtUYRHsYSz12RKLg",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Delo%20ne%20v%20vine&query_place_id=ChIJORnvpcBLtUYRHsYSz12RKLg",
+      "sources": [
+        "Google search",
+        "own pick"
+      ]
+    },
+    {
+      "id": "8fd00cd5-2f56-55e2-8b99-a145642aaffe",
+      "name": "Urban Winery",
+      "city": "moscow",
+      "category": "drinks",
+      "kind": "wine_bar",
+      "labels": [],
+      "address": "Spartakovskaya ulitsa, 3 строение 1, Moskva, Russia, 105066",
+      "coordinates": {
+        "latitude": 55.7700873,
+        "longitude": 37.67022970000001
+      },
+      "googlePlaceId": "ChIJM2uA0vVLtUYRfP2NkDcphWM",
+      "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Urban%20Winery&query_place_id=ChIJM2uA0vVLtUYRfP2NkDcphWM",
+      "sources": [
+        "Google search",
+        "own pick"
+      ]
+    }
+  ]
+}
