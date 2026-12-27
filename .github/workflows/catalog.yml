@@ -1,0 +1,44 @@
+# Publishes changes to the places catalog (gs://favs-85f44.appspot.com/catalog/catalog.json) and checks places in Google.
+# Put a patch into catalog-patches/ (format: ios-native/scripts/catalog/lib.mjs) and push: this runs on that push,
+# backs the live catalog up, applies the patch, and commits a report to catalog-patches/reports/.
+name: Catalog
+on:
+  push:
+    paths:
+      - "catalog-patches/*.json"
+  workflow_dispatch:
+    inputs:
+      patch:
+        description: "Patch file to handle, e.g. catalog-patches/2026-12-27-moscow.json"
+        required: true
+concurrency: catalog # one catalog write at a time
+permissions:
+  contents: write # commit the report back
+  id-token: write # short-lived Google access without a stored key
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm test
+        working-directory: ios-native/scripts/catalog
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: catalog-bot@favs-85f44.iam.gserviceaccount.com
+      - run: node ios-native/scripts/catalog/run.mjs ${{ inputs.patch || '--changed' }}
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+      - name: Commit the reports
+        if: always()
+        run: |
+          git add catalog-patches/reports
+          git diff --cached --quiet && exit 0
+          git -c user.name="catalog-bot" -c user.email="catalog-bot@users.noreply.github.com" commit -m "Catalog report [skip ci]"
+          git pull --rebase && git push
