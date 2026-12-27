@@ -219,6 +219,8 @@ struct GuideCover: View {
     var height: CGFloat = 240
     /// Favs illustration in the right-hand slot (event covers, design "Guide cover").
     var illustration = false
+    /// City photo behind the text instead of the tone color.
+    var photo: URL?
     @State private var width: CGFloat = 343
 
     /// The picture keeps this much of the right side; the title ends before it.
@@ -250,7 +252,7 @@ struct GuideCover: View {
                 }
             }
         }
-        .background(background)
+        .background { GuideBackground(tone: tone, photo: photo) }
         .clipShape(RoundedRectangle(cornerRadius: Radius.xl, style: .continuous))
     }
 
@@ -261,8 +263,44 @@ struct GuideCover: View {
         return all[sum % all.count]
     }
 
-    private var background: Color { tone.background }
-    private var foreground: Color { tone.foreground }
+    private var foreground: Color { photo == nil ? tone.foreground : .white }
+}
+
+/// What a guide's title stands on: its city photo under a dark scrim, or its tone color when it has none.
+/// Text over a photo is always white; until the photo loads (or offline) it stands on the dark base.
+struct GuideBackground: View {
+    let tone: GuideCover.Tone
+    let photo: URL?
+    /// The edge the title is at, where the scrim is darkest.
+    var titleEdge: VerticalEdge = .top
+
+    var body: some View {
+        if let photo {
+            Color(white: 0.13)
+                .overlay {
+                    AsyncImage(url: photo, transaction: Transaction(animation: .easeOut(duration: 0.2))) { phase in
+                        if let image = phase.image { image.resizable().scaledToFill() }
+                    }
+                    .allowsHitTesting(false) // the photo is larger than the card it is clipped to
+                }
+                .overlay { LinearGradient(stops: scrim, startPoint: .top, endPoint: .bottom) }
+                .clipped()
+                .accessibilityHidden(true)
+        } else {
+            tone.background
+        }
+    }
+
+    private var scrim: [Gradient.Stop] {
+        switch titleEdge {
+        case .top:
+            [.init(color: .black.opacity(0.6), location: 0), .init(color: .black.opacity(0.5), location: 0.4),
+             .init(color: .black.opacity(0.15), location: 0.65), .init(color: .black.opacity(0.65), location: 1)]
+        case .bottom:
+            [.init(color: .black.opacity(0.2), location: 0), .init(color: .black.opacity(0.55), location: 0.45),
+             .init(color: .black.opacity(0.7), location: 1)]
+        }
+    }
 }
 
 extension GuideCover.Tone {
@@ -281,6 +319,7 @@ extension GuideCover.Tone {
 struct GuideTile: View {
     let title: String
     let tone: GuideCover.Tone
+    var photo: URL?
     /// Nil fills the space the tile is given.
     var width: CGFloat? = 140
     var height: CGFloat = 84
@@ -292,11 +331,12 @@ struct GuideTile: View {
             .lineLimit(title.contains(" ") ? 2 : 1)
             .minimumScaleFactor(title.contains(" ") ? 0.8 : 0.5)
             .multilineTextAlignment(.leading)
-            .foregroundStyle(tone.foreground)
+            .foregroundStyle(photo == nil ? tone.foreground : .white)
             .padding((width ?? 140) < 100 ? 8 : 12)
             .frame(width: width, height: height, alignment: .bottomLeading)
             .frame(maxWidth: width == nil ? .infinity : nil, alignment: .leading)
-            .background(tone.background, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
+            .background { GuideBackground(tone: tone, photo: photo, titleEdge: .bottom) }
+            .clipShape(RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
     }
 }
 

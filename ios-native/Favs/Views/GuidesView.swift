@@ -224,11 +224,12 @@ struct GuidesView: View {
             Text("\(catalog.places(for: guide).count) places").font(.footnote)
             if let author = guide.author { Text(author).font(.subheadline.weight(.semibold)).lineLimit(1) }
         }
-        .foregroundStyle(tone.foreground)
+        .foregroundStyle(guide.coverURL == nil ? tone.foreground : .white)
         .padding(Spacing.md)
         .frame(maxWidth: width ?? .infinity, alignment: .leading)
         .frame(width: width, height: height, alignment: .topLeading)
-        .background(tone.background, in: RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
+        .background { GuideBackground(tone: tone, photo: guide.coverURL) }
+        .clipShape(RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
     }
 
     private var moodSection: some View {
@@ -329,7 +330,7 @@ struct GuideCard: View {
     @Environment(CatalogStore.self) private var catalog
     var body: some View {
         GuideCover(title: guide.title, kicker: guide.kicker(city: city), meta: String(localized: "\(catalog.places(for: guide).count) places"),
-                   tone: GuideCover.tone(for: guide.id))
+                   tone: GuideCover.tone(for: guide.id), photo: guide.coverURL)
     }
 }
 
@@ -514,13 +515,15 @@ struct GuideDetailView: View {
                 .lineLimit(4)
                 .accessibilityAddTraits(.isHeader)
         }
-        .foregroundStyle(tone.foreground)
+        .foregroundStyle(guide.coverURL == nil ? tone.foreground : .white)
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, Spacing.lg)
-        .padding(.top, isWide ? topInset + Spacing.md : 130 + controlsHeight)
+        // A photo needs more room above the title to be seen.
+        .padding(.top, (isWide ? topInset + Spacing.md : 130 + controlsHeight) + (guide.coverURL == nil ? 0 : 110))
         .padding(.bottom, 28)
-        .background(tone.background, in: UnevenRoundedRectangle(bottomLeadingRadius: isWide ? 0 : 40,
-                                                               bottomTrailingRadius: isWide ? 0 : 40, style: .continuous))
+        .background { GuideBackground(tone: tone, photo: guide.coverURL, titleEdge: .bottom) }
+        .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: isWide ? 0 : 40,
+                                          bottomTrailingRadius: isWide ? 0 : 40, style: .continuous))
     }
 
     private var about: some View {

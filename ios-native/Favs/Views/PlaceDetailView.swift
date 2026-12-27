@@ -325,7 +325,7 @@ struct PlaceDetailView: View {
                     HStack(spacing: Spacing.xs) {
                         ForEach(guides) { guide in
                             NavigationLink { GuideDetailView(guide: guide) } label: {
-                                GuideTile(title: guide.title, tone: GuideCover.tone(for: guide.id))
+                                GuideTile(title: guide.title, tone: GuideCover.tone(for: guide.id), photo: guide.coverURL)
                             }
                             .buttonStyle(.plain)
                         }

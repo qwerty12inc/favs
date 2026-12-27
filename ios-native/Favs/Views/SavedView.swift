@@ -183,7 +183,7 @@ struct SavedView: View {
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: Spacing.xs), GridItem(.flexible())], spacing: Spacing.xs) {
                     ForEach(savedGuides) { guide in
                         NavigationLink(value: guide) {
-                            GuideTile(title: guide.title, tone: GuideCover.tone(for: guide.id), width: nil, height: 120)
+                            GuideTile(title: guide.title, tone: GuideCover.tone(for: guide.id), photo: guide.coverURL, width: nil, height: 120)
                         }
                         .buttonStyle(.plain)
                     }
@@ -194,7 +194,7 @@ struct SavedView: View {
                     HStack(spacing: Spacing.xs) {
                         ForEach(savedGuides) { guide in
                             NavigationLink(value: guide) {
-                                GuideTile(title: guide.title, tone: GuideCover.tone(for: guide.id), width: 140, height: 120)
+                                GuideTile(title: guide.title, tone: GuideCover.tone(for: guide.id), photo: guide.coverURL, width: 140, height: 120)
                             }
                             .buttonStyle(.plain)
                         }
