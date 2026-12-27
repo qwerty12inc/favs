@@ -1,0 +1,59 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSLocationWhenInUseUsageDescription": {
+      "comment": "Location permission",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favs uses your location to open the map in the city you are in and show cafés and places near you, for example the coffee shops within walking distance. Your location stays on your device."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favs использует геопозицию, чтобы открыть карту в вашем городе и показать кафе и места рядом, например кофейни в шаговой доступности. Геопозиция остаётся на устройстве."
+          }
+        }
+      }
+    },
+    "NSCalendarsWriteOnlyAccessUsageDescription": {
+      "comment": "Calendar permission",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favs adds the places of your trip to your calendar, for example a 9:00 breakfast at a café on the first day, with its address."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favs добавляет места вашей поездки в календарь, например завтрак в кафе в 9:00 в первый день, с адресом."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favs looks at where your photos were taken to show the places you've been, for example a café you visited in Paris. Photos stay on your device unless you choose to publish one."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favs смотрит, где сделаны ваши фото, чтобы показать места, где вы были, например кафе в Париже. Фото остаются на устройстве, пока вы сами не опубликуете снимок."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

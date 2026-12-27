@@ -1,0 +1,75 @@
+rules_version = '2';
+
+// Catalog is served from Storage. Clients read and write their own saved places (users/{uid}),
+// publish photos for review (photos), and read approved photos and the leaderboard (profiles).
+// Only moderators (a document in moderators/{uid}, added in the console) approve photos and give favs.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isModerator() {
+      return signedIn() && exists(/databases/$(database)/documents/moderators/$(request.auth.uid));
+    }
+    function isBanned() {
+      return exists(/databases/$(database)/documents/banned/$(request.auth.uid));
+    }
+    function shortString(value, max) { return value is string && value.size() <= max; }
+
+    match /users/{userId} {
+      allow read, delete: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['favorites', 'updatedAt'])
+        && request.resource.data.favorites is list
+        && request.resource.data.favorites.size() <= 5000;
+    }
+
+    // Published photos: created as pending by their author, approved or rejected by a moderator.
+    match /photos/{photoId} {
+      allow read: if resource.data.status == 'approved'
+        || (signedIn() && resource.data.uid == request.auth.uid)
+        || isModerator();
+      allow create: if signedIn() && !isBanned()
+        && request.resource.data.keys().hasOnly(['uid', 'placeID', 'cityID', 'comment', 'authorName',
+                                                  'status', 'width', 'height', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && shortString(request.resource.data.placeID, 64)
+        && shortString(request.resource.data.cityID, 64)
+        && shortString(request.resource.data.comment, 280)
+        && shortString(request.resource.data.authorName, 40)
+        && request.resource.data.createdAt == request.time;
+      allow update: if isModerator();
+      allow delete: if (signedIn() && resource.data.uid == request.auth.uid) || isModerator();
+    }
+
+    // Public name and favs for the leaderboard. Users may set only their name; favs come from moderators.
+    match /profiles/{userId} {
+      allow read: if true;
+      allow create: if isModerator()
+        || (signedIn() && request.auth.uid == userId
+            && request.resource.data.keys().hasOnly(['name'])
+            && shortString(request.resource.data.name, 40));
+      allow update: if isModerator()
+        || (signedIn() && request.auth.uid == userId
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
+            && shortString(request.resource.data.name, 40));
+      allow delete: if (signedIn() && request.auth.uid == userId) || isModerator();
+    }
+
+    match /reports/{reportId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['photoID', 'reporter', 'reason', 'createdAt'])
+        && request.resource.data.reporter == request.auth.uid
+        && shortString(request.resource.data.photoID, 64)
+        && shortString(request.resource.data.reason, 200);
+      allow read, delete: if isModerator();
+    }
+
+    match /moderators/{userId} {
+      allow read: if signedIn() && request.auth.uid == userId;
+    }
+
+    match /banned/{userId} {
+      allow read, write: if isModerator();
+    }
+  }
+}
