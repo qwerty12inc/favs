@@ -1,0 +1,590 @@
+{
+  "patch": "catalog-patches/2026-12-27-moscow-new-check.json",
+  "mode": "check",
+  "startedAt": "2026-12-27T11:33:09.068Z",
+  "dryRun": false,
+  "requests": 36,
+  "tally": {
+    "open": 23,
+    "doubtful_match": 10,
+    "not_found": 3
+  },
+  "results": [
+    {
+      "id": "2dc20f57-5fa1-5042-829f-4b4d95773f5b",
+      "name": "Mashenka Машенька ресторан",
+      "city": "moscow",
+      "googleName": "Машенька",
+      "googlePlaceId": "ChIJBebrTRRLtUYRwtxmp_xfofQ",
+      "googleMapsURL": "https://maps.google.com/?cid=17627475955249765570&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "Ulitsa Varvarka, 14, Moskva, Russia, 109012",
+      "coordinates": {
+        "latitude": 55.7528036,
+        "longitude": 37.631934199999996
+      },
+      "nameSimilarity": 1,
+      "distanceMeters": null,
+      "verdict": "open"
+    },
+    {
+      "id": "bfb05535-79dc-5438-856d-fce4b748dab7",
+      "name": "IMA ресторан",
+      "city": "moscow",
+      "googleName": "Ulitsa Varvarka, 14",
+      "googlePlaceId": "ChIJR3gG1PdKtUYRAuSlvDXblaw",
+      "googleMapsURL": "https://maps.google.com/?cid=12436086969898230786&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "address": "Ulitsa Varvarka, 14, Moskva, Russia, 109012",
+      "coordinates": {
+        "latitude": 55.752713,
+        "longitude": 37.632663799999996
+      },
+      "nameSimilarity": 0,
+      "distanceMeters": null,
+      "verdict": "doubtful_match"
+    },
+    {
+      "id": "3feeaa18-a6e7-568b-8758-721947b753d4",
+      "name": "Magritte ресторан",
+      "city": "moscow",
+      "googleName": "Машенька",
+      "googlePlaceId": "ChIJBebrTRRLtUYRwtxmp_xfofQ",
+      "googleMapsURL": "https://maps.google.com/?cid=17627475955249765570&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "Ulitsa Varvarka, 14, Moskva, Russia, 109012",
+      "coordinates": {
+        "latitude": 55.7528036,
+        "longitude": 37.631934199999996
+      },
+      "nameSimilarity": 0,
+      "distanceMeters": null,
+      "verdict": "doubtful_match"
+    },
+    {
+      "id": "8d35ebc4-9826-5b77-8b00-7aae7777a655",
+      "name": "Motto Azabu",
+      "city": "moscow",
+      "googleName": "Motto Azabu",
+      "googlePlaceId": "ChIJoxqgyqRLtUYRjlhdoUNqT50",
+      "googleMapsURL": "https://maps.google.com/?cid=11335395625817430158&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "Teatral'nyy Proyezd, 2, Moskva, Russia, 109012",
+      "coordinates": {
+        "latitude": 55.7584747,
+        "longitude": 37.6217004
+      },
+      "nameSimilarity": 1,
+      "distanceMeters": null,
+      "verdict": "open"
+    },
+    {
+      "id": "3c6f12a3-2df2-5ebf-8bde-cb4174f4997d",
+      "name": "Savras",
+      "city": "moscow",
+      "googleName": "Savras",
+      "googlePlaceId": "ChIJi2iTAUZLtUYRe7CWFhwXhRA",
+      "googleMapsURL": "https://maps.google.com/?cid=1190383085914861691&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "Ulitsa Bol'shaya Dmitrovka, 9с1, Moskva, Russia, 125009",
+      "coordinates": {
+        "latitude": 55.761238999999996,
+        "longitude": 37.6142231
+      },
+      "nameSimilarity": 1,
+      "distanceMeters": null,
+      "verdict": "open"
+    },
+    {
+      "id": "1ca3fe3a-e0cf-535d-8a8f-f80ce5f0d230",
+      "name": "Bus Hand Roll Bar",
+      "city": "moscow",
+      "googleName": "BUS hand roll bar",
+      "googlePlaceId": "ChIJY_dZAkBLtUYRWBdO-bo1Oew",
+      "googleMapsURL": "https://maps.google.com/?cid=17021695343786334040&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "Malyy Kozikhinskiy Pereulok, 8/18, Moskva, Russia, 123001",
+      "coordinates": {
+        "latitude": 55.764311899999996,
+        "longitude": 37.5954847
+      },
+      "nameSimilarity": 1,
+      "distanceMeters": null,
+      "verdict": "open"
+    },
+    {
+      "id": "0466468e-2c92-54c8-81bf-a0f546e415db",
+      "name": "Nuance Нюанс ресторан",
+      "city": "moscow",
+      "googleName": "Nyuans",
+      "googlePlaceId": "ChIJ-7rRuRhLtUYRDqWg-mL1AWs",
+      "googleMapsURL": "https://maps.google.com/?cid=7710713842495431950&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "Pereulok Stoleshnikov, 11, Moskva, Russia, 119435",
+      "coordinates": {
+        "latitude": 55.762108,
+        "longitude": 37.6123088
+      },
+      "nameSimilarity": 0,
+      "distanceMeters": null,
+      "verdict": "doubtful_match"
+    },
+    {
+      "id": "bbaa1aaf-3903-509a-8f06-1e697d00b6e6",
+      "name": "Telets-Tunets Телец-Тунец",
+      "city": "moscow",
+      "googleName": "Telets Tunets",
+      "googlePlaceId": "ChIJ_Qm0a1xLtUYRnzp0LBFmSuw",
+      "googleMapsURL": "https://maps.google.com/?cid=17026533565173873311&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "Povarskaya St, 8/1к1, Moskva, Russia, 121069",
+      "coordinates": {
+        "latitude": 55.7532151,
+        "longitude": 37.59846400000001
+      },
+      "nameSimilarity": 1,
+      "distanceMeters": null,
+      "verdict": "open"
+    },
+    {
+      "id": "5c0c67ad-d5d6-5378-8742-739964628bf9",
+      "name": "Rubel Рубель ресторан ГУМ",
+      "city": "moscow",
+      "googleName": "Рубе́ль",
+      "googlePlaceId": "ChIJA6ZFDplLtUYRPq7-OVdQgHg",
+      "googleMapsURL": "https://maps.google.com/?cid=8683028417135685182&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "Krasnaya ploshad, 3, Moskva, Russia, 109012",
+      "coordinates": {
+        "latitude": 55.7546025,
+        "longitude": 37.621599499999995
+      },
+      "nameSimilarity": 1,
+      "distanceMeters": null,
+      "verdict": "open"
+    },
+    {
+      "id": "2ea7801f-4308-53ba-8e04-6d1635c3b29e",
+      "name": "Atlantica ресторан",
+      "city": "moscow",
+      "googleName": "Atlantica",
+      "googlePlaceId": "ChIJl13XB-VLtUYRUeDebO3t3ZM",
+      "googleMapsURL": "https://maps.google.com/?cid=10654933897418039377&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "Kutuzovsky Ave, 36А, Moskva, Russia, 121170",
+      "coordinates": {
+        "latitude": 55.738770300000006,
+        "longitude": 37.526480299999996
+      },
+      "nameSimilarity": 1,
+      "distanceMeters": null,
+      "verdict": "open"
+    },
+    {
+      "id": "a5f4bf43-57c5-57f9-8e06-edcb0d6f5738",
+      "name": "Loro ресторан",
+      "city": "moscow",
+      "googleName": "Loro",
+      "googlePlaceId": "ChIJ1UC8fRJLtUYRbcgfuQgdSeQ",
+      "googleMapsURL": "https://maps.google.com/?cid=16449711037250259053&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "Kolokol'nikov Pereulok, 2, Moskva, Russia, 107045",
+      "coordinates": {
+        "latitude": 55.7678881,
+        "longitude": 37.6242946
+      },
+      "nameSimilarity": 1,
+      "distanceMeters": null,
+      "verdict": "open"
+    },
+    {
+      "id": "45003271-5db2-5818-8cb4-8b7abba07cb7",
+      "name": "Joli",
+      "city": "moscow",
+      "googleName": "Joli Moscow",
+      "googlePlaceId": "ChIJrQNpTLhLtUYRGcRn9ZLGmto",
+      "googleMapsURL": "https://maps.google.com/?cid=15752120981166474265&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "2-Ya Zvenigorodskaya Ulitsa, 12 строение 21, Moskva, Russia, 123100",
+      "coordinates": {
+        "latitude": 55.762076799999996,
+        "longitude": 37.5573088
+      },
+      "nameSimilarity": 1,
+      "distanceMeters": null,
+      "verdict": "open"
+    },
+    {
+      "id": "459d28c0-0754-5df0-8e0f-3ca200650d26",
+      "name": "Ömankö Döm",
+      "city": "moscow",
+      "googleName": "ÖMANKÖ ꞉DÖM̤",
+      "googlePlaceId": "ChIJZY7m0ktLtUYROPV9Mxzd38g",
+      "googleMapsURL": "https://maps.google.com/?cid=14474530840584779064&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "Покровский б-р, 16, 18, 4-4А, Moskva, Russia, 109028",
+      "coordinates": {
+        "latitude": 55.7534156,
+        "longitude": 37.646303499999995
+      },
+      "nameSimilarity": 1,
+      "distanceMeters": null,
+      "verdict": "open"
+    },
+    {
+      "id": "1b6ff8aa-1814-5e4f-8cb6-346466081ff3",
+      "name": "Debut Дебют винное бистро",
+      "city": "moscow",
+      "googleName": "Stoleshnikov",
+      "googlePlaceId": "ChIJaSQikkNKtUYRyDQYCzMe0e0",
+      "googleMapsURL": "https://maps.google.com/?cid=17136511261699749064&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "Pereulok Stoleshnikov, 9 строение 3, Moskva, Russia, 125009",
+      "coordinates": {
+        "latitude": 55.763467999999996,
+        "longitude": 37.6147631
+      },
+      "nameSimilarity": 0,
+      "distanceMeters": null,
+      "verdict": "doubtful_match"
+    },
+    {
+      "id": "8fe3eeda-4eb5-557d-80b7-d8fdee654c4e",
+      "name": "Jep ресторан",
+      "city": "moscow",
+      "googleName": "Jep",
+      "googlePlaceId": "ChIJHXp1HlpLtUYRBskbVLdJH8I",
+      "googleMapsURL": "https://maps.google.com/?cid=13987980019374999814&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "Prechistenskaya Naberezhnaya, 43, Moskva, Russia, 119019",
+      "coordinates": {
+        "latitude": 55.7458794,
+        "longitude": 37.6091665
+      },
+      "nameSimilarity": 1,
+      "distanceMeters": null,
+      "verdict": "open"
+    },
+    {
+      "id": "cb77cde1-8213-5226-8ba5-70f8ca8c4f17",
+      "name": "Senti Menti",
+      "city": "moscow",
+      "verdict": "not_found"
+    },
+    {
+      "id": "e27319b1-3be8-5d80-877b-8d75c3dc3efe",
+      "name": "Monomakh ресторан",
+      "city": "moscow",
+      "googleName": "MUME - самый высокий панорамный ресторан современной китайской кухни в Европе",
+      "googlePlaceId": "ChIJTeBk0exLtUYRHdw93x_wGv0",
+      "googleMapsURL": "https://maps.google.com/?cid=18238153660670270493&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "сити, Presnenskaya Naberezhnaya, 12, Moskva, Russia, 123317",
+      "coordinates": {
+        "latitude": 55.74988200000001,
+        "longitude": 37.5378635
+      },
+      "nameSimilarity": 0.5,
+      "distanceMeters": null,
+      "verdict": "open"
+    },
+    {
+      "id": "e5144b8e-32eb-5361-8070-053855ebca75",
+      "name": "Äkta Экта ресторан",
+      "city": "moscow",
+      "googleName": "Экта",
+      "googlePlaceId": "ChIJ0R5FEK1LtUYRXhDxqoB0Obk",
+      "googleMapsURL": "https://maps.google.com/?cid=13346827066661736542&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "Chistoprudny Blvd, 21, Moskva, Russia, 101000",
+      "coordinates": {
+        "latitude": 55.7606761,
+        "longitude": 37.6462843
+      },
+      "nameSimilarity": 1,
+      "distanceMeters": null,
+      "verdict": "open"
+    },
+    {
+      "id": "ca255d57-5065-5458-8bf6-5dfd04c8454d",
+      "name": "Peshka Пешка шахматный клуб бистро",
+      "city": "moscow",
+      "googleName": "Rozhdestvensky Blvd, 10/7 С1",
+      "googlePlaceId": "ChIJO0RNEmhKtUYRF41mpypLK7U",
+      "googleMapsURL": "https://maps.google.com/?cid=13054610591432740119&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "address": "Rozhdestvensky Blvd, 10/7 С1, Moskva, Russia, 107031",
+      "coordinates": {
+        "latitude": 55.7662675,
+        "longitude": 37.6263526
+      },
+      "nameSimilarity": 0,
+      "distanceMeters": null,
+      "verdict": "doubtful_match"
+    },
+    {
+      "id": "801031e1-9ce6-55f1-8796-371e0f2fe802",
+      "name": "Fab.33 бистро",
+      "city": "moscow",
+      "googleName": "FAB33",
+      "googlePlaceId": "ChIJGz4QFiNLtUYRbxwYB9lXgpE",
+      "googleMapsURL": "https://maps.google.com/?cid=10485039472110476399&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "Bol'shoy Sukharevskiy Pereulok, 2/24 Метро, Moskva, Russia, 107031",
+      "coordinates": {
+        "latitude": 55.7704416,
+        "longitude": 37.6257704
+      },
+      "nameSimilarity": 0,
+      "distanceMeters": null,
+      "verdict": "doubtful_match"
+    },
+    {
+      "id": "731dbb84-add0-54b1-8eea-375bf83efd43",
+      "name": "Rusty Rat & Pizza",
+      "city": "moscow",
+      "googleName": "Bol'shoy Cherkasskiy Pereulok, 13",
+      "googlePlaceId": "ChIJVVV5UFlKtUYRMAasLBzOMlA",
+      "googleMapsURL": "https://maps.google.com/?cid=5778907892273645104&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "address": "Bol'shoy Cherkasskiy Pereulok, 13, Moskva, Russia, 109012",
+      "coordinates": {
+        "latitude": 55.7570056,
+        "longitude": 37.626847
+      },
+      "nameSimilarity": 0,
+      "distanceMeters": null,
+      "verdict": "doubtful_match"
+    },
+    {
+      "id": "059b332e-f843-5b5e-887d-3307dffd9371",
+      "name": "Substance Kebab",
+      "city": "moscow",
+      "googleName": "Substance Kebab I кафе на Трубной",
+      "googlePlaceId": "ChIJySK9h65LtUYRIrkcslf_ML4",
+      "googleMapsURL": "https://maps.google.com/?cid=13704734418203883810&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "Rozhdestvensky Blvd, 5/7, Str.1, Moskva, Russia, 107045",
+      "coordinates": {
+        "latitude": 55.766967099999995,
+        "longitude": 37.6248301
+      },
+      "nameSimilarity": 1,
+      "distanceMeters": null,
+      "verdict": "open"
+    },
+    {
+      "id": "8d910ec7-f549-5dd8-8bdd-0ce4edd85e83",
+      "name": "Lovin бургерная",
+      "city": "moscow",
+      "googleName": "Lovin",
+      "googlePlaceId": "ChIJ43QhPMtLtUYRrN7X5NNH0f4",
+      "googleMapsURL": "https://maps.google.com/?cid=18361536131169246892&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "Krivokolennyy Pereulok, 3, Moskva, Russia, 101000",
+      "coordinates": {
+        "latitude": 55.760758,
+        "longitude": 37.6327578
+      },
+      "nameSimilarity": 1,
+      "distanceMeters": null,
+      "verdict": "open"
+    },
+    {
+      "id": "e15f6ea4-ca92-51ea-8250-efdbf87dfe92",
+      "name": "Tverskoy. Dom Vkusa Тверской Дом вкуса",
+      "city": "moscow",
+      "googleName": "Dom Vkusa",
+      "googlePlaceId": "ChIJlXjUbi1KtUYRClNgdePM2og",
+      "googleMapsURL": "https://maps.google.com/?cid=9861419611380011786&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "Krasnaya Presnya St, 32-34, Moskva, Russia, 123022",
+      "coordinates": {
+        "latitude": 55.762422799999996,
+        "longitude": 37.567553700000005
+      },
+      "nameSimilarity": 1,
+      "distanceMeters": null,
+      "verdict": "open"
+    },
+    {
+      "id": "988fd3ef-0ca3-5ca1-894b-fb585b7977ca",
+      "name": "Finch кафе",
+      "city": "moscow",
+      "verdict": "not_found"
+    },
+    {
+      "id": "66a164d9-5a65-5f4d-819d-a4307e1e698c",
+      "name": "Chtivo Dom Чтиво Дом",
+      "city": "moscow",
+      "googleName": "Zubovskiy Bul'var, 2",
+      "googlePlaceId": "ChIJwTcmDKZLtUYRECIri5TlvLI",
+      "googleMapsURL": "https://maps.google.com/?cid=12879421460525556240&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "address": "Zubovskiy Bul'var, 2, Moskva, Russia, 119034",
+      "coordinates": {
+        "latitude": 55.7365913,
+        "longitude": 37.5929924
+      },
+      "nameSimilarity": 0,
+      "distanceMeters": null,
+      "verdict": "doubtful_match"
+    },
+    {
+      "id": "eefbc58e-c1d8-5284-8e09-b1fdb4b9d924",
+      "name": "DNA пекарня",
+      "city": "moscow",
+      "googleName": "Spiridon'yevskiy Pereulok, 1/24",
+      "googlePlaceId": "ChIJyxwQxjdKtUYR_ZhB7dlsvl8",
+      "googleMapsURL": "https://maps.google.com/?cid=6899071362422380797&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "address": "Spiridon'yevskiy Pereulok, 1/24, Moskva, Russia, 123001",
+      "coordinates": {
+        "latitude": 55.761664599999996,
+        "longitude": 37.5924062
+      },
+      "nameSimilarity": 0,
+      "distanceMeters": null,
+      "verdict": "doubtful_match"
+    },
+    {
+      "id": "920ba1bb-d69f-5b0b-8b3c-d54f8bb8ff45",
+      "name": "La Poste пекарня",
+      "city": "moscow",
+      "googleName": "La Poste - хлебная почта Остоженка 27 к3",
+      "googlePlaceId": "ChIJXbS8EU9LtUYRmwdH3244SqY",
+      "googleMapsURL": "https://maps.google.com/?cid=11982451807416158107&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "Ulitsa Ostozhenka, 27к3, Moskva, Russia, 119034",
+      "coordinates": {
+        "latitude": 55.7391491,
+        "longitude": 37.5961943
+      },
+      "nameSimilarity": 0.67,
+      "distanceMeters": null,
+      "verdict": "open"
+    },
+    {
+      "id": "0b50fb19-3ca3-5d8b-848c-d15d43a633ba",
+      "name": "Meltisss",
+      "city": "moscow",
+      "verdict": "not_found"
+    },
+    {
+      "id": "1b6e15dd-0684-57c8-821e-8adbf4d62d4e",
+      "name": "Niki Piano Bar",
+      "city": "moscow",
+      "googleName": "Niki Piano Bar",
+      "googlePlaceId": "ChIJt-eMtwFLtUYRGUD9RBAsd6Q",
+      "googleMapsURL": "https://maps.google.com/?cid=11850989392837296153&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "Bol'shaya Nikitskaya Ulitsa, 22/2, Moskva, Russia, 125009",
+      "coordinates": {
+        "latitude": 55.75713,
+        "longitude": 37.602516
+      },
+      "nameSimilarity": 1,
+      "distanceMeters": null,
+      "verdict": "open"
+    },
+    {
+      "id": "2f9e17c1-a3f1-5c6e-8018-6e74c9a86c22",
+      "name": "Shosha Шоша бар",
+      "city": "moscow",
+      "googleName": "Krasnaya Presnya St, 46",
+      "googlePlaceId": "ChIJ04ng4SxKtUYRUOV_GlKENE4",
+      "googleMapsURL": "https://maps.google.com/?cid=5635274521914107216&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "address": "Krasnaya Presnya St, 46, Moskva, Russia, 123022",
+      "coordinates": {
+        "latitude": 55.762959599999995,
+        "longitude": 37.564577299999996
+      },
+      "nameSimilarity": 0,
+      "distanceMeters": null,
+      "verdict": "doubtful_match"
+    },
+    {
+      "id": "5b0d5ae0-c670-553d-8623-832a4591b9d0",
+      "name": "That Place кофейня",
+      "city": "moscow",
+      "googleName": "That Place",
+      "googlePlaceId": "ChIJe3EkJclLtUYRiBsKb2DCmsU",
+      "googleMapsURL": "https://maps.google.com/?cid=14238906891320826760&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "Chistoprudny Blvd, 12 корпус 4, Moskva, Russia, 101000",
+      "coordinates": {
+        "latitude": 55.7615749,
+        "longitude": 37.6428381
+      },
+      "nameSimilarity": 1,
+      "distanceMeters": null,
+      "verdict": "open"
+    },
+    {
+      "id": "9ebe28e3-a534-5e15-8e41-494fb185c0ee",
+      "name": "Vigor Maker кофейня",
+      "city": "moscow",
+      "googleName": "Vigor Maker",
+      "googlePlaceId": "ChIJiwjQa2U2tUYRnO7gaPd2mi8",
+      "googleMapsURL": "https://maps.google.com/?cid=3430184871184625308&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "Prospekt Mira, 119, стр. 227, Moskva, Russia, 129223",
+      "coordinates": {
+        "latitude": 55.826197099999995,
+        "longitude": 37.637222699999995
+      },
+      "nameSimilarity": 1,
+      "distanceMeters": null,
+      "verdict": "open"
+    },
+    {
+      "id": "457f2f05-ac83-541d-87ff-aefc0e61cf46",
+      "name": "YCP",
+      "city": "moscow",
+      "googleName": "Ycp",
+      "googlePlaceId": "ChIJzfEvMZxLtUYR-M-BWplNRa0",
+      "googleMapsURL": "https://maps.google.com/?cid=12485470862998360056&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "Myasnitskaya Ulitsa, 13 строение 24, Moskva, Russia, 101000",
+      "coordinates": {
+        "latitude": 55.763155,
+        "longitude": 37.633716
+      },
+      "nameSimilarity": 1,
+      "distanceMeters": null,
+      "verdict": "open"
+    },
+    {
+      "id": "c63f7ffd-a5a1-5428-81a3-fb0263ff1053",
+      "name": "Rockets Concept Store",
+      "city": "moscow",
+      "googleName": "rockets",
+      "googlePlaceId": "ChIJ8QfMyAdLtUYRgDwobISP_UE",
+      "googleMapsURL": "https://maps.google.com/?cid=4755114580486143104&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "Sadovnicheskaya Naberezhnaya, 82с2, Moskva, Russia, 115035",
+      "coordinates": {
+        "latitude": 55.7345644,
+        "longitude": 37.642385399999995
+      },
+      "nameSimilarity": 1,
+      "distanceMeters": null,
+      "verdict": "open"
+    },
+    {
+      "id": "001135ae-e3a2-51c0-8bd9-bfd3549bb3a1",
+      "name": "Salut Салют велокафе",
+      "city": "moscow",
+      "googleName": "Велокафе «Салют»",
+      "googlePlaceId": "ChIJC9jJG_5LtUYRjOyg4cbz5LE",
+      "googleMapsURL": "https://maps.google.com/?cid=12818638474917768332&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "businessStatus": "OPERATIONAL",
+      "address": "Strastnoy Blvd, 12 строение 5, Moskva, Russia, 125009",
+      "coordinates": {
+        "latitude": 55.7668724,
+        "longitude": 37.6123131
+      },
+      "nameSimilarity": 1,
+      "distanceMeters": null,
+      "verdict": "open"
+    }
+  ],
+  "summary": "36 checked: {\"open\":23,\"doubtful_match\":10,\"not_found\":3}",
+  "ok": true,
+  "finishedAt": "2026-12-27T11:33:17.954Z"
+}
