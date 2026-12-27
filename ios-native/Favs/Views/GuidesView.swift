@@ -391,6 +391,35 @@ struct GuideDetailView: View {
     private var places: [Place] { catalog.places(for: guide) }
     private var tone: GuideCover.Tone { GuideCover.tone(for: guide.id) }
 
+    private struct Stop: Identifiable {
+        var number: Int
+        var place: Place
+        var id: String { place.id }
+    }
+
+    /// One day of a "3 days in Paris" guide; numbers run on through the days, as on the map.
+    private struct DaySection: Identifiable {
+        var id: Int
+        var title: String?
+        var stops: [Stop]
+    }
+
+    /// The guide's days, or the whole guide as one untitled section.
+    private var sections: [DaySection] {
+        let places = places
+        let numbers = Dictionary(places.enumerated().map { ($0.element.id, $0.offset + 1) }, uniquingKeysWith: { first, _ in first })
+        let days = (guide.days ?? []).enumerated().compactMap { i, day -> DaySection? in
+            let stops = day.placeIDs.compactMap { id in numbers[id].map { Stop(number: $0, place: places[$0 - 1]) } }
+            guard !stops.isEmpty else { return nil }
+            return DaySection(id: i, title: String(localized: "Day \(i + 1)") + " · " + day.title, stops: stops)
+        }
+        // Days that leave out some of the places would hide them: show the plain list then.
+        guard days.reduce(0, { $0 + $1.stops.count }) == places.count, !days.isEmpty else {
+            return [DaySection(id: 0, title: nil, stops: places.enumerated().map { Stop(number: $0.offset + 1, place: $0.element) })]
+        }
+        return days
+    }
+
     var body: some View {
         if showsEventPage && guide.startDate != nil {
             EventDetailView(guide: guide)
@@ -552,10 +581,25 @@ struct GuideDetailView: View {
         .id(place.id)
     }
 
+    @ViewBuilder private func dayHeader(_ section: DaySection) -> some View {
+        if let title = section.title {
+            Text(title)
+                .font(.title3.weight(.bold))
+                .foregroundStyle(Color.favsTextPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, section.id == 0 ? 0 : Spacing.lg)
+                .padding(.bottom, Spacing.xxs)
+                .accessibilityAddTraits(.isHeader)
+        }
+    }
+
     private var list: some View {
-        VStack(spacing: 0) {
-            ForEach(Array(places.enumerated()), id: \.element.id) { i, place in
-                placeLink(place, number: i + 1)
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(sections) { section in
+                dayHeader(section)
+                ForEach(section.stops) { stop in
+                    placeLink(stop.place, number: stop.number)
+                }
             }
         }
         .padding(.horizontal, Spacing.md)
@@ -583,27 +627,31 @@ struct GuideDetailView: View {
         .padding(.horizontal, Spacing.md)
     }
 
-    /// Places in guide order with the walk between each pair, and the whole walk in Google Maps.
+    /// Places in guide order with the walk between each pair, and the whole walk in Google Maps:
+    /// one walk per day when the guide has days.
     private var route: some View {
         VStack(alignment: .leading, spacing: 0) {
-            ForEach(Array(places.enumerated()), id: \.element.id) { i, place in
-                if i > 0 {
-                    let meters = places[i - 1].coordinates.location.distance(from: place.coordinates.location)
-                    Label(walk(meters), systemImage: "figure.walk")
-                        .font(.footnote)
-                        .foregroundStyle(Color.favsTextTertiary)
-                        .padding(.leading, 6)
-                        .padding(.vertical, 2)
+            ForEach(sections) { section in
+                dayHeader(section)
+                ForEach(Array(section.stops.enumerated()), id: \.element.id) { i, stop in
+                    if i > 0 {
+                        let meters = section.stops[i - 1].place.coordinates.location.distance(from: stop.place.coordinates.location)
+                        Label(walk(meters), systemImage: "figure.walk")
+                            .font(.footnote)
+                            .foregroundStyle(Color.favsTextTertiary)
+                            .padding(.leading, 6)
+                            .padding(.vertical, 2)
+                    }
+                    placeLink(stop.place, number: stop.number)
                 }
-                placeLink(place, number: i + 1)
-            }
-            if let url = walkingRouteURL(places) {
-                Button { openURL(url) } label: {
-                    Label("Open walking route", systemImage: "arrow.triangle.turn.up.right.diamond.fill")
-                        .frame(maxWidth: .infinity)
+                if let url = walkingRouteURL(section.stops.map(\.place)) {
+                    Button { openURL(url) } label: {
+                        Label("Open walking route", systemImage: "arrow.triangle.turn.up.right.diamond.fill")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.favsPrimary)
+                    .padding(.top, Spacing.md)
                 }
-                .buttonStyle(.favsPrimary)
-                .padding(.top, Spacing.md)
             }
         }
         .padding(.horizontal, Spacing.md)
