@@ -28,6 +28,8 @@ struct ExploreView: View {
     @State private var editingWindow = false
     /// The bottom card shows a long list instead of two places.
     @State private var expanded = false
+    /// How far the card's handle is being dragged right now (negative = up).
+    @GestureState private var drag: CGFloat = 0
     /// A tapped pin: drawn as a dark capsule with its name and shown alone in the bottom card.
     @State private var focused: Place?
     @AppStorage("root.tab") private var tab = "guides"
@@ -93,10 +95,13 @@ struct ExploreView: View {
                 NavigationStack {
                     // Design 05: the map runs full screen; search, chips and the city float on glass above,
                     // a glass card with the nearest places sits at the bottom.
+                    // The card floats over the map: growing or shrinking it doesn't move the map
+                    // (that used to reshuffle the list mid-drag). The map keeps a fixed bottom margin.
                     map
                         .safeAreaInset(edge: .top, spacing: 0) { topControls }
-                        .safeAreaInset(edge: .bottom, spacing: 0) {
-                            if !zoomedOut && !places.isEmpty { nearbyCard }
+                        .safeAreaPadding(.bottom, showsCard ? 230 : 0)
+                        .overlay(alignment: .bottom) {
+                            if showsCard { nearbyCard }
                         }
                         .toolbar(.hidden, for: .navigationBar)
                         .navigationDestination(for: Place.self) { PlaceDetailView(place: $0) }
@@ -293,26 +298,46 @@ struct ExploreView: View {
         return places.sorted { d($0) < d($1) }
     }
 
+    private var showsCard: Bool { !zoomedOut && !places.isEmpty }
+
     /// Glass card: the count, then the tapped pin's place or the two nearest; pulled up, a longer list.
+    /// The handle row can be tapped or dragged: the list follows the finger and snaps open or closed.
     private var nearbyCard: some View {
         let list = nearestPlaces
+        let dragging = drag != 0
         let shown: [Place] = {
-            if let focused, let f = list.first(where: { $0.id == focused.id }) { return [f] }
-            return Array(list.prefix(expanded ? 30 : 2))
+            if let focused, let f = list.first(where: { $0.id == focused.id }), !dragging { return [f] }
+            return Array(list.prefix(expanded || dragging ? 30 : 2))
         }()
+        let collapsed = CGFloat(min(shown.count, 2)) * 88
+        let open = max(collapsed, min(420, CGFloat(min(list.count, 30)) * 88))
+        let height = min(open, max(collapsed, (expanded ? open : collapsed) - drag))
         return VStack(alignment: .leading, spacing: Spacing.xxs) {
-            Button { withAnimation(.snappy) { expanded.toggle(); focused = nil } } label: {
-                VStack(spacing: Spacing.xs) {
-                    Capsule().fill(Color.favsTextTertiary).frame(width: 36, height: 5)
-                    HStack {
-                        Text("\(list.count) places nearby").font(.headline).foregroundStyle(Color.favsTextPrimary)
-                        Spacer()
-                        Text("By distance").font(.subheadline).foregroundStyle(Color.favsAccent)
-                    }
+            VStack(spacing: Spacing.xs) {
+                Capsule().fill(Color.favsTextTertiary).frame(width: 36, height: 5)
+                HStack {
+                    Text("\(list.count) places nearby").font(.headline).foregroundStyle(Color.favsTextPrimary)
+                    Spacer()
+                    Text("By distance").font(.subheadline).foregroundStyle(Color.favsAccent)
                 }
-                .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .padding(.top, 10)
+            .contentShape(Rectangle())
+            .onTapGesture { withAnimation(.snappy) { expanded.toggle(); focused = nil } }
+            .gesture(
+                DragGesture(minimumDistance: 6)
+                    .updating($drag) { value, state, _ in state = value.translation.height }
+                    .onEnded { value in
+                        // Decide by where the finger was heading, so a short flick is enough.
+                        let travel = value.predictedEndTranslation.height
+                        withAnimation(.snappy) {
+                            if travel < -60 { expanded = true; focused = nil } else if travel > 60 { expanded = false }
+                        }
+                    }
+            )
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction { withAnimation(.snappy) { expanded.toggle(); focused = nil } }
             .accessibilityHint(LocalizedStringKey(expanded ? "Shows fewer places" : "Shows more places"))
             ScrollView {
                 VStack(spacing: 0) {
@@ -322,10 +347,10 @@ struct ExploreView: View {
                     }
                 }
             }
-            .scrollDisabled(!expanded)
-            .frame(maxHeight: expanded ? 420 : CGFloat(shown.count) * 88)
+            .scrollDisabled(!expanded || dragging)
+            .frame(height: focused != nil && !dragging && !expanded ? CGFloat(shown.count) * 88 : height)
         }
-        .padding(.top, 10).padding(.bottom, Spacing.sm).padding(.horizontal, Spacing.md)
+        .padding(.bottom, Spacing.sm).padding(.horizontal, Spacing.md)
         .favsGlass(in: RoundedRectangle(cornerRadius: 36, style: .continuous))
         .padding(.horizontal, Spacing.xs)
         .padding(.bottom, Spacing.xs)
