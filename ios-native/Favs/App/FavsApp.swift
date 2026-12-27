@@ -119,10 +119,12 @@ struct RootView: View {
     }
 }
 
-/// iPhone shows Ask as the round search tab; the iPad bar has room for its name.
+/// iPhone shows Ask as the round search tab; the iPad bar has room for its name, except on iPad mini:
+/// upright, the Russian names don't fit and the system would hide Ask behind an arrow.
 @available(iOS 18.0, *)
 @MainActor private var askRole: TabRole? {
-    UIDevice.current.userInterfaceIdiom == .pad ? nil : .search
+    let screen = UIScreen.main.bounds
+    return UIDevice.current.userInterfaceIdiom == .pad && min(screen.width, screen.height) > 760 ? nil : .search
 }
 
 /// Under the sections in the iPad sidebar: the biggest cities and the user's trips.

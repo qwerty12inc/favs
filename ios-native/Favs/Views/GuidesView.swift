@@ -87,8 +87,17 @@ struct GuidesView: View {
             .navigationDestination(for: Guide.self) { GuideDetailView(guide: $0) }
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0) }
             .onAppear { location.request() }
+            .onChange(of: location.location, initial: true) { startInUserCity() }
+            .onChange(of: catalog.cities.count) { startInUserCity() }
             .onChange(of: homeRequests) { path = NavigationPath() }
         }
+    }
+
+    /// Until a city is picked, the app opens in the one the user is in, the same 60 km as on the map.
+    private func startInUserCity() {
+        guard cityID.isEmpty, let here = location.location,
+              let c = catalog.nearestCity(to: here, within: 60_000) else { return }
+        cityID = c.id
     }
 
     /// iPad (design iPad 01 and 09): search beside the title, moods beside the event when there is

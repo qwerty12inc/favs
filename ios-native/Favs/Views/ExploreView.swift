@@ -533,7 +533,7 @@ struct ExploreView: View {
     private var titleCity: City? {
         guard let region else { return city }
         guard !zoomedOut else { return nil }
-        return nearestCity(to: CLLocation(latitude: region.center.latitude, longitude: region.center.longitude),
+        return catalog.nearestCity(to: CLLocation(latitude: region.center.latitude, longitude: region.center.longitude),
                            within: 40_000)
     }
 
@@ -562,16 +562,7 @@ struct ExploreView: View {
     private func openUserCity() {
         guard !openedAtUserLocation, !catalog.cities.isEmpty, let here = location.location else { return }
         openedAtUserLocation = true
-        if let c = nearestCity(to: here, within: 60_000) { jump(to: c) }
-    }
-
-    private func nearestCity(to point: CLLocation, within meters: CLLocationDistance) -> City? {
-        func distance(_ c: City) -> CLLocationDistance {
-            point.distance(from: CLLocation(latitude: c.center.latitude, longitude: c.center.longitude))
-        }
-        guard let nearest = catalog.cities.min(by: { distance($0) < distance($1) }),
-              distance(nearest) < meters else { return nil }
-        return nearest
+        if let c = catalog.nearestCity(to: here, within: 60_000) { jump(to: c) }
     }
 
     /// Moves the map to a city; the map then picks the places.

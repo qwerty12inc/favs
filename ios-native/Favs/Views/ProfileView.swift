@@ -240,16 +240,30 @@ struct ProfileView: View {
     }
 
     private var about: some View {
-        HStack(spacing: 4) {
-            Text("Favs \(version)")
-            Text("·")
-            Link("favs.website", destination: URL(string: "https://favs.website")!)
-            Text("·")
-            Link("Privacy policy", destination: URL(string: "https://favs.website/privacy")!)
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 4) {
+                aboutSite
+                Text("·")
+                privacyLink
+            }
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 4) { aboutSite }
+                privacyLink
+            }
         }
         .font(.footnote)
         .foregroundStyle(Color.favsTextTertiary)
         .tint(Color.favsTextTertiary)
+    }
+
+    @ViewBuilder private var aboutSite: some View {
+        Text("Favs \(version)")
+        Text("·")
+        Link("favs.website", destination: URL(string: "https://favs.website")!)
+    }
+
+    private var privacyLink: some View {
+        Link("Privacy policy", destination: URL(string: "https://favs.website/privacy")!)
     }
 }
 

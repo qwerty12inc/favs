@@ -1,3 +1,4 @@
+import CoreLocation
 import Foundation
 import Observation
 
@@ -76,6 +77,16 @@ final class CatalogStore {
 
     func city(id: String) -> City? {
         catalog.cities.first { $0.id == id }
+    }
+
+    /// The city closest to a point, or nil when even that one is too far.
+    func nearestCity(to point: CLLocation, within meters: CLLocationDistance) -> City? {
+        func distance(_ c: City) -> CLLocationDistance {
+            point.distance(from: CLLocation(latitude: c.center.latitude, longitude: c.center.longitude))
+        }
+        guard let nearest = catalog.cities.min(by: { distance($0) < distance($1) }),
+              distance(nearest) < meters else { return nil }
+        return nearest
     }
 
     /// Exhibitions on now first (ending soonest first), then upcoming ones by start date.
