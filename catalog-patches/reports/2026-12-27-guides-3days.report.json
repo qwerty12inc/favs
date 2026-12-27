@@ -1,0 +1,53 @@
+{
+  "patch": "catalog-patches/2026-12-27-guides-3days.json",
+  "mode": "publish",
+  "startedAt": "2026-12-27T11:29:39.117Z",
+  "dryRun": false,
+  "before": {
+    "cities": 24,
+    "places": 1591,
+    "guides": 0
+  },
+  "after": {
+    "cities": 24,
+    "places": 1734,
+    "guides": 23
+  },
+  "added": 143,
+  "skipped": 0,
+  "log": [
+    "added 143 places, skipped 0",
+    "add guide 3days-amsterdam",
+    "add guide 3days-barcelona",
+    "add guide 3days-belgrade",
+    "add guide 3days-berlin",
+    "add guide 3days-bucharest",
+    "add guide 3days-budapest",
+    "add guide 3days-dresden",
+    "add guide 3days-frankfurt",
+    "add guide 3days-hamburg",
+    "add guide 3days-istanbul",
+    "add guide 3days-leipzig",
+    "add guide 3days-limassol",
+    "add guide 3days-london",
+    "add guide 3days-madrid",
+    "add guide 3days-milan",
+    "add guide 3days-munich",
+    "add guide 3days-nicosia",
+    "add guide 3days-paris",
+    "add guide 3days-prague",
+    "add guide 3days-rome",
+    "add guide 3days-sofia",
+    "add guide 3days-vienna",
+    "add guide 3days-warsaw"
+  ],
+  "version": 1798370980,
+  "backup": "catalog/backup-2026-12-27T11-29-40-977Z.json",
+  "summary": "1591 -> 1734 places, 24 cities, 23 guides",
+  "served": {
+    "version": 1798370980,
+    "places": 1734
+  },
+  "ok": true,
+  "finishedAt": "2026-12-27T11:29:43.933Z"
+}

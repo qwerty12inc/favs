@@ -1,0 +1,31 @@
+{
+  "patch": "catalog-patches/2026-12-27-guide-cover-belgrade.json",
+  "mode": "publish",
+  "startedAt": "2026-12-27T18:03:51.455Z",
+  "dryRun": false,
+  "before": {
+    "cities": 25,
+    "places": 1809,
+    "guides": 23
+  },
+  "after": {
+    "cities": 25,
+    "places": 1809,
+    "guides": 23
+  },
+  "added": 0,
+  "skipped": 0,
+  "log": [
+    "added 0 places, skipped 0",
+    "update guide 3days-belgrade"
+  ],
+  "version": 1798394632,
+  "backup": "catalog/backup-2026-12-27T18-03-52-831Z.json",
+  "summary": "1809 -> 1809 places, 25 cities, 23 guides",
+  "served": {
+    "version": 1798394632,
+    "places": 1809
+  },
+  "ok": true,
+  "finishedAt": "2026-12-27T18:03:55.066Z"
+}

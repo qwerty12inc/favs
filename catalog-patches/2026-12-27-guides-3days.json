@@ -1,0 +1,4479 @@
+{
+ "version": 1,
+ "description": "3-day guides for 23 cities (Kyiv left out) and their new places",
+ "approvedBy": "Nikolai, decision card 2026-12-27 11:05 UTC (\"Все, кроме Киева\")",
+ "mode": "publish",
+ "addPlaces": [
+  {
+   "id": "8ac2059f-cb9c-5b6d-bfe8-ff6950fa26cc",
+   "name": "Toscanini",
+   "city": "amsterdam",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Long-running Italian restaurant in the Jordaan with an open kitchen and house-made pasta.",
+   "address": "Lindengracht 75, 1015 KD Amsterdam, Netherlands",
+   "coordinates": {
+    "latitude": 52.3801403,
+    "longitude": 4.8853789
+   },
+   "googlePlaceId": "ChIJ7dPqtc8JxkcR4xVnEim3qE0",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Toscanini&query_place_id=ChIJ7dPqtc8JxkcR4xVnEim3qE0",
+   "cuisines": [
+    "italian"
+   ],
+   "website": "http://restauranttoscanini.nl/"
+  },
+  {
+   "id": "e28c9194-c35b-5578-8dd0-d0a3c0f54c81",
+   "name": "Rijsel",
+   "city": "amsterdam",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Unfussy French-Flemish cooking in a plain dining room in Amsterdam East.",
+   "address": "Marcusstraat 52, 1091 TK Amsterdam, Netherlands",
+   "coordinates": {
+    "latitude": 52.3515689,
+    "longitude": 4.9129392
+   },
+   "googlePlaceId": "ChIJBYd4kYMJxkcRSbBh-PQYSY0",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Rijsel&query_place_id=ChIJBYd4kYMJxkcRSbBh-PQYSY0",
+   "cuisines": [
+    "french"
+   ],
+   "website": "http://www.rijsel.com/"
+  },
+  {
+   "id": "008fb19c-a9f3-5477-a2e4-e124a8595e82",
+   "name": "Café Binnenvisser",
+   "city": "amsterdam",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Neighbourhood wine bar and kitchen in Oud-West.",
+   "address": "Bilderdijkstraat 36, 1052 NB Amsterdam, Netherlands",
+   "coordinates": {
+    "latitude": 52.3715254,
+    "longitude": 4.8704009
+   },
+   "googlePlaceId": "ChIJF4kga98JxkcR5JZ8m0t42Ig",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Binnenvisser&query_place_id=ChIJF4kga98JxkcR5JZ8m0t42Ig",
+   "cuisines": [
+    "european"
+   ],
+   "website": "http://www.binnenvisser.nl/"
+  },
+  {
+   "id": "d8f7ebbb-51bf-5baa-9325-5701573cda7a",
+   "name": "The Frozen Fountain",
+   "city": "amsterdam",
+   "category": "shop",
+   "kind": "design_shop",
+   "labels": [],
+   "description": "Dutch design store on the Prinsengracht: furniture, lighting and ceramics.",
+   "address": "Prinsengracht 645, 1016 HV Amsterdam, Netherlands",
+   "coordinates": {
+    "latitude": 52.3674338,
+    "longitude": 4.8828506
+   },
+   "googlePlaceId": "ChIJu8AaocIJxkcR9O7Jku1612Y",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=The%20Frozen%20Fountain&query_place_id=ChIJu8AaocIJxkcR9O7Jku1612Y",
+   "website": "http://frozenfountain.com/"
+  },
+  {
+   "id": "3bcbecc4-a59b-5c77-b85d-92bbf8d9255c",
+   "name": "Athenaeum Boekhandel",
+   "city": "amsterdam",
+   "category": "shop",
+   "kind": "bookshop",
+   "labels": [],
+   "description": "Bookshop on Spui square with a well-known magazine selection.",
+   "address": "Spui 14-16, 1012 XA Amsterdam, Netherlands",
+   "coordinates": {
+    "latitude": 52.3689176,
+    "longitude": 4.8890656
+   },
+   "googlePlaceId": "ChIJPx5wj8EJxkcRhYWupdwEc1E",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Athenaeum%20Boekhandel&query_place_id=ChIJPx5wj8EJxkcRhYWupdwEc1E",
+   "website": "https://athenaeumscheltema.nl/athenaeum"
+  },
+  {
+   "id": "bc19e5b4-f025-5f9e-b02a-d0316bae726c",
+   "name": "Perdu",
+   "city": "amsterdam",
+   "category": "shop",
+   "kind": "bookshop",
+   "labels": [],
+   "description": "Poetry bookshop and small stage on a canal in the old centre.",
+   "address": "Kloveniersburgwal 86, 1012 CZ Amsterdam, Netherlands",
+   "coordinates": {
+    "latitude": 52.368976,
+    "longitude": 4.8962862
+   },
+   "googlePlaceId": "ChIJMa8Xmb8JxkcRwOSRvNThUGs",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Perdu&query_place_id=ChIJMa8Xmb8JxkcRwOSRvNThUGs",
+   "website": "http://www.perdu.nl/"
+  },
+  {
+   "id": "29cfb6de-a67f-5cdd-a0cb-1e3ec48eb22b",
+   "name": "Bar Cañete",
+   "city": "barcelona",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Lively tapas bar in the Raval; the best seats are along the counter.",
+   "address": "Carrer de la Unió 17, 08001 Barcelona, Spain",
+   "coordinates": {
+    "latitude": 41.3791528,
+    "longitude": 2.173125
+   },
+   "googlePlaceId": "ChIJGcsrQViipBIRY_vN9Piydxw",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Bar%20Ca%C3%B1ete&query_place_id=ChIJGcsrQViipBIRY_vN9Piydxw",
+   "cuisines": [
+    "spanish",
+    "tapas"
+   ],
+   "website": "http://www.barcanete.com/"
+  },
+  {
+   "id": "76e0dbd6-bf9c-52ee-a054-72d40947275a",
+   "name": "Bar Brutal",
+   "city": "barcelona",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Natural wine bar in El Born with a kitchen to match.",
+   "address": "Carrer de la Princesa 14, 08003 Barcelona, Spain",
+   "coordinates": {
+    "latitude": 41.3847866,
+    "longitude": 2.1799166
+   },
+   "googlePlaceId": "ChIJ0YTBHQCjpBIR5JCbmY649M8",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Bar%20Brutal&query_place_id=ChIJ0YTBHQCjpBIR5JCbmY649M8",
+   "cuisines": [
+    "mediterranean"
+   ],
+   "website": "https://barbrutal.com/"
+  },
+  {
+   "id": "02bc727f-61ef-57fa-b4a3-985f40e2fb90",
+   "name": "Gresca",
+   "city": "barcelona",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Contemporary Catalan bistro in the Eixample.",
+   "address": "Carrer de Provença 230, 08036 Barcelona, Spain",
+   "coordinates": {
+    "latitude": 41.3913159,
+    "longitude": 2.1571328
+   },
+   "googlePlaceId": "ChIJSTemK5CipBIRNV6PIhXQ3bk",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Gresca&query_place_id=ChIJSTemK5CipBIRNV6PIhXQ3bk",
+   "cuisines": [
+    "catalan"
+   ],
+   "website": "https://www.gresca.rest/"
+  },
+  {
+   "id": "bcac8469-7d36-5f04-9545-eb83f23d5ad1",
+   "name": "La Manual Alpargatera",
+   "city": "barcelona",
+   "category": "shop",
+   "kind": "shop",
+   "labels": [],
+   "description": "Traditional espadrille maker in the Gothic Quarter.",
+   "address": "Carrer d'Avinyó 7, 08002 Barcelona, Spain",
+   "coordinates": {
+    "latitude": 41.3815276,
+    "longitude": 2.1761392
+   },
+   "googlePlaceId": "ChIJ35ETbPiipBIR75TIMIjWxm4",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=La%20Manual%20Alpargatera&query_place_id=ChIJ35ETbPiipBIR75TIMIjWxm4",
+   "website": "https://lamanual.com/"
+  },
+  {
+   "id": "0eb09600-69cd-537c-8059-cbd6e6375708",
+   "name": "Casa Gispert",
+   "city": "barcelona",
+   "category": "shop",
+   "kind": "food_shop",
+   "labels": [],
+   "description": "Old-school grocer by Santa Maria del Mar, known for roasted nuts.",
+   "address": "Carrer dels Sombrerers 23, 08003 Barcelona, Spain",
+   "coordinates": {
+    "latitude": 41.3841133,
+    "longitude": 2.1819112
+   },
+   "googlePlaceId": "ChIJ45I_X_6ipBIRmqnFrgs5v-M",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Casa%20Gispert&query_place_id=ChIJ45I_X_6ipBIRmqnFrgs5v-M",
+   "website": "http://www.casagispert.com/"
+  },
+  {
+   "id": "126be226-e1ad-59bd-be95-ba92611bb0c5",
+   "name": "Llibreria Finestres",
+   "city": "barcelona",
+   "category": "shop",
+   "kind": "bookshop",
+   "labels": [],
+   "description": "Living-room-like bookshop in the Eixample.",
+   "address": "Carrer de la Diputació 249, 08007 Barcelona, Spain",
+   "coordinates": {
+    "latitude": 41.3889746,
+    "longitude": 2.1649334
+   },
+   "googlePlaceId": "ChIJUzf-FRKjpBIRisfnmv_ClSw",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Llibreria%20Finestres&query_place_id=ChIJUzf-FRKjpBIRisfnmv_ClSw",
+   "website": "https://www.llibreriafinestres.com/"
+  },
+  {
+   "id": "7b049f0f-5281-5c59-abd9-a2e281fca730",
+   "name": "Iva New Balkan Cuisine",
+   "city": "belgrade",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "New Balkan cooking in Vračar.",
+   "address": "Svetog Save 14, 11000 Beograd, Serbia",
+   "coordinates": {
+    "latitude": 44.8010036,
+    "longitude": 20.4670931
+   },
+   "googlePlaceId": "ChIJuWbCdsZ7WkcRy_h1tuAKFWs",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Iva%20New%20Balkan%20Cuisine&query_place_id=ChIJuWbCdsZ7WkcRy_h1tuAKFWs",
+   "cuisines": [
+    "serbian"
+   ],
+   "website": "https://newbalkancuisine.com/iva/"
+  },
+  {
+   "id": "7b9a8717-15a8-5458-9ca7-4ea940cc4030",
+   "name": "Znak Pitanja",
+   "city": "belgrade",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "The “?” kafana, a traditional Serbian tavern opposite the cathedral.",
+   "address": "Kralja Petra 6, 11000 Beograd, Serbia",
+   "coordinates": {
+    "latitude": 44.8176953,
+    "longitude": 20.4524884
+   },
+   "googlePlaceId": "ChIJZxALr01lWkcRT28_6Gm290Y",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Znak%20Pitanja&query_place_id=ChIJZxALr01lWkcRT28_6Gm290Y",
+   "cuisines": [
+    "serbian"
+   ],
+   "website": "http://www.znakpitanja.rs/"
+  },
+  {
+   "id": "7c9a8162-777d-5c03-ae2f-02f9b37f445e",
+   "name": "Homa Central Bistrot",
+   "city": "belgrade",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Modern bistro in Dorćol.",
+   "address": "Senjanina Ive 4, 11000 Beograd, Serbia",
+   "coordinates": {
+    "latitude": 44.8222584,
+    "longitude": 20.4681264
+   },
+   "googlePlaceId": "ChIJad_UGrZ6WkcR683VYjA5cPw",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Homa%20Central%20Bistrot&query_place_id=ChIJad_UGrZ6WkcR683VYjA5cPw",
+   "cuisines": [
+    "european"
+   ],
+   "website": "http://homa.rs/"
+  },
+  {
+   "id": "915483ff-3451-5ecd-8b1b-62a4cf2bbdb7",
+   "name": "Ambar",
+   "city": "belgrade",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Balkan small plates on the Sava riverfront.",
+   "address": "Karađorđeva 2, 11000 Beograd, Serbia",
+   "coordinates": {
+    "latitude": 44.819817,
+    "longitude": 20.448085
+   },
+   "googlePlaceId": "ChIJe2zyI09lWkcRt6hoUFCxsWU",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Ambar&query_place_id=ChIJe2zyI09lWkcRt6hoUFCxsWU",
+   "cuisines": [
+    "serbian"
+   ],
+   "website": "http://ambarrestaurant.rs/"
+  },
+  {
+   "id": "0e6bf7cc-51ef-54b9-8ee2-ae3b62ec0c65",
+   "name": "Belgrade Design District",
+   "city": "belgrade",
+   "category": "shop",
+   "kind": "shop",
+   "labels": [],
+   "description": "A cluster of small shops by local designers in a former shopping arcade.",
+   "address": "Čumićevo sokače 28, 11000 Beograd, Serbia",
+   "coordinates": {
+    "latitude": 44.814678,
+    "longitude": 20.4618753
+   },
+   "googlePlaceId": "ChIJz1sBHrJ6WkcRgXpiGXDx4Ek",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Belgrade%20Design%20District&query_place_id=ChIJz1sBHrJ6WkcRgXpiGXDx4Ek"
+  },
+  {
+   "id": "7a6f6ff1-a495-562e-ac09-195ee07b1555",
+   "name": "TRICIKL Gift Shop",
+   "city": "belgrade",
+   "category": "shop",
+   "kind": "shop",
+   "labels": [],
+   "description": "Gift shop near Republic Square.",
+   "address": "Francuska 5, 11000 Beograd, Serbia",
+   "coordinates": {
+    "latitude": 44.8173847,
+    "longitude": 20.462093
+   },
+   "googlePlaceId": "ChIJhQg00jJ7WkcR9YFksF9uMo4",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=TRICIKL%20Gift%20Shop&query_place_id=ChIJhQg00jJ7WkcR9YFksF9uMo4",
+   "website": "https://www.tricikl.rs/"
+  },
+  {
+   "id": "3f4ce9c0-fb21-56be-bbb5-206b8d51301b",
+   "name": "Jevremova25",
+   "city": "belgrade",
+   "category": "shop",
+   "kind": "shop",
+   "labels": [],
+   "description": "Designer showroom in Dorćol.",
+   "address": "Višnjićeva 4, 11000 Beograd, Serbia",
+   "coordinates": {
+    "latitude": 44.8209517,
+    "longitude": 20.4594042
+   },
+   "googlePlaceId": "ChIJqd1OyLR6WkcRe0VQ-eJahEY",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Jevremova25&query_place_id=ChIJqd1OyLR6WkcRe0VQ-eJahEY",
+   "website": "https://www.facebook.com/Jevremova25/"
+  },
+  {
+   "id": "1cba3369-25b0-5534-bf57-c2da02cd6631",
+   "name": "otto",
+   "city": "berlin",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Small plates and seasonal produce in a tiny Prenzlauer Berg room.",
+   "address": "Oderberger Str. 56, 10435 Berlin, Germany",
+   "coordinates": {
+    "latitude": 52.5381352,
+    "longitude": 13.4102036
+   },
+   "googlePlaceId": "ChIJc28fha5RqEcRZt7w7jkg0sM",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=otto&query_place_id=ChIJc28fha5RqEcRZt7w7jkg0sM",
+   "cuisines": [
+    "german"
+   ],
+   "website": "http://www.otto-berlin.net/"
+  },
+  {
+   "id": "689865f5-70ac-5658-989c-32e52cde0d6a",
+   "name": "Barra",
+   "city": "berlin",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Sharing plates and natural wine in Neukölln.",
+   "address": "Okerstraße 2, 12049 Berlin, Germany",
+   "coordinates": {
+    "latitude": 52.4743722,
+    "longitude": 13.4269388
+   },
+   "googlePlaceId": "ChIJB_3abhpPqEcR7aSBC7UCktY",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Barra&query_place_id=ChIJB_3abhpPqEcR7aSBC7UCktY",
+   "cuisines": [
+    "european"
+   ],
+   "website": "http://www.barraberlin.com/"
+  },
+  {
+   "id": "83b7855b-46e5-5813-975b-0201c4ce0615",
+   "name": "Paris Bar",
+   "city": "berlin",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Art-covered French brasserie, a Charlottenburg institution.",
+   "address": "Kantstraße 152, 10623 Berlin, Germany",
+   "coordinates": {
+    "latitude": 52.5054309,
+    "longitude": 13.326345
+   },
+   "googlePlaceId": "ChIJA_naUfxQqEcRJNqdN8hN03c",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Paris%20Bar&query_place_id=ChIJA_naUfxQqEcRJNqdN8hN03c",
+   "cuisines": [
+    "french"
+   ],
+   "website": "http://www.parisbar.net/"
+  },
+  {
+   "id": "c16de39c-938c-57ed-991d-1e990ca12685",
+   "name": "Markthalle Neun",
+   "city": "berlin",
+   "category": "shop",
+   "kind": "market",
+   "labels": [],
+   "description": "Historic Kreuzberg market hall with food stalls and producers.",
+   "address": "Eisenbahnstraße 42/43, 10997 Berlin, Germany",
+   "coordinates": {
+    "latitude": 52.502135,
+    "longitude": 13.4315988
+   },
+   "googlePlaceId": "ChIJvaZWgElOqEcRElWjL2P9AZg",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Markthalle%20Neun&query_place_id=ChIJvaZWgElOqEcRElWjL2P9AZg",
+   "website": "http://www.markthalleneun.de/"
+  },
+  {
+   "id": "677dc110-6ece-5b81-a658-13770ae23aad",
+   "name": "Voo Store",
+   "city": "berlin",
+   "category": "shop",
+   "kind": "concept_store",
+   "labels": [],
+   "description": "Concept store in a Kreuzberg courtyard.",
+   "address": "Oranienstraße 24, 10999 Berlin, Germany",
+   "coordinates": {
+    "latitude": 52.5011596,
+    "longitude": 13.4213275
+   },
+   "googlePlaceId": "ChIJ_UsTezROqEcRckmsnn3PMDk",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Voo%20Store&query_place_id=ChIJ_UsTezROqEcRckmsnn3PMDk",
+   "website": "https://www.voostore.com/"
+  },
+  {
+   "id": "270b43fa-7be1-5539-89c4-163e3eb0df51",
+   "name": "do you read me?!",
+   "city": "berlin",
+   "category": "shop",
+   "kind": "bookshop",
+   "labels": [],
+   "description": "Magazine and book shop on Mitte's gallery street.",
+   "address": "Auguststraße 28, 10117 Berlin, Germany",
+   "coordinates": {
+    "latitude": 52.5271033,
+    "longitude": 13.3977584
+   },
+   "googlePlaceId": "ChIJL7hzfOZRqEcRGPs5Zv4Md3M",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=do%20you%20read%20me%3F%21&query_place_id=ChIJL7hzfOZRqEcRGPs5Zv4Md3M",
+   "website": "http://www.doyoureadme.de/"
+  },
+  {
+   "id": "df8bae8e-3226-57a0-ad78-32ec3c59b88b",
+   "name": "Andreas Murkudis",
+   "city": "berlin",
+   "category": "shop",
+   "kind": "concept_store",
+   "labels": [],
+   "description": "Fashion and design in a gallery-like space off Potsdamer Strasse.",
+   "address": "Potsdamer Str. 81, 10785 Berlin, Germany",
+   "coordinates": {
+    "latitude": 52.501881,
+    "longitude": 13.365532
+   },
+   "googlePlaceId": "ChIJfS6OhUpQqEcRQSiYEOA7a1I",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Andreas%20Murkudis&query_place_id=ChIJfS6OhUpQqEcRQSiYEOA7a1I",
+   "website": "http://andreasmurkudis.com/"
+  },
+  {
+   "id": "102c7609-52dc-522a-9c3f-f6d8a158117f",
+   "name": "NOUA. Bucătărie Românească",
+   "city": "bucharest",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "New Romanian cuisine.",
+   "address": "Strada Popa Nan 7, 030167 București, Romania",
+   "coordinates": {
+    "latitude": 44.438456,
+    "longitude": 26.1233021
+   },
+   "googlePlaceId": "ChIJn3zY3tj_sUARGuMe7tmUURE",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=NOUA.%20Buc%C4%83t%C4%83rie%20Rom%C3%A2neasc%C4%83&query_place_id=ChIJn3zY3tj_sUARGuMe7tmUURE",
+   "cuisines": [
+    "romanian"
+   ],
+   "website": "http://www.nouarestaurant.ro/"
+  },
+  {
+   "id": "bb6fc7db-635a-5f85-9e0f-6ccf6c721938",
+   "name": "Lacrimi și Sfinți",
+   "city": "bucharest",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Romanian cooking in the Old Town.",
+   "address": "Strada Șepcari 16, 030167 București, Romania",
+   "coordinates": {
+    "latitude": 44.430558,
+    "longitude": 26.1028891
+   },
+   "googlePlaceId": "ChIJq6oaSj7_sUARj7jF0lIBv60",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Lacrimi%20%C8%99i%20Sfin%C8%9Bi&query_place_id=ChIJq6oaSj7_sUARj7jF0lIBv60",
+   "cuisines": [
+    "romanian"
+   ],
+   "website": "https://www.lacrimisisfinti.eu/"
+  },
+  {
+   "id": "ddce92f7-6aa4-5b2c-a44b-7783e7ed9eab",
+   "name": "Cărturești Carusel",
+   "city": "bucharest",
+   "category": "shop",
+   "kind": "bookshop",
+   "labels": [],
+   "description": "Multi-level bookshop in a restored Old Town building with white columns and galleries.",
+   "address": "Strada Lipscani 55, 030033 București, Romania",
+   "coordinates": {
+    "latitude": 44.4319847,
+    "longitude": 26.1016028
+   },
+   "googlePlaceId": "ChIJhXfcoD__sUARJfibT-6OyIA",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=C%C4%83rture%C8%99ti%20Carusel&query_place_id=ChIJhXfcoD__sUARJfibT-6OyIA",
+   "website": "http://carturesti.ro/"
+  },
+  {
+   "id": "1e6cd299-1841-575b-b2f8-ca479d140513",
+   "name": "Dizainăr",
+   "city": "bucharest",
+   "category": "shop",
+   "kind": "design_shop",
+   "labels": [],
+   "description": "Shop for Romanian design objects.",
+   "address": "Strada Puțul cu Plopi 17, 010177 București, Romania",
+   "coordinates": {
+    "latitude": 44.4410905,
+    "longitude": 26.0885667
+   },
+   "googlePlaceId": "ChIJz1iDXlr_sUARcxoHot_cC2s",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Dizain%C4%83r&query_place_id=ChIJz1iDXlr_sUARcxoHot_cC2s",
+   "website": "https://www.dizainar.com/"
+  },
+  {
+   "id": "1973c60c-5684-531f-81f4-26044d4f1fc5",
+   "name": "Mesteshukar ButiQ",
+   "city": "bucharest",
+   "category": "shop",
+   "kind": "craft_shop",
+   "labels": [],
+   "description": "Contemporary design made with Roma craftspeople.",
+   "address": "Bulevardul Mihail Kogălniceanu 12, București, Romania",
+   "coordinates": {
+    "latitude": 44.4348108,
+    "longitude": 26.0861812
+   },
+   "googlePlaceId": "ChIJJ3h6FeEDskARRM5sjegSJ6s",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Mesteshukar%20ButiQ&query_place_id=ChIJJ3h6FeEDskARRM5sjegSJ6s",
+   "website": "http://www.mbq.ro/"
+  },
+  {
+   "id": "63ef26aa-e049-580f-874d-5a25025e3f3e",
+   "name": "Rosenstein Vendéglő",
+   "city": "budapest",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Family-run Hungarian and Jewish cooking near Keleti station.",
+   "address": "Mosonyi u. 3, 1087 Budapest, Hungary",
+   "coordinates": {
+    "latitude": 47.4983761,
+    "longitude": 19.0822508
+   },
+   "googlePlaceId": "ChIJpwDuGIrcQUcREdXAMSsu5UQ",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Rosenstein%20Vend%C3%A9gl%C5%91&query_place_id=ChIJpwDuGIrcQUcREdXAMSsu5UQ",
+   "cuisines": [
+    "hungarian"
+   ],
+   "website": "http://rosenstein.hu/"
+  },
+  {
+   "id": "3ea08e0a-25f8-5114-aa37-42857cc45fe7",
+   "name": "Stand25 Bistro",
+   "city": "budapest",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Updated Hungarian classics below Buda Castle.",
+   "address": "Attila út 10, 1013 Budapest, Hungary",
+   "coordinates": {
+    "latitude": 47.4977391,
+    "longitude": 19.03276
+   },
+   "googlePlaceId": "ChIJrSkvahPcQUcRVYHeK8y0vHM",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Stand25%20Bistro&query_place_id=ChIJrSkvahPcQUcRVYHeK8y0vHM",
+   "cuisines": [
+    "hungarian"
+   ],
+   "website": "https://stand25.hu/"
+  },
+  {
+   "id": "b79d2027-fde3-5ae9-bcde-7bfe311a09c9",
+   "name": "Két Szerecsen",
+   "city": "budapest",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "All-day bistro off Andrássy Avenue.",
+   "address": "Nagymező u. 14, 1065 Budapest, Hungary",
+   "coordinates": {
+    "latitude": 47.5028236,
+    "longitude": 19.0609448
+   },
+   "googlePlaceId": "ChIJt4qHBGzcQUcRkD2LziS0IBs",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=K%C3%A9t%20Szerecsen&query_place_id=ChIJt4qHBGzcQUcRkD2LziS0IBs",
+   "cuisines": [
+    "mediterranean"
+   ],
+   "website": "http://ketszerecsen.hu/"
+  },
+  {
+   "id": "c380cfdd-014f-5f56-943b-fa6b2b3762c9",
+   "name": "Rododendron Art & Design Shop",
+   "city": "budapest",
+   "category": "shop",
+   "kind": "design_shop",
+   "labels": [],
+   "description": "Prints, jewellery and objects by Hungarian designers.",
+   "address": "Semmelweis utca 19, 1052 Budapest, Hungary",
+   "coordinates": {
+    "latitude": 47.4954039,
+    "longitude": 19.0575817
+   },
+   "googlePlaceId": "ChIJvXy7zEPcQUcRdNwcCt6uJTs",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Rododendron%20Art%20%26%20Design%20Shop&query_place_id=ChIJvXy7zEPcQUcRdNwcCt6uJTs",
+   "website": "http://www.rodoart.com/"
+  },
+  {
+   "id": "b0f1d7a7-6fc7-514b-8719-439013e0736c",
+   "name": "Paloma Artspace",
+   "city": "budapest",
+   "category": "shop",
+   "kind": "shop",
+   "labels": [],
+   "description": "Independent fashion and jewellery designers around an old courtyard.",
+   "address": "Kossuth Lajos u. 14-16, 1052 Budapest, Hungary",
+   "coordinates": {
+    "latitude": 47.4939878,
+    "longitude": 19.0577609
+   },
+   "googlePlaceId": "ChIJe9fZIvfdQUcREuq3JWU730E",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Paloma%20Artspace&query_place_id=ChIJe9fZIvfdQUcREuq3JWU730E",
+   "website": "http://www.palomaartspace.com/"
+  },
+  {
+   "id": "9ec64560-d203-59d7-9f9c-efa1ca084285",
+   "name": "Írók Boltja",
+   "city": "budapest",
+   "category": "shop",
+   "kind": "bookshop",
+   "labels": [],
+   "description": "The “Writers' Bookshop”, a literary address on Andrássy Avenue.",
+   "address": "Andrássy út 45, 1061 Budapest, Hungary",
+   "coordinates": {
+    "latitude": 47.5041667,
+    "longitude": 19.0622222
+   },
+   "googlePlaceId": "ChIJRczeKGzcQUcRqv4i2bfepD4",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=%C3%8Dr%C3%B3k%20Boltja&query_place_id=ChIJRczeKGzcQUcRqv4i2bfepD4",
+   "website": "http://www.irokboltja.hu/"
+  },
+  {
+   "id": "976db903-c892-5568-b11e-79080c4849dc",
+   "name": "Genuss-Atelier",
+   "city": "dresden",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Relaxed fine dining on Bautzner Strasse.",
+   "address": "Bautzner Str. 149, 01099 Dresden, Germany",
+   "coordinates": {
+    "latitude": 51.0676276,
+    "longitude": 13.7760473
+   },
+   "googlePlaceId": "ChIJeU-U6jLPCUcRxJrBSPAOAdo",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Genuss-Atelier&query_place_id=ChIJeU-U6jLPCUcRxJrBSPAOAdo",
+   "cuisines": [
+    "german"
+   ],
+   "website": "https://www.genuss-atelier.net/de/"
+  },
+  {
+   "id": "1007fa5a-2177-5411-bb38-859282be63bc",
+   "name": "Raskolnikoff",
+   "city": "dresden",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Artist-minded Neustadt restaurant with a courtyard garden.",
+   "address": "Böhmische Str. 34, 01099 Dresden, Germany",
+   "coordinates": {
+    "latitude": 51.06439,
+    "longitude": 13.75497
+   },
+   "googlePlaceId": "ChIJlwwKMDnPCUcRgMyiH5j4nTQ",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Raskolnikoff&query_place_id=ChIJlwwKMDnPCUcRgMyiH5j4nTQ",
+   "cuisines": [
+    "european"
+   ],
+   "website": "http://www.raskolnikoff.de/"
+  },
+  {
+   "id": "85fd5e0e-f9f0-5973-84b6-a9e4213dbd6a",
+   "name": "lila Soße",
+   "city": "dresden",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "New German cooking inside the Kunsthofpassage courtyards.",
+   "address": "Alaunstraße 70, 01099 Dresden, Germany",
+   "coordinates": {
+    "latitude": 51.0681687,
+    "longitude": 13.7536534
+   },
+   "googlePlaceId": "ChIJ025-TzzPCUcR4T41nl5x_4o",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=lila%20So%C3%9Fe&query_place_id=ChIJ025-TzzPCUcR4T41nl5x_4o",
+   "cuisines": [
+    "german"
+   ],
+   "website": "http://www.lilasosse.de/"
+  },
+  {
+   "id": "a9132ab8-68fe-5d10-ab51-c7dada11a165",
+   "name": "Pfunds Molkerei",
+   "city": "dresden",
+   "category": "shop",
+   "kind": "food_shop",
+   "labels": [],
+   "description": "Historic dairy shop covered in hand-painted tiles.",
+   "address": "Bautzner Str. 79, 01099 Dresden, Germany",
+   "coordinates": {
+    "latitude": 51.0637639,
+    "longitude": 13.7598407
+   },
+   "googlePlaceId": "ChIJg5BExjnPCUcRWrT2Y8gp9cQ",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Pfunds%20Molkerei&query_place_id=ChIJg5BExjnPCUcRWrT2Y8gp9cQ",
+   "website": "https://www.pfunds.de/"
+  },
+  {
+   "id": "f85a97a8-f57b-538e-9a36-4ec867f7c528",
+   "name": "Vagabundobjects Concept Store",
+   "city": "dresden",
+   "category": "shop",
+   "kind": "concept_store",
+   "labels": [],
+   "description": "Independent concept store in the Neustadt.",
+   "address": "Bautzner Str. 23-25, 01099 Dresden, Germany",
+   "coordinates": {
+    "latitude": 51.063299,
+    "longitude": 13.751101
+   },
+   "googlePlaceId": "ChIJhVUrac_PCUcRBMOdlj1y30s",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Vagabundobjects%20Concept%20Store&query_place_id=ChIJhVUrac_PCUcRBMOdlj1y30s",
+   "website": "https://www.vagabundobjects.com/"
+  },
+  {
+   "id": "be6aec65-7773-587c-98bc-8d3484ece875",
+   "name": "Mjuuk Conceptstore",
+   "city": "dresden",
+   "category": "shop",
+   "kind": "concept_store",
+   "labels": [],
+   "description": "Small concept store on Böhmische Strasse.",
+   "address": "Böhmische Str. 10A, 01099 Dresden, Germany",
+   "coordinates": {
+    "latitude": 51.0652276,
+    "longitude": 13.7517484
+   },
+   "googlePlaceId": "ChIJ63mX28PPCUcRA9kdhJed30k",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Mjuuk%20Conceptstore&query_place_id=ChIJ63mX28PPCUcRA9kdhJed30k",
+   "website": "http://www.mjuuk.de/"
+  },
+  {
+   "id": "471688ee-696f-52d2-bb65-f4125d3fc582",
+   "name": "Offline Shop",
+   "city": "dresden",
+   "category": "shop",
+   "kind": "shop",
+   "labels": [],
+   "description": "Independent shop on Königsbrücker Strasse.",
+   "address": "Königsbrücker Str. 38, 01099 Dresden, Germany",
+   "coordinates": {
+    "latitude": 51.0684042,
+    "longitude": 13.7482981
+   },
+   "googlePlaceId": "ChIJJ9skBwDPCUcRl79h4l0OPmg",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Offline%20Shop&query_place_id=ChIJJ9skBwDPCUcRl79h4l0OPmg",
+   "website": "https://www.offlineshop-dresden.de/"
+  },
+  {
+   "id": "71c3f542-22b9-5f3a-82a2-ec478e474a0f",
+   "name": "Emma Metzler",
+   "city": "frankfurt",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Seasonal restaurant in the park by the Museum Angewandte Kunst.",
+   "address": "Schaumainkai 17, 60594 Frankfurt am Main, Germany",
+   "coordinates": {
+    "latitude": 50.1060209,
+    "longitude": 8.6808908
+   },
+   "googlePlaceId": "ChIJoXmmWB0MvUcRsPlX5t8EG18",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Emma%20Metzler&query_place_id=ChIJoXmmWB0MvUcRsPlX5t8EG18",
+   "cuisines": [
+    "german"
+   ],
+   "website": "http://www.emmametzler.de/"
+  },
+  {
+   "id": "f4944736-ca0e-57fb-b4d3-03c70cdac01e",
+   "name": "Bar Shuka",
+   "city": "frankfurt",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Israeli-style sharing plates in the Bahnhofsviertel.",
+   "address": "Niddastraße 56, 60329 Frankfurt am Main, Germany",
+   "coordinates": {
+    "latitude": 50.1095119,
+    "longitude": 8.6634023
+   },
+   "googlePlaceId": "ChIJN9c3tOEJvUcRwYqp_Q6a1hg",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Bar%20Shuka&query_place_id=ChIJN9c3tOEJvUcRwYqp_Q6a1hg",
+   "cuisines": [
+    "israeli"
+   ],
+   "website": "http://www.barshuka.com/"
+  },
+  {
+   "id": "76382828-3ac3-58b0-baff-6b9e0dbb1d8b",
+   "name": "Apfelwein Wagner",
+   "city": "frankfurt",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Classic Sachsenhausen apple-wine tavern with long shared tables.",
+   "address": "Schweizer Str. 71, 60594 Frankfurt am Main, Germany",
+   "coordinates": {
+    "latitude": 50.1005298,
+    "longitude": 8.6819641
+   },
+   "googlePlaceId": "ChIJA6jFjxsMvUcR_1WAmNA47vo",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Apfelwein%20Wagner&query_place_id=ChIJA6jFjxsMvUcR_1WAmNA47vo",
+   "cuisines": [
+    "german"
+   ],
+   "website": "http://www.apfelwein-wagner.com/"
+  },
+  {
+   "id": "0f2670b3-33b8-5e78-b333-25b4b211dc7e",
+   "name": "Bar & Restaurant naïv",
+   "city": "frankfurt",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Craft beer, wine and a compact menu in the old town.",
+   "address": "Fahrgasse 4, 60311 Frankfurt am Main, Germany",
+   "coordinates": {
+    "latitude": 50.1102826,
+    "longitude": 8.6874096
+   },
+   "googlePlaceId": "ChIJBWv5Q8QPvUcRdwvxupGaivs",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Bar%20%26%20Restaurant%20na%C3%AFv&query_place_id=ChIJBWv5Q8QPvUcRdwvxupGaivs",
+   "cuisines": [
+    "european"
+   ],
+   "website": "https://naiv.world/naiv"
+  },
+  {
+   "id": "66a6486b-46a4-5eb8-a782-5af1756fb7bc",
+   "name": "Kleinmarkthalle",
+   "city": "frankfurt",
+   "category": "shop",
+   "kind": "market",
+   "labels": [],
+   "description": "The city's covered food market, busiest at lunch.",
+   "address": "Hasengasse 5-7, 60311 Frankfurt am Main, Germany",
+   "coordinates": {
+    "latitude": 50.112667,
+    "longitude": 8.682885
+   },
+   "googlePlaceId": "ChIJo7fTu6UOvUcR_KeTxloUC20",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Kleinmarkthalle&query_place_id=ChIJo7fTu6UOvUcR_KeTxloUC20",
+   "website": "https://kleinmarkthalle.de/"
+  },
+  {
+   "id": "936e7665-31d8-507f-8cf4-2210ba8d62cb",
+   "name": "Buchhandlung Walther König",
+   "city": "frankfurt",
+   "category": "shop",
+   "kind": "bookshop",
+   "labels": [],
+   "description": "Art, design and architecture books beside the market hall.",
+   "address": "Hasengasse 5-7, 60311 Frankfurt am Main, Germany",
+   "coordinates": {
+    "latitude": 50.1127162,
+    "longitude": 8.6839149
+   },
+   "googlePlaceId": "ChIJtZdxvwMMvUcRZl6SCd5QfVo",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Buchhandlung%20Walther%20K%C3%B6nig&query_place_id=ChIJtZdxvwMMvUcRZl6SCd5QfVo",
+   "website": "http://www.buchhandlung-walther-koenig.de/"
+  },
+  {
+   "id": "97008541-3d03-5c31-a817-c5735a18e83f",
+   "name": "Ookoko Concept Store",
+   "city": "frankfurt",
+   "category": "shop",
+   "kind": "concept_store",
+   "labels": [],
+   "description": "Concept store on Sachsenhausen's Brückenstrasse.",
+   "address": "Brückenstraße 33, 60594 Frankfurt am Main, Germany",
+   "coordinates": {
+    "latitude": 50.10476,
+    "longitude": 8.68746
+   },
+   "googlePlaceId": "ChIJNzbzPh4MvUcRtyPAMQqQMNI",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Ookoko%20Concept%20Store&query_place_id=ChIJNzbzPh4MvUcRtyPAMQqQMNI",
+   "website": "http://www.ookoko.com/"
+  },
+  {
+   "id": "4e3b8f7d-e245-59ab-afd0-b214a66bab70",
+   "name": "Restaurant Nil",
+   "city": "hamburg",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Seasonal cooking on Neuer Pferdemarkt, between St. Pauli and Schanze.",
+   "address": "Neuer Pferdemarkt 5, 20359 Hamburg, Germany",
+   "coordinates": {
+    "latitude": 53.5562931,
+    "longitude": 9.9632767
+   },
+   "googlePlaceId": "ChIJS1pUW2mPsUcR0BfCHkb8lxo",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Restaurant%20Nil&query_place_id=ChIJS1pUW2mPsUcR0BfCHkb8lxo",
+   "cuisines": [
+    "german"
+   ],
+   "website": "http://www.restaurant-nil.de/"
+  },
+  {
+   "id": "6fcb27da-5301-58e0-be42-274ecd9760d6",
+   "name": "Bullerei",
+   "city": "hamburg",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Tim Mälzer's restaurant in a former livestock hall.",
+   "address": "Lagerstraße 34b, 20357 Hamburg, Germany",
+   "coordinates": {
+    "latitude": 53.5629733,
+    "longitude": 9.9661982
+   },
+   "googlePlaceId": "ChIJc-iuh0GPsUcR1luqQ1J8FxQ",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Bullerei&query_place_id=ChIJc-iuh0GPsUcR1luqQ1J8FxQ",
+   "cuisines": [
+    "german"
+   ],
+   "website": "https://bullerei.com/"
+  },
+  {
+   "id": "cca955f2-6519-5c8d-98cc-2791e422f3aa",
+   "name": "Café Paris",
+   "city": "hamburg",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "French brasserie under a tiled ceiling next to the town hall.",
+   "address": "Rathausstraße 4, 20095 Hamburg, Germany",
+   "coordinates": {
+    "latitude": 53.5498418,
+    "longitude": 9.9943173
+   },
+   "googlePlaceId": "ChIJreRy9hyPsUcRVVihoI35wEw",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Paris&query_place_id=ChIJreRy9hyPsUcRVVihoI35wEw",
+   "cuisines": [
+    "french"
+   ],
+   "website": "http://www.cafeparis.net/"
+  },
+  {
+   "id": "01423a2c-01e5-562d-b092-f22addb54573",
+   "name": "Hanseplatte",
+   "city": "hamburg",
+   "category": "shop",
+   "kind": "record_shop",
+   "labels": [],
+   "description": "Records and goods made in Hamburg.",
+   "address": "Neuer Kamp 32, 20357 Hamburg, Germany",
+   "coordinates": {
+    "latitude": 53.5582106,
+    "longitude": 9.9684658
+   },
+   "googlePlaceId": "ChIJRydgILO8Y0ERyPUXXS6XoJU",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Hanseplatte&query_place_id=ChIJRydgILO8Y0ERyPUXXS6XoJU",
+   "website": "https://hanseplatte.de/"
+  },
+  {
+   "id": "6139d847-e96a-584a-9591-c4dc4be827b0",
+   "name": "Human Empire Shop",
+   "city": "hamburg",
+   "category": "shop",
+   "kind": "design_shop",
+   "labels": [],
+   "description": "Posters, prints and paper goods in the Schanze.",
+   "address": "Schulterblatt 132, 20357 Hamburg, Germany",
+   "coordinates": {
+    "latitude": 53.5655837,
+    "longitude": 9.9591323
+   },
+   "googlePlaceId": "ChIJ49ACulyPsUcRix_i81T_pgg",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Human%20Empire%20Shop&query_place_id=ChIJ49ACulyPsUcRix_i81T_pgg",
+   "website": "http://humanempireshop.com/"
+  },
+  {
+   "id": "751da4a9-9da5-5898-8c5f-2f65ed1418e3",
+   "name": "Felix Jud",
+   "city": "hamburg",
+   "category": "shop",
+   "kind": "bookshop",
+   "labels": [],
+   "description": "Traditional bookshop, antiquarian and art dealer in the centre.",
+   "address": "Neuer Wall 13, 20354 Hamburg, Germany",
+   "coordinates": {
+    "latitude": 53.5522117,
+    "longitude": 9.9921767
+   },
+   "googlePlaceId": "ChIJzwx98BuPsUcRNkWo4ScGPgU",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Felix%20Jud&query_place_id=ChIJzwx98BuPsUcRNkWo4ScGPgU",
+   "website": "http://www.felix-jud.de/"
+  },
+  {
+   "id": "22bf5c83-31e2-596e-a173-125b79b89eb6",
+   "name": "Karaköy Lokantası",
+   "city": "istanbul",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Turkish home cooking by day and meze in the evening, in a turquoise-tiled room.",
+   "address": "Kemankeş Cd. 57, 34425 Beyoğlu/İstanbul, Türkiye",
+   "coordinates": {
+    "latitude": 41.0247498,
+    "longitude": 28.9801935
+   },
+   "googlePlaceId": "ChIJr6PRGd25yhQR2VYidbg9zyQ",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Karak%C3%B6y%20Lokantas%C4%B1&query_place_id=ChIJr6PRGd25yhQR2VYidbg9zyQ",
+   "cuisines": [
+    "turkish"
+   ],
+   "website": "http://www.karakoylokantasi.com/"
+  },
+  {
+   "id": "b0923d74-f9df-5c3e-a884-baf657b23ed7",
+   "name": "Çiya Sofrası",
+   "city": "istanbul",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Regional Anatolian dishes by the Kadıköy market.",
+   "address": "Güneşlibahçe Sok., 34710 Kadıköy/İstanbul, Türkiye",
+   "coordinates": {
+    "latitude": 40.989254,
+    "longitude": 29.0241904
+   },
+   "googlePlaceId": "ChIJhToLome4yhQRE1EMuLSuqlg",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=%C3%87iya%20Sofras%C4%B1&query_place_id=ChIJhToLome4yhQRE1EMuLSuqlg",
+   "cuisines": [
+    "turkish"
+   ],
+   "website": "http://www.ciya.com.tr/"
+  },
+  {
+   "id": "a45d676c-98fc-590f-b6fe-03db0221c35d",
+   "name": "Yeni Lokanta",
+   "city": "istanbul",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Modern take on Anatolian cooking just off İstiklal.",
+   "address": "Kumbaracı Yokuşu 66/B, 34433 Beyoğlu/İstanbul, Türkiye",
+   "coordinates": {
+    "latitude": 41.0295319,
+    "longitude": 28.9756319
+   },
+   "googlePlaceId": "ChIJpfAaheC5yhQRWDl3LVDNp04",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Yeni%20Lokanta&query_place_id=ChIJpfAaheC5yhQRWDl3LVDNp04",
+   "cuisines": [
+    "turkish"
+   ],
+   "website": "http://www.yenilokanta.com/"
+  },
+  {
+   "id": "0475a4c4-56aa-54e9-a7a0-f0cda7b4e8f5",
+   "name": "Minoa Pera",
+   "city": "istanbul",
+   "category": "shop",
+   "kind": "bookshop",
+   "labels": [],
+   "description": "Bookshop and café in Pera.",
+   "address": "Meşrutiyet Cd. 99, 34430 Beyoğlu/İstanbul, Türkiye",
+   "coordinates": {
+    "latitude": 41.029924,
+    "longitude": 28.97326
+   },
+   "googlePlaceId": "ChIJqyBtv6O5yhQRAbGKie2Fe4Q",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Minoa%20Pera&query_place_id=ChIJqyBtv6O5yhQRAbGKie2Fe4Q",
+   "website": "https://minoa.com/"
+  },
+  {
+   "id": "2ec71a4b-169b-51bf-8593-ae76684e23fa",
+   "name": "Hiç Contemporary Crafts",
+   "city": "istanbul",
+   "category": "shop",
+   "kind": "craft_shop",
+   "labels": [],
+   "description": "Contemporary crafts, textiles and ceramics near Galata.",
+   "address": "Lüleci Hendek Cd. 35, 34425 Beyoğlu/İstanbul, Türkiye",
+   "coordinates": {
+    "latitude": 41.0262804,
+    "longitude": 28.9775726
+   },
+   "googlePlaceId": "ChIJ5yjE6d25yhQRrdc0MC5bQVM",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Hi%C3%A7%20Contemporary%20Crafts&query_place_id=ChIJ5yjE6d25yhQRrdc0MC5bQVM"
+  },
+  {
+   "id": "0fbd05d7-f820-5f23-a659-109604ac1de8",
+   "name": "Dhoku",
+   "city": "istanbul",
+   "category": "shop",
+   "kind": "craft_shop",
+   "labels": [],
+   "description": "Modern carpets and kilims inside the Grand Bazaar.",
+   "address": "Takkeciler Sk. 58-60, 34126 Fatih/İstanbul, Türkiye",
+   "coordinates": {
+    "latitude": 41.0105268,
+    "longitude": 28.9680471
+   },
+   "googlePlaceId": "ChIJU96fepG5yhQRX4gIi9PquJ8",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Dhoku&query_place_id=ChIJU96fepG5yhQRX4gIi9PquJ8",
+   "website": "http://www.dhoku.com/"
+  },
+  {
+   "id": "01525c7f-8204-5d89-befc-a90892402b10",
+   "name": "Auerbachs Keller",
+   "city": "leipzig",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Historic cellar restaurant made famous by Goethe's Faust.",
+   "address": "Grimmaische Str. 2-4, 04109 Leipzig, Germany",
+   "coordinates": {
+    "latitude": 51.3396848,
+    "longitude": 12.3754921
+   },
+   "googlePlaceId": "ChIJq4gT_yP4pkcRaivi1YYzVns",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Auerbachs%20Keller&query_place_id=ChIJq4gT_yP4pkcRaivi1YYzVns",
+   "cuisines": [
+    "german"
+   ],
+   "website": "https://www.auerbachs-keller-leipzig.de/"
+  },
+  {
+   "id": "5892de14-379e-5101-9f11-3c32abca9b9b",
+   "name": "PILOT",
+   "city": "leipzig",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Relaxed restaurant and bar beside the city theatre.",
+   "address": "Bosestraße 1, 04109 Leipzig, Germany",
+   "coordinates": {
+    "latitude": 51.3404878,
+    "longitude": 12.3690277
+   },
+   "googlePlaceId": "ChIJ42JYrSD4pkcRJ79_2Njt0-c",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=PILOT&query_place_id=ChIJ42JYrSD4pkcRJ79_2Njt0-c",
+   "cuisines": [
+    "german"
+   ],
+   "website": "https://pilot-leipzig.de/"
+  },
+  {
+   "id": "cc1ea986-0f95-5686-bbbf-6306435830e3",
+   "name": "Kaiserbad",
+   "city": "leipzig",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Restaurant and beer garden by the canal in Plagwitz.",
+   "address": "Karl-Heine-Straße 93, 04229 Leipzig, Germany",
+   "coordinates": {
+    "latitude": 51.3300335,
+    "longitude": 12.3307032
+   },
+   "googlePlaceId": "ChIJI10fX6D3pkcRH_ooRd9TCo4",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Kaiserbad&query_place_id=ChIJI10fX6D3pkcRH_ooRd9TCo4",
+   "cuisines": [
+    "european"
+   ],
+   "website": "https://www.kaiserbad-leipzig.de/"
+  },
+  {
+   "id": "3da8b627-ffba-5604-aa47-bbd67361053b",
+   "name": "Tschau Tschüssi",
+   "city": "leipzig",
+   "category": "shop",
+   "kind": "shop",
+   "labels": [],
+   "description": "Gifts, paper goods and small design finds.",
+   "address": "Kolonnadenstraße 19, 04109 Leipzig, Germany",
+   "coordinates": {
+    "latitude": 51.3379356,
+    "longitude": 12.3661096
+   },
+   "googlePlaceId": "ChIJzd-ewi_4pkcR5_jG2LFyu-A",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Tschau%20Tsch%C3%BCssi&query_place_id=ChIJzd-ewi_4pkcR5_jG2LFyu-A",
+   "website": "https://www.tschau-tschuessi.de/"
+  },
+  {
+   "id": "161ba8aa-9ed8-5677-9e3a-1e5135f975b7",
+   "name": "Rotorbooks",
+   "city": "leipzig",
+   "category": "shop",
+   "kind": "bookshop",
+   "labels": [],
+   "description": "Bookshop for art, theory and design.",
+   "address": "Kolonnadenstraße 5-7, 04109 Leipzig, Germany",
+   "coordinates": {
+    "latitude": 51.3379672,
+    "longitude": 12.3674908
+   },
+   "googlePlaceId": "ChIJedY1lkb5pkcR9FVKaeNJ2S4",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Rotorbooks&query_place_id=ChIJedY1lkb5pkcR9FVKaeNJ2S4",
+   "website": "http://www.rotorbooks.de/"
+  },
+  {
+   "id": "a453efb8-fb58-5a9e-9d59-a6809ee17ab5",
+   "name": "Old Port Hotel",
+   "city": "limassol",
+   "category": "stay",
+   "kind": "hotel",
+   "labels": [],
+   "description": "Hotel in the old town, steps from the castle and the old port.",
+   "address": "Dimitri Mitropoulou 7-9, 3036 Limassol, Cyprus",
+   "coordinates": {
+    "latitude": 34.6725198,
+    "longitude": 33.0427167
+   },
+   "googlePlaceId": "ChIJhdx3wU0z5xQRgF_jEQkXDdk",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Old%20Port%20Hotel&query_place_id=ChIJhdx3wU0z5xQRgF_jEQkXDdk",
+   "website": "https://oldporthotel.com.cy/"
+  },
+  {
+   "id": "84ebad9d-acc1-5ce5-a0ff-2e4caee40a51",
+   "name": "Dionysus Mansion",
+   "city": "limassol",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Restaurant and wine in an old town mansion.",
+   "address": "16th June 1943 Street 5, 3022 Limassol, Cyprus",
+   "coordinates": {
+    "latitude": 34.678927,
+    "longitude": 33.0395822
+   },
+   "googlePlaceId": "ChIJq5ppJwQz5xQRB270VCoua7k",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Dionysus%20Mansion&query_place_id=ChIJq5ppJwQz5xQRB270VCoua7k",
+   "cuisines": [
+    "mediterranean"
+   ],
+   "website": "http://www.dionysusmansion.com/"
+  },
+  {
+   "id": "72d52d5f-c843-5b01-9e46-54c79f5e25a8",
+   "name": "Karatello Tavern",
+   "city": "limassol",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Cypriot meze in a converted carob mill next to the castle.",
+   "address": "Lanitis Carob Mill, Vasilissis St, 3042 Limassol, Cyprus",
+   "coordinates": {
+    "latitude": 34.6720431,
+    "longitude": 33.0412267
+   },
+   "googlePlaceId": "ChIJ3RLjP1Mz5xQRCjL7ZF2mnrs",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Karatello%20Tavern&query_place_id=ChIJ3RLjP1Mz5xQRCjL7ZF2mnrs",
+   "cuisines": [
+    "cypriot"
+   ],
+   "website": "http://www.carobmill-restaurants.com/"
+  },
+  {
+   "id": "d3c23803-2db2-5641-a78e-8b09add4da47",
+   "name": "Meze Taverna",
+   "city": "limassol",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Small taverna in the old town for a long meze dinner.",
+   "address": "Agiou Andreou 209, 3036 Limassol, Cyprus",
+   "coordinates": {
+    "latitude": 34.6764937,
+    "longitude": 33.0475766
+   },
+   "googlePlaceId": "ChIJ9eIcDBsz5xQR0UyVk2djSuc",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Meze%20Taverna&query_place_id=ChIJ9eIcDBsz5xQR0UyVk2djSuc",
+   "cuisines": [
+    "cypriot"
+   ],
+   "website": "http://www.mezetaverna.com/"
+  },
+  {
+   "id": "5a2beb6f-c803-5b96-ac01-1ce0a509608f",
+   "name": "Koutsakotira",
+   "city": "limassol",
+   "category": "shop",
+   "kind": "concept_store",
+   "labels": [],
+   "description": "Concept store on the old town's main shopping street.",
+   "address": "Agiou Andreou 29, 3036 Limassol, Cyprus",
+   "coordinates": {
+    "latitude": 34.6737146,
+    "longitude": 33.0430083
+   },
+   "googlePlaceId": "ChIJywjyeAUz5xQRiabejKzeMGg",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Koutsakotira&query_place_id=ChIJywjyeAUz5xQRiabejKzeMGg"
+  },
+  {
+   "id": "aa904b44-91f8-52be-9899-21612d15e999",
+   "name": "Fosaki Pottery Studio & Shop",
+   "city": "limassol",
+   "category": "shop",
+   "kind": "craft_shop",
+   "labels": [],
+   "description": "Working pottery studio with a shop.",
+   "address": "Genethliou Mitella 34, 3036 Limassol, Cyprus",
+   "coordinates": {
+    "latitude": 34.6732093,
+    "longitude": 33.0435474
+   },
+   "googlePlaceId": "ChIJQaihzQMz5xQRUbSOxSmbUls",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Fosaki%20Pottery%20Studio%20%26%20Shop&query_place_id=ChIJQaihzQMz5xQRUbSOxSmbUls",
+   "instagram": "https://www.instagram.com/fosaki_potterystudio/"
+  },
+  {
+   "id": "0a2cff18-3f62-5f29-a352-f6929291ad9f",
+   "name": "ALTAR Concept Store",
+   "city": "limassol",
+   "category": "shop",
+   "kind": "concept_store",
+   "labels": [],
+   "description": "Independent concept store on Gladstonos Street.",
+   "address": "Gladstonos 69e, 3040 Limassol, Cyprus",
+   "coordinates": {
+    "latitude": 34.6810513,
+    "longitude": 33.0443349
+   },
+   "googlePlaceId": "ChIJ1-P5mG5znooR36jUaJ8mQ-Q",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=ALTAR%20Concept%20Store&query_place_id=ChIJ1-P5mG5znooR36jUaJ8mQ-Q",
+   "website": "https://www.altar.cy/"
+  },
+  {
+   "id": "b7587139-2a57-5668-9918-8a4dedf953d4",
+   "name": "Limassol Municipal Art Gallery",
+   "city": "limassol",
+   "category": "culture",
+   "kind": "museum",
+   "labels": [],
+   "description": "City collection of Cypriot painting near the seafront.",
+   "address": "28 Oktovriou Avenue, 3105 Limassol, Cyprus",
+   "coordinates": {
+    "latitude": 34.6835412,
+    "longitude": 33.0578496
+   },
+   "googlePlaceId": "ChIJJzt1Nz4z5xQR6BVgQsPPJ_g",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Limassol%20Municipal%20Art%20Gallery&query_place_id=ChIJJzt1Nz4z5xQR6BVgQsPPJ_g"
+  },
+  {
+   "id": "7fe481d8-0073-5aa4-9d11-7ebbfeb7791a",
+   "name": "Gallery Morfi",
+   "city": "limassol",
+   "category": "culture",
+   "kind": "gallery",
+   "labels": [],
+   "description": "Gallery of contemporary Cypriot art near the castle.",
+   "address": "Ankara 84, 3042 Limassol, Cyprus",
+   "coordinates": {
+    "latitude": 34.6728228,
+    "longitude": 33.0404074
+   },
+   "googlePlaceId": "ChIJc5_OEQIz5xQRU_-SCsDBSlk",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Gallery%20Morfi&query_place_id=ChIJc5_OEQIz5xQRU_-SCsDBSlk",
+   "website": "http://www.morfi.org/"
+  },
+  {
+   "id": "00bd198b-9b66-510b-8037-778937def5af",
+   "name": "Zanettos Tavern",
+   "city": "nicosia",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Old-town tavern known for its set meze.",
+   "address": "Trikoupi 65, 1015 Nicosia, Cyprus",
+   "coordinates": {
+    "latitude": 35.1727899,
+    "longitude": 33.3647366
+   },
+   "googlePlaceId": "ChIJxSZIymcX3hQRqpvCJh14s48",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Zanettos%20Tavern&query_place_id=ChIJxSZIymcX3hQRqpvCJh14s48",
+   "cuisines": [
+    "cypriot"
+   ],
+   "website": "https://zanettostavern.com/"
+  },
+  {
+   "id": "57ef78ce-76a9-5361-87b4-b74dca2d310b",
+   "name": "Beba Restaurant",
+   "city": "nicosia",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Contemporary restaurant just outside the Venetian walls.",
+   "address": "Pindarou 2, 1060 Nicosia, Cyprus",
+   "coordinates": {
+    "latitude": 35.1688516,
+    "longitude": 33.369591
+   },
+   "googlePlaceId": "ChIJI7GgAJsX3hQRQ6qSxZpbsXk",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Beba%20Restaurant&query_place_id=ChIJI7GgAJsX3hQRQ6qSxZpbsXk",
+   "cuisines": [
+    "mediterranean"
+   ],
+   "instagram": "https://instagram.com/beba_restaurant"
+  },
+  {
+   "id": "e876c44b-9de0-5b4f-9d04-52397c8c6be3",
+   "name": "Rous Restaurant",
+   "city": "nicosia",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Modern restaurant in the new town.",
+   "address": "Mpoumpoulinas 15, 1060 Nicosia, Cyprus",
+   "coordinates": {
+    "latitude": 35.167327,
+    "longitude": 33.3638909
+   },
+   "googlePlaceId": "ChIJX038W4kZ3hQRymVGekIwtS0",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Rous%20Restaurant&query_place_id=ChIJX038W4kZ3hQRymVGekIwtS0",
+   "cuisines": [
+    "mediterranean"
+   ],
+   "website": "https://rous.com.cy/"
+  },
+  {
+   "id": "05d1f129-5ed1-55d1-bd58-24323f825eae",
+   "name": "Etsi ki allios",
+   "city": "nicosia",
+   "category": "shop",
+   "kind": "craft_shop",
+   "labels": [],
+   "description": "Handmade objects by local makers in the old town.",
+   "address": "Lefkonos 33, 1011 Nicosia, Cyprus",
+   "coordinates": {
+    "latitude": 35.1738743,
+    "longitude": 33.3628652
+   },
+   "googlePlaceId": "ChIJuZE2m1sX3hQRMjyJNi84wwU",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Etsi%20ki%20allios&query_place_id=ChIJuZE2m1sX3hQRMjyJNi84wwU",
+   "website": "http://www.etsikiallios.com/"
+  },
+  {
+   "id": "86b26057-e1bf-574f-8f38-7873cb96e473",
+   "name": "thecollective vintage & pre-loved",
+   "city": "nicosia",
+   "category": "shop",
+   "kind": "vintage",
+   "labels": [],
+   "description": "Vintage and pre-loved clothes inside the walls.",
+   "address": "Palaion Patron Germanos 4-6, 1010 Nicosia, Cyprus",
+   "coordinates": {
+    "latitude": 35.1739216,
+    "longitude": 33.3603385
+   },
+   "googlePlaceId": "ChIJi1HoqVoX3hQRiEogAGzoLEw",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=thecollective%20vintage%20%26%20pre-loved&query_place_id=ChIJi1HoqVoX3hQRiEogAGzoLEw",
+   "website": "http://thecollectiveconcept.com/"
+  },
+  {
+   "id": "5f8ee998-7c50-5b48-816e-3fac4af7892d",
+   "name": "Jungle Pieces",
+   "city": "nicosia",
+   "category": "shop",
+   "kind": "shop",
+   "labels": [],
+   "description": "Gift shop on Ledra Street.",
+   "address": "Ledras 101, 1011 Nicosia, Cyprus",
+   "coordinates": {
+    "latitude": 35.1730524,
+    "longitude": 33.3613361
+   },
+   "googlePlaceId": "ChIJtxFZsBcX3hQRPvcDyXl3no8",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Jungle%20Pieces&query_place_id=ChIJtxFZsBcX3hQRPvcDyXl3no8",
+   "website": "http://www.junglepieces.com/"
+  },
+  {
+   "id": "4928fe1e-6770-5dc7-bbc7-7a99a1cddfeb",
+   "name": "Le Monde d'Amélie",
+   "city": "nicosia",
+   "category": "shop",
+   "kind": "shop",
+   "labels": [],
+   "description": "Small independent shop in the new town.",
+   "address": "Stasandrou 4C, 1060 Nicosia, Cyprus",
+   "coordinates": {
+    "latitude": 35.1672323,
+    "longitude": 33.3624832
+   },
+   "googlePlaceId": "ChIJMdIOrq4X3hQRalm6KuxGrQ8",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Le%20Monde%20d%27Am%C3%A9lie&query_place_id=ChIJMdIOrq4X3hQRalm6KuxGrQ8",
+   "website": "https://amelie.store/"
+  },
+  {
+   "id": "42c1263a-68e9-593d-833a-3393c50b7903",
+   "name": "A. G. Leventis Gallery",
+   "city": "nicosia",
+   "category": "culture",
+   "kind": "museum",
+   "labels": [],
+   "description": "European, Greek and Cypriot painting in a contemporary building.",
+   "address": "5 A. G. Leventis Street, 1097 Nicosia, Cyprus",
+   "coordinates": {
+    "latitude": 35.169375,
+    "longitude": 33.3583083
+   },
+   "googlePlaceId": "ChIJh29zx1AX3hQRrBHOUHuX5CA",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=A.%20G.%20Leventis%20Gallery&query_place_id=ChIJh29zx1AX3hQRrBHOUHuX5CA",
+   "website": "http://www.leventisgallery.org/"
+  },
+  {
+   "id": "6f89535f-2fb9-5330-b9f8-fb31ea45fa45",
+   "name": "St. JOHN",
+   "city": "london",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Nose-to-tail British cooking in a white former smokehouse near Smithfield.",
+   "address": "26 St John St, London EC1M 4AY, UK",
+   "coordinates": {
+    "latitude": 51.5204534,
+    "longitude": -0.1014304
+   },
+   "googlePlaceId": "ChIJFzO5YVEbdkgR1zdv5_hzZwg",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=St.%20JOHN&query_place_id=ChIJFzO5YVEbdkgR1zdv5_hzZwg",
+   "cuisines": [
+    "british"
+   ],
+   "website": "https://www.stjohnrestaurant.com/"
+  },
+  {
+   "id": "6070b5f3-562f-577c-80c2-37bb3e518f31",
+   "name": "Brawn",
+   "city": "london",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Seasonal plates and natural wine on Columbia Road.",
+   "address": "49 Columbia Rd, London E2 7RG, UK",
+   "coordinates": {
+    "latitude": 51.528968,
+    "longitude": -0.070239
+   },
+   "googlePlaceId": "ChIJr0I4YsccdkgRxIajTnwBuUs",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Brawn&query_place_id=ChIJr0I4YsccdkgRxIajTnwBuUs",
+   "cuisines": [
+    "european"
+   ],
+   "website": "http://www.brawn.co/"
+  },
+  {
+   "id": "dd48656b-0650-5c41-bd7d-de26d0420ff2",
+   "name": "Quo Vadis",
+   "city": "london",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Long-standing Soho dining room with a British menu.",
+   "address": "26-29 Dean St, London W1D 3LL, UK",
+   "coordinates": {
+    "latitude": 51.5141128,
+    "longitude": -0.1326476
+   },
+   "googlePlaceId": "ChIJQdL1JNMEdkgRxbWzk_RxYHI",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Quo%20Vadis&query_place_id=ChIJQdL1JNMEdkgRxbWzk_RxYHI",
+   "cuisines": [
+    "british"
+   ],
+   "website": "http://www.quovadissoho.co.uk/"
+  },
+  {
+   "id": "1397d18b-4df3-5690-bd0f-f1c0b08d571a",
+   "name": "Daunt Books Marylebone",
+   "city": "london",
+   "category": "shop",
+   "kind": "bookshop",
+   "labels": [],
+   "description": "Edwardian travel bookshop with oak galleries.",
+   "address": "84 Marylebone High St, London W1U 4QW, UK",
+   "coordinates": {
+    "latitude": 51.5204015,
+    "longitude": -0.1519917
+   },
+   "googlePlaceId": "ChIJTQJH99EadkgRgli4gpxCkOY",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Daunt%20Books%20Marylebone&query_place_id=ChIJTQJH99EadkgRgli4gpxCkOY",
+   "website": "https://www.dauntbooks.co.uk/"
+  },
+  {
+   "id": "6dbcd4ed-e63b-5d45-8b16-b428c306f15a",
+   "name": "Labour and Wait",
+   "city": "london",
+   "category": "shop",
+   "kind": "design_shop",
+   "labels": [],
+   "description": "Well-made everyday household goods in a green-tiled former pub.",
+   "address": "85 Redchurch St, London E2 7DJ, UK",
+   "coordinates": {
+    "latitude": 51.5247104,
+    "longitude": -0.0733592
+   },
+   "googlePlaceId": "ChIJ2zz5mrccdkgRL-t4xO5qHMk",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Labour%20and%20Wait&query_place_id=ChIJ2zz5mrccdkgRL-t4xO5qHMk",
+   "website": "http://www.labourandwait.co.uk/"
+  },
+  {
+   "id": "7c2291be-94e7-5494-a8d6-c735bdef2a13",
+   "name": "Liberty London",
+   "city": "london",
+   "category": "shop",
+   "kind": "department_store",
+   "labels": [],
+   "description": "Mock-Tudor department store famous for printed fabrics.",
+   "address": "Regent St, London W1B 5AH, UK",
+   "coordinates": {
+    "latitude": 51.5138717,
+    "longitude": -0.1400263
+   },
+   "googlePlaceId": "ChIJ6_3yMNUEdkgRgYFYwtACqqo",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Liberty%20London&query_place_id=ChIJ6_3yMNUEdkgRgYFYwtACqqo",
+   "website": "https://www.libertylondon.com/"
+  },
+  {
+   "id": "7e63b55d-48ff-5576-9d69-b190c4188c9b",
+   "name": "Sala de Despiece",
+   "city": "madrid",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Product-led tapas at a market-style counter in Chamberí.",
+   "address": "C. de Alonso Cano 28, 28003 Madrid, Spain",
+   "coordinates": {
+    "latitude": 40.4399301,
+    "longitude": -3.697484
+   },
+   "googlePlaceId": "ChIJ5cbqJPQoQg0Rypoygr3HAfc",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Sala%20de%20Despiece&query_place_id=ChIJ5cbqJPQoQg0Rypoygr3HAfc",
+   "cuisines": [
+    "spanish"
+   ],
+   "website": "http://www.saladedespiece.com/"
+  },
+  {
+   "id": "d3a1ed0c-262d-5f06-8ef3-080835dddcbd",
+   "name": "Bodega de la Ardosa",
+   "city": "madrid",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Old Malasaña tavern known for its tortilla and vermouth.",
+   "address": "C. de Colón 13, 28004 Madrid, Spain",
+   "coordinates": {
+    "latitude": 40.4237683,
+    "longitude": -3.7017596
+   },
+   "googlePlaceId": "ChIJ8xKGEogoQg0REcIj5XURiIU",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Bodega%20de%20la%20Ardosa&query_place_id=ChIJ8xKGEogoQg0REcIj5XURiIU",
+   "cuisines": [
+    "spanish",
+    "tapas"
+   ],
+   "website": "http://www.laardosa.es/"
+  },
+  {
+   "id": "3aa9977b-5296-5b26-b79c-1ccb9d1a57c6",
+   "name": "Taberna La Carmencita",
+   "city": "madrid",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Historic tiled tavern in Chueca.",
+   "address": "C. de la Libertad 16, 28004 Madrid, Spain",
+   "coordinates": {
+    "latitude": 40.4211596,
+    "longitude": -3.6972845
+   },
+   "googlePlaceId": "ChIJ6bFN0IUoQg0R1XooZXPpSgg",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Taberna%20La%20Carmencita&query_place_id=ChIJ6bFN0IUoQg0R1XooZXPpSgg",
+   "cuisines": [
+    "spanish"
+   ],
+   "website": "http://tabernalacarmencita.es/"
+  },
+  {
+   "id": "e6b0b68f-cd60-5d42-8f6b-21ab348f88d0",
+   "name": "Casa Hernanz",
+   "city": "madrid",
+   "category": "shop",
+   "kind": "shop",
+   "labels": [],
+   "description": "Family espadrille and rope shop by Plaza Mayor.",
+   "address": "C. de Toledo 18, 28005 Madrid, Spain",
+   "coordinates": {
+    "latitude": 40.4142266,
+    "longitude": -3.7076353
+   },
+   "googlePlaceId": "ChIJhbUnNH8oQg0Rqvh-wTGwXvI",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Casa%20Hernanz&query_place_id=ChIJhbUnNH8oQg0Rqvh-wTGwXvI",
+   "website": "https://www.casahernanz.es/"
+  },
+  {
+   "id": "8d2e590c-e358-5d4c-bde2-958c41a90745",
+   "name": "COCOL",
+   "city": "madrid",
+   "category": "shop",
+   "kind": "craft_shop",
+   "labels": [],
+   "description": "Spanish crafts: ceramics, blankets and baskets.",
+   "address": "Costanilla de San Andrés 18, 28005 Madrid, Spain",
+   "coordinates": {
+    "latitude": 40.4123865,
+    "longitude": -3.7118522
+   },
+   "googlePlaceId": "ChIJJes33tcnQg0RP6ueIM0Susc",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=COCOL&query_place_id=ChIJJes33tcnQg0RP6ueIM0Susc",
+   "website": "https://cocolmadrid.es/"
+  },
+  {
+   "id": "7b3aefd5-cb31-5566-aaf5-0dccf87b1537",
+   "name": "La Fábrica",
+   "city": "madrid",
+   "category": "shop",
+   "kind": "bookshop",
+   "labels": [],
+   "description": "Photography books and a gallery near the Prado.",
+   "address": "C. de la Verónica 13, 28014 Madrid, Spain",
+   "coordinates": {
+    "latitude": 40.4118324,
+    "longitude": -3.6942107
+   },
+   "googlePlaceId": "ChIJvfKcaygmQg0RFQ0Glw1hBzM",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=La%20F%C3%A1brica&query_place_id=ChIJvfKcaygmQg0RFQ0Glw1hBzM",
+   "website": "http://tienda.lafabrica.com/"
+  },
+  {
+   "id": "22741d9f-7da6-5e07-b40a-ceae96cce1a3",
+   "name": "Trippa",
+   "city": "milan",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Modern trattoria in Porta Romana; book well ahead.",
+   "address": "Via Giorgio Vasari 1, 20135 Milano, Italy",
+   "coordinates": {
+    "latitude": 45.452166,
+    "longitude": 9.2054825
+   },
+   "googlePlaceId": "ChIJaa0ThCHEhkcRI1IK3ek_ePw",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Trippa&query_place_id=ChIJaa0ThCHEhkcRI1IK3ek_ePw",
+   "cuisines": [
+    "italian"
+   ],
+   "website": "http://www.trippamilano.it/"
+  },
+  {
+   "id": "a7e8bb0b-8202-532a-903d-390e358ee000",
+   "name": "Ratanà",
+   "city": "milan",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Lombard cooking and risotto between Isola and Porta Nuova.",
+   "address": "Via Gaetano de Castillia 28, 20124 Milano, Italy",
+   "coordinates": {
+    "latitude": 45.4853931,
+    "longitude": 9.1929587
+   },
+   "googlePlaceId": "ChIJU8MjZc3GhkcRKoLSRnNMr6E",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Ratan%C3%A0&query_place_id=ChIJU8MjZc3GhkcRKoLSRnNMr6E",
+   "cuisines": [
+    "italian"
+   ],
+   "website": "https://www.ratana.it/"
+  },
+  {
+   "id": "e9fab181-6848-5605-8054-c50123d09419",
+   "name": "Trattoria Masuelli San Marco",
+   "city": "milan",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Family trattoria with Milanese and Piedmontese classics.",
+   "address": "Viale Umbria 80, 20135 Milano, Italy",
+   "coordinates": {
+    "latitude": 45.4563913,
+    "longitude": 9.2171908
+   },
+   "googlePlaceId": "ChIJ-_7vu4LGhkcRmixti3Qz7E4",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Trattoria%20Masuelli%20San%20Marco&query_place_id=ChIJ-_7vu4LGhkcRmixti3Qz7E4",
+   "cuisines": [
+    "italian"
+   ],
+   "website": "https://masuellitrattoria.com/"
+  },
+  {
+   "id": "11cbc233-f285-5d99-b9df-c321c5edee4c",
+   "name": "10 Corso Como",
+   "city": "milan",
+   "category": "shop",
+   "kind": "concept_store",
+   "labels": [],
+   "description": "The original concept store: fashion, books and a gallery around a green courtyard.",
+   "address": "Corso Como 10, 20154 Milano, Italy",
+   "coordinates": {
+    "latitude": 45.481855,
+    "longitude": 9.1874771
+   },
+   "googlePlaceId": "ChIJq-kznTTBhkcRF1uRLmtFmdA",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=10%20Corso%20Como&query_place_id=ChIJq-kznTTBhkcRF1uRLmtFmdA",
+   "website": "http://www.10corsocomo.com/"
+  },
+  {
+   "id": "78d54104-9f43-5569-b142-50a1a5dfb85e",
+   "name": "Rossana Orlandi",
+   "city": "milan",
+   "category": "shop",
+   "kind": "design_shop",
+   "labels": [],
+   "description": "Design gallery and shop in a former tie factory.",
+   "address": "Via Matteo Bandello 14, 20123 Milano, Italy",
+   "coordinates": {
+    "latitude": 45.4637584,
+    "longitude": 9.1667347
+   },
+   "googlePlaceId": "ChIJK1EyO7vGhkcRyiKUEnOFj_8",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Rossana%20Orlandi&query_place_id=ChIJK1EyO7vGhkcRyiKUEnOFj_8",
+   "website": "https://www.rossanaorlandi.com/"
+  },
+  {
+   "id": "ace5d292-6d29-5e65-8e88-e098071b3e7f",
+   "name": "Cavalli e Nastri",
+   "city": "milan",
+   "category": "shop",
+   "kind": "vintage",
+   "labels": [],
+   "description": "Vintage Italian fashion in Brera.",
+   "address": "Via Brera 2, 20121 Milano, Italy",
+   "coordinates": {
+    "latitude": 45.4694419,
+    "longitude": 9.188191
+   },
+   "googlePlaceId": "ChIJhahU-LLGhkcRUPNVz-qLqDs",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Cavalli%20e%20Nastri&query_place_id=ChIJhahU-LLGhkcRUPNVz-qLqDs",
+   "website": "http://www.cavallienastri.com/"
+  },
+  {
+   "id": "4a61632f-c782-5ea8-bdcf-cefe7712111b",
+   "name": "Wirtshaus in der Au",
+   "city": "munich",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Bavarian inn across the Isar, best known for dumplings.",
+   "address": "Lilienstraße 51, 81669 München, Germany",
+   "coordinates": {
+    "latitude": 48.1289862,
+    "longitude": 11.5864746
+   },
+   "googlePlaceId": "ChIJ2YJ3mHzfnUcRZ8LfM7KI30k",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Wirtshaus%20in%20der%20Au&query_place_id=ChIJ2YJ3mHzfnUcRZ8LfM7KI30k",
+   "cuisines": [
+    "bavarian"
+   ],
+   "website": "https://wirtshausinderau.de/"
+  },
+  {
+   "id": "44d5c960-4750-578b-88b3-ce2d0456c4e7",
+   "name": "Benko",
+   "city": "munich",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Modern European restaurant in Maxvorstadt.",
+   "address": "Nordendstraße 7a, 80799 München, Germany",
+   "coordinates": {
+    "latitude": 48.1531774,
+    "longitude": 11.5755783
+   },
+   "googlePlaceId": "ChIJAedplvB5nkcR9teAyMPMs9g",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Benko&query_place_id=ChIJAedplvB5nkcR9teAyMPMs9g",
+   "cuisines": [
+    "european"
+   ],
+   "website": "http://www.benko-restaurant.de/"
+  },
+  {
+   "id": "b7b9791f-b2d4-5022-b021-200d1c515678",
+   "name": "Atzinger Wirtshaus",
+   "city": "munich",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Classic tavern in the university quarter.",
+   "address": "Schellingstraße 9, 80799 München, Germany",
+   "coordinates": {
+    "latitude": 48.1494476,
+    "longitude": 11.5780393
+   },
+   "googlePlaceId": "ChIJ4-u4Yet1nkcROMmXsTnKe7A",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Atzinger%20Wirtshaus&query_place_id=ChIJ4-u4Yet1nkcROMmXsTnKe7A",
+   "cuisines": [
+    "bavarian"
+   ],
+   "website": "https://atzinger-restaurant.de/"
+  },
+  {
+   "id": "6d3d16af-68f8-5c48-abd2-b3fe24324103",
+   "name": "soda books",
+   "city": "munich",
+   "category": "shop",
+   "kind": "bookshop",
+   "labels": [],
+   "description": "Independent magazines and design books.",
+   "address": "Rumfordstraße 3, 80469 München, Germany",
+   "coordinates": {
+    "latitude": 48.1333793,
+    "longitude": 11.5755882
+   },
+   "googlePlaceId": "ChIJnc5wR2DfnUcRIyiJGX3swV0",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=soda%20books&query_place_id=ChIJnc5wR2DfnUcRIyiJGX3swV0",
+   "website": "http://www.sodabooks.com/"
+  },
+  {
+   "id": "62b45b9d-c836-5a55-8885-c95d730b2a4c",
+   "name": "Literatur Moths",
+   "city": "munich",
+   "category": "shop",
+   "kind": "bookshop",
+   "labels": [],
+   "description": "Carefully chosen literature and art books.",
+   "address": "Rumfordstraße 48, 80469 München, Germany",
+   "coordinates": {
+    "latitude": 48.1335771,
+    "longitude": 11.5822889
+   },
+   "googlePlaceId": "ChIJ2xsncWLfnUcRzkG7EhTF8mE",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Literatur%20Moths&query_place_id=ChIJ2xsncWLfnUcRzkG7EhTF8mE",
+   "website": "https://li-mo.com/"
+  },
+  {
+   "id": "0dd5d5c2-e70d-5a6f-aa52-d0714abb7ef6",
+   "name": "Viktualienmarkt",
+   "city": "munich",
+   "category": "shop",
+   "kind": "market",
+   "labels": [],
+   "description": "The city's open-air food market.",
+   "address": "Viktualienmarkt 3, 80331 München, Germany",
+   "coordinates": {
+    "latitude": 48.1353899,
+    "longitude": 11.5760761
+   },
+   "googlePlaceId": "ChIJs7KGJoF1nkcRbvHy7HEBKiU",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Viktualienmarkt&query_place_id=ChIJs7KGJoF1nkcRbvHy7HEBKiU",
+   "website": "https://www.viktualienmarkt-muenchen.de/"
+  },
+  {
+   "id": "5c31a7ab-4411-52a8-936e-bf6e7868734c",
+   "name": "Clown Bar",
+   "city": "paris",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Bistro with circus tiles next to the Cirque d'Hiver.",
+   "address": "114 Rue Amelot, 75011 Paris, France",
+   "coordinates": {
+    "latitude": 48.8636036,
+    "longitude": 2.3672314
+   },
+   "googlePlaceId": "ChIJ_aCXeQBy5kcR4ZxoRALxHhY",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Clown%20Bar&query_place_id=ChIJ_aCXeQBy5kcR4ZxoRALxHhY",
+   "cuisines": [
+    "french"
+   ],
+   "website": "https://www.clownbar.fr/"
+  },
+  {
+   "id": "e3d9a0ae-179e-5e15-a7f6-17101c44cf41",
+   "name": "Juveniles",
+   "city": "paris",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Small wine bistro behind the Palais-Royal.",
+   "address": "47 Rue de Richelieu, 75001 Paris, France",
+   "coordinates": {
+    "latitude": 48.866245,
+    "longitude": 2.3370654
+   },
+   "googlePlaceId": "ChIJhVSG1CRu5kcRkarKHX8UtCM",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Juveniles&query_place_id=ChIJhVSG1CRu5kcRkarKHX8UtCM",
+   "cuisines": [
+    "french"
+   ],
+   "website": "http://www.juvenileswinebar.com/"
+  },
+  {
+   "id": "a37da2a3-3f13-5e42-bb9a-4e7f7d82ef57",
+   "name": "Bouillon Pigalle",
+   "city": "paris",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Big, inexpensive French canteen open late into the evening.",
+   "address": "22 Bd de Clichy, 75018 Paris, France",
+   "coordinates": {
+    "latitude": 48.8826242,
+    "longitude": 2.3374171
+   },
+   "googlePlaceId": "ChIJVb7Sx0Vu5kcR5gDcYjssPWw",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Bouillon%20Pigalle&query_place_id=ChIJVb7Sx0Vu5kcR5gDcYjssPWw",
+   "cuisines": [
+    "french"
+   ],
+   "website": "https://bouillonlesite.com/bouillon-pigalle"
+  },
+  {
+   "id": "3590d4b4-524f-5bc1-bd1d-1bf686b1fc92",
+   "name": "Merci",
+   "city": "paris",
+   "category": "shop",
+   "kind": "concept_store",
+   "labels": [],
+   "description": "Concept store for fashion and home in the Haut Marais.",
+   "address": "111 Bd Beaumarchais, 75003 Paris, France",
+   "coordinates": {
+    "latitude": 48.8607214,
+    "longitude": 2.3668319
+   },
+   "googlePlaceId": "ChIJDSzfrABu5kcRJTf3iV__JCg",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Merci&query_place_id=ChIJDSzfrABu5kcRJTf3iV__JCg",
+   "website": "https://merci-merci.com/"
+  },
+  {
+   "id": "712a5f01-f3d7-51cf-a850-9aafba77dcf0",
+   "name": "0fr. Bookshop",
+   "city": "paris",
+   "category": "shop",
+   "kind": "bookshop",
+   "labels": [],
+   "description": "Art books, magazines and a small gallery.",
+   "address": "20 Rue Dupetit-Thouars, 75003 Paris, France",
+   "coordinates": {
+    "latitude": 48.8657841,
+    "longitude": 2.3613284
+   },
+   "googlePlaceId": "ChIJy1_Z9gVu5kcRvFYzzbf6yxE",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=0fr.%20Bookshop&query_place_id=ChIJy1_Z9gVu5kcRvFYzzbf6yxE",
+   "instagram": "https://www.instagram.com/ofrparis"
+  },
+  {
+   "id": "2f83b6b1-2707-55da-ba68-8b22feb1bd96",
+   "name": "Smallable Concept Store",
+   "city": "paris",
+   "category": "shop",
+   "kind": "concept_store",
+   "labels": [],
+   "description": "Family concept store on the Left Bank.",
+   "address": "81 Rue du Cherche-Midi, 75006 Paris, France",
+   "coordinates": {
+    "latitude": 48.8476972,
+    "longitude": 2.323199
+   },
+   "googlePlaceId": "ChIJlQZyk9Jx5kcRI8Ay5igECIM",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Smallable%20Concept%20Store&query_place_id=ChIJlQZyk9Jx5kcRI8Ay5igECIM",
+   "website": "https://www.smallable.com/"
+  },
+  {
+   "id": "31214c94-e454-54b7-af6c-6e9b1caf8e3d",
+   "name": "Lokál Dlouhááá",
+   "city": "prague",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Long beer hall with tank Pilsner and Czech classics.",
+   "address": "Dlouhá 33, 110 00 Praha 1, Czechia",
+   "coordinates": {
+    "latitude": 50.0906931,
+    "longitude": 14.4257574
+   },
+   "googlePlaceId": "ChIJGWh--8GUC0cR4myQM-Wv3QI",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Lok%C3%A1l%20Dlouh%C3%A1%C3%A1%C3%A1&query_place_id=ChIJGWh--8GUC0cR4myQM-Wv3QI",
+   "cuisines": [
+    "czech"
+   ],
+   "website": "http://lokal-dlouha.ambi.cz/"
+  },
+  {
+   "id": "a253b5e9-b3ec-5166-9d97-12592bbfbd1b",
+   "name": "Café Savoy",
+   "city": "prague",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Grand café with a painted ceiling near the river.",
+   "address": "Vítězná 124/5, 150 00 Praha 5, Czechia",
+   "coordinates": {
+    "latitude": 50.080972,
+    "longitude": 14.4072993
+   },
+   "googlePlaceId": "ChIJL8LeE_uUC0cRj_E1IjqlnKc",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Savoy&query_place_id=ChIJL8LeE_uUC0cRj_E1IjqlnKc",
+   "cuisines": [
+    "czech"
+   ],
+   "website": "http://cafesavoy.ambi.cz/"
+  },
+  {
+   "id": "5893f67a-0d32-5624-a6b0-49e4a49cdc97",
+   "name": "PageFive",
+   "city": "prague",
+   "category": "shop",
+   "kind": "bookshop",
+   "labels": [],
+   "description": "Art books and zines in Holešovice.",
+   "address": "Veverkova 5, 170 00 Praha 7, Czechia",
+   "coordinates": {
+    "latitude": 50.0981975,
+    "longitude": 14.4318482
+   },
+   "googlePlaceId": "ChIJG0tMUcaUC0cRqibKYbhmemc",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=PageFive&query_place_id=ChIJG0tMUcaUC0cRqibKYbhmemc",
+   "website": "http://www.pagefive.com/"
+  },
+  {
+   "id": "f1cff245-65f9-5765-8687-0e855338d07a",
+   "name": "Kubista",
+   "city": "prague",
+   "category": "shop",
+   "kind": "design_shop",
+   "labels": [],
+   "description": "Czech Cubist design in the House of the Black Madonna.",
+   "address": "Ovocný trh 569, 110 00 Praha 1, Czechia",
+   "coordinates": {
+    "latitude": 50.0870027,
+    "longitude": 14.4254956
+   },
+   "googlePlaceId": "ChIJV3cCmOuUC0cR8uoWBPW5Yu8",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Kubista&query_place_id=ChIJV3cCmOuUC0cR8uoWBPW5Yu8",
+   "website": "http://www.kubista.cz/"
+  },
+  {
+   "id": "3a18a5b2-4fa0-5240-b24a-8282a335ca01",
+   "name": "deelive",
+   "city": "prague",
+   "category": "shop",
+   "kind": "design_shop",
+   "labels": [],
+   "description": "Store for contemporary Czech design by the river.",
+   "address": "Smetanovo nábř. 334/4, 110 00 Praha 1, Czechia",
+   "coordinates": {
+    "latitude": 50.0821436,
+    "longitude": 14.4132716
+   },
+   "googlePlaceId": "ChIJv1Zw_u-UC0cRaojHDNK9VSo",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=deelive&query_place_id=ChIJv1Zw_u-UC0cRaojHDNK9VSo",
+   "website": "https://www.deelive.cz/"
+  },
+  {
+   "id": "67723417-c167-55e1-8439-a520ed9dd07d",
+   "name": "Armando al Pantheon",
+   "city": "rome",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Family-run Roman classics steps from the Pantheon; book ahead.",
+   "address": "Salita de' Crescenzi 31, 00186 Roma, Italy",
+   "coordinates": {
+    "latitude": 41.8990581,
+    "longitude": 12.4761819
+   },
+   "googlePlaceId": "ChIJcwb92FFgLxMR_nDe5ODn_ZE",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Armando%20al%20Pantheon&query_place_id=ChIJcwb92FFgLxMR_nDe5ODn_ZE",
+   "cuisines": [
+    "italian"
+   ],
+   "website": "https://www.armandoalpantheon.it/"
+  },
+  {
+   "id": "06473e43-6d68-574b-8cbe-852f8719d909",
+   "name": "Da Enzo al 29",
+   "city": "rome",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Small Trastevere trattoria; expect a queue.",
+   "address": "Via dei Vascellari 29, 00153 Roma, Italy",
+   "coordinates": {
+    "latitude": 41.8880847,
+    "longitude": 12.4778554
+   },
+   "googlePlaceId": "ChIJfy613ThgLxMR-Kr1iDROgrU",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Da%20Enzo%20al%2029&query_place_id=ChIJfy613ThgLxMR-Kr1iDROgrU",
+   "cuisines": [
+    "italian"
+   ],
+   "website": "http://www.daenzoal29.com/"
+  },
+  {
+   "id": "3967ce5a-28bf-550a-be08-61b3b24edf99",
+   "name": "Trattoria Pennestri",
+   "city": "rome",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Updated Roman cooking in Ostiense.",
+   "address": "Via Giovanni da Empoli 5, 00154 Roma, Italy",
+   "coordinates": {
+    "latitude": 41.8733288,
+    "longitude": 12.4797
+   },
+   "googlePlaceId": "ChIJUyZGkitgLxMR94FH5oz5cOE",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Trattoria%20Pennestri&query_place_id=ChIJUyZGkitgLxMR94FH5oz5cOE",
+   "cuisines": [
+    "italian"
+   ],
+   "website": "http://trattoriapennestri.it/"
+  },
+  {
+   "id": "ac845ed3-9065-5e63-915f-400f740319fe",
+   "name": "Chez Dédé",
+   "city": "rome",
+   "category": "shop",
+   "kind": "concept_store",
+   "labels": [],
+   "description": "Concept store near Campo de' Fiori.",
+   "address": "Via di Monserrato 35, 00186 Roma, Italy",
+   "coordinates": {
+    "latitude": 41.8961904,
+    "longitude": 12.4693045
+   },
+   "googlePlaceId": "ChIJkbLOS0RgLxMRIODFYBhWyMI",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Chez%20D%C3%A9d%C3%A9&query_place_id=ChIJkbLOS0RgLxMRIODFYBhWyMI",
+   "website": "http://www.chezdede.com/"
+  },
+  {
+   "id": "d7845815-f57c-5800-9d04-a91dd7dff435",
+   "name": "Altroquando",
+   "city": "rome",
+   "category": "shop",
+   "kind": "bookshop",
+   "labels": [],
+   "description": "Cinema and art bookshop with a pub downstairs.",
+   "address": "Via del Governo Vecchio 82, 00186 Roma, Italy",
+   "coordinates": {
+    "latitude": 41.8978797,
+    "longitude": 12.4718146
+   },
+   "googlePlaceId": "ChIJgw0SZkVgLxMRNTdUv-BRlJU",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Altroquando&query_place_id=ChIJgw0SZkVgLxMRNTdUv-BRlJU",
+   "website": "http://www.altroquando.com/"
+  },
+  {
+   "id": "1a755d0e-f86a-51df-b0fa-ee70f0a403d0",
+   "name": "Volpetti",
+   "city": "rome",
+   "category": "shop",
+   "kind": "food_shop",
+   "labels": [],
+   "description": "Testaccio delicatessen for cheese and cured meats.",
+   "address": "Via Marmorata 47, 00153 Roma, Italy",
+   "coordinates": {
+    "latitude": 41.8790835,
+    "longitude": 12.4786412
+   },
+   "googlePlaceId": "ChIJzeFj-C1gLxMRoIn__UbjP2I",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Volpetti&query_place_id=ChIJzeFj-C1gLxMRoIn__UbjP2I",
+   "website": "http://www.volpetti.com/"
+  },
+  {
+   "id": "135cad2e-c61a-555b-912b-9cbf88c106fe",
+   "name": "Dark Sister by Made in Home",
+   "city": "sofia",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Home-style cooking from the Made in Home team.",
+   "address": "ul. Angel Kanchev 30, 1000 Sofia, Bulgaria",
+   "coordinates": {
+    "latitude": 42.689616,
+    "longitude": 23.321609
+   },
+   "googlePlaceId": "ChIJ4_3reg2FqkARXQjpmFIsMmA",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Dark%20Sister%20by%20Made%20in%20Home&query_place_id=ChIJ4_3reg2FqkARXQjpmFIsMmA",
+   "cuisines": [
+    "european"
+   ],
+   "website": "https://www.facebook.com/madeinhomesofia"
+  },
+  {
+   "id": "593334a4-8079-5944-88e1-4eeeabec236c",
+   "name": "The Little Things",
+   "city": "sofia",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Cosy house restaurant with small themed rooms.",
+   "address": "ul. Tsar Ivan Shishman 37, 1000 Sofia, Bulgaria",
+   "coordinates": {
+    "latitude": 42.6895402,
+    "longitude": 23.32812
+   },
+   "googlePlaceId": "ChIJncACqQyFqkARnDh2tS7BRGU",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=The%20Little%20Things&query_place_id=ChIJncACqQyFqkARnDh2tS7BRGU",
+   "cuisines": [
+    "european"
+   ],
+   "website": "https://www.facebook.com/TheLittleThingsHouse"
+  },
+  {
+   "id": "b028e197-1318-57cd-b05b-a92090711fed",
+   "name": "Cosmos",
+   "city": "sofia",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Modern Bulgarian cuisine in the centre.",
+   "address": "ul. Lavele 19, 1000 Sofia, Bulgaria",
+   "coordinates": {
+    "latitude": 42.6947414,
+    "longitude": 23.319002
+   },
+   "googlePlaceId": "ChIJ_cRwe2yFqkARyMEmfC8GTwY",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Cosmos&query_place_id=ChIJ_cRwe2yFqkARyMEmfC8GTwY",
+   "cuisines": [
+    "bulgarian"
+   ],
+   "website": "https://cosmosbg.com/bg/"
+  },
+  {
+   "id": "0636346a-3976-5e1a-a56e-b267f43d0a00",
+   "name": "Elephant Bookstore",
+   "city": "sofia",
+   "category": "shop",
+   "kind": "bookshop",
+   "labels": [],
+   "description": "English-language bookshop.",
+   "address": "ul. Tsar Ivan Shishman 31, 1000 Sofia, Bulgaria",
+   "coordinates": {
+    "latitude": 42.6900346,
+    "longitude": 23.3284304
+   },
+   "googlePlaceId": "ChIJ3WVUVQuFqkARTh9cQx86WKQ",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Elephant%20Bookstore&query_place_id=ChIJ3WVUVQuFqkARTh9cQx86WKQ",
+   "website": "https://elephantbookstore.com/bg"
+  },
+  {
+   "id": "5fbb7222-dfd0-5e81-9cc0-b23a7436383c",
+   "name": "Gifted – Urban Art & Culture Hub",
+   "city": "sofia",
+   "category": "shop",
+   "kind": "shop",
+   "labels": [],
+   "description": "Prints, gifts and work by local artists.",
+   "address": "ul. Ivan Denkoglu 24, 1000 Sofia, Bulgaria",
+   "coordinates": {
+    "latitude": 42.6939413,
+    "longitude": 23.3195169
+   },
+   "googlePlaceId": "ChIJ8WNZ82yFqkARj6bV14S_R1w",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Gifted%20%E2%80%93%20Urban%20Art%20%26%20Culture%20Hub&query_place_id=ChIJ8WNZ82yFqkARj6bV14S_R1w",
+   "website": "http://giftedsofia.com/"
+  },
+  {
+   "id": "48bffab4-ece6-58d9-a1dc-35582f199ebc",
+   "name": "Gallery Nina",
+   "city": "sofia",
+   "category": "shop",
+   "kind": "shop",
+   "labels": [],
+   "description": "Gallery shop with work by Bulgarian artists.",
+   "address": "ul. Angel Kanchev 19, 1000 Sofia, Bulgaria",
+   "coordinates": {
+    "latitude": 42.691538,
+    "longitude": 23.322309
+   },
+   "googlePlaceId": "ChIJm0WP1wqFqkARreYBXfOT2s8",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Gallery%20Nina&query_place_id=ChIJm0WP1wqFqkARreYBXfOT2s8",
+   "website": "https://galerianina.com/"
+  },
+  {
+   "id": "1cd1f757-9f25-5aa5-ba9d-1074fa3d3e6c",
+   "name": "Skopik & Lohn",
+   "city": "vienna",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Bistro near Karmelitermarkt with a scribbled black-and-white ceiling.",
+   "address": "Leopoldsgasse 17, 1020 Wien, Austria",
+   "coordinates": {
+    "latitude": 48.2201719,
+    "longitude": 16.3767059
+   },
+   "googlePlaceId": "ChIJ2T_nXa8HbUcRfklhoMYIjk0",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Skopik%20%26%20Lohn&query_place_id=ChIJ2T_nXa8HbUcRfklhoMYIjk0",
+   "cuisines": [
+    "austrian"
+   ],
+   "website": "http://www.skopikundlohn.at/"
+  },
+  {
+   "id": "cd6be1a8-7c8c-515e-a407-c966ac10e761",
+   "name": "Gasthaus Pöschl",
+   "city": "vienna",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Small traditional Viennese inn in the centre.",
+   "address": "Weihburggasse 17, 1010 Wien, Austria",
+   "coordinates": {
+    "latitude": 48.2066898,
+    "longitude": 16.373828
+   },
+   "googlePlaceId": "ChIJp324WJ4HbUcRb3WRtwYb7Dc",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Gasthaus%20P%C3%B6schl&query_place_id=ChIJp324WJ4HbUcRb3WRtwYb7Dc",
+   "cuisines": [
+    "austrian"
+   ],
+   "website": "http://www.xn--gasthauspschl-qmb.com/"
+  },
+  {
+   "id": "8567f68c-61a5-5090-b2d2-965af264d31f",
+   "name": "Glacis Beisl",
+   "city": "vienna",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Viennese dishes and a garden behind the MuseumsQuartier.",
+   "address": "Breite Gasse 4, 1070 Wien, Austria",
+   "coordinates": {
+    "latitude": 48.2032256,
+    "longitude": 16.3571395
+   },
+   "googlePlaceId": "ChIJ2Y34y5EHbUcRgF-6e5kuLmc",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Glacis%20Beisl&query_place_id=ChIJ2Y34y5EHbUcRgF-6e5kuLmc",
+   "cuisines": [
+    "austrian"
+   ],
+   "website": "https://glacisbeisl.at/"
+  },
+  {
+   "id": "d50de37d-ed26-52ce-bad2-33fa1313d765",
+   "name": "phil",
+   "city": "vienna",
+   "category": "shop",
+   "kind": "bookshop",
+   "labels": [],
+   "description": "Bookshop and café with second-hand furniture.",
+   "address": "Gumpendorfer Str. 10-12, 1060 Wien, Austria",
+   "coordinates": {
+    "latitude": 48.2002292,
+    "longitude": 16.3611401
+   },
+   "googlePlaceId": "ChIJYwHMaoUHbUcRklFybRm2EAY",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=phil&query_place_id=ChIJYwHMaoUHbUcRklFybRm2EAY",
+   "website": "https://cafephil.at/"
+  },
+  {
+   "id": "40486cfa-c28a-5f76-9a03-a8973f961988",
+   "name": "Die Sellerie",
+   "city": "vienna",
+   "category": "shop",
+   "kind": "design_shop",
+   "labels": [],
+   "description": "Paper goods, prints and design objects.",
+   "address": "Burggasse 21, 1070 Wien, Austria",
+   "coordinates": {
+    "latitude": 48.2040381,
+    "longitude": 16.3547351
+   },
+   "googlePlaceId": "ChIJdZIDi5EHbUcRPDSjkPZL00U",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Die%20Sellerie&query_place_id=ChIJdZIDi5EHbUcRPDSjkPZL00U",
+   "website": "https://diesellerie.com/"
+  },
+  {
+   "id": "b2d8c7d7-5b25-5110-9de4-4dcac5bb2f66",
+   "name": "Song",
+   "city": "vienna",
+   "category": "shop",
+   "kind": "concept_store",
+   "labels": [],
+   "description": "Fashion and design in a gallery-like space in Leopoldstadt.",
+   "address": "Praterstraße 11, 1020 Wien, Austria",
+   "coordinates": {
+    "latitude": 48.2130779,
+    "longitude": 16.3810583
+   },
+   "googlePlaceId": "ChIJQU01oKAHbUcRGtffDSjYnzo",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Song&query_place_id=ChIJQU01oKAHbUcRGtffDSjYnzo",
+   "website": "http://www.song.at/"
+  },
+  {
+   "id": "ee117b70-722a-5a2b-98c1-5e862ec9ebf1",
+   "name": "Bez Gwiazdek",
+   "city": "warsaw",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Tasting menus built around Poland's regions, in Powiśle.",
+   "address": "Wiślana 8, 00-317 Warszawa, Poland",
+   "coordinates": {
+    "latitude": 52.2419427,
+    "longitude": 21.0219112
+   },
+   "googlePlaceId": "ChIJCW18MlzMHkcRd4grMCVq_BQ",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Bez%20Gwiazdek&query_place_id=ChIJCW18MlzMHkcRd4grMCVq_BQ",
+   "cuisines": [
+    "polish"
+   ],
+   "website": "http://bezgwiazdek.eu/"
+  },
+  {
+   "id": "5300b436-0f19-5b49-ba2c-acff65800e9b",
+   "name": "alewino",
+   "city": "warsaw",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Wine bar and restaurant in a Mokotowska courtyard.",
+   "address": "Mokotowska 48, 00-543 Warszawa, Poland",
+   "coordinates": {
+    "latitude": 52.225187,
+    "longitude": 21.021753
+   },
+   "googlePlaceId": "ChIJJRLuqPrMHkcRF-yFun5W8Lo",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=alewino&query_place_id=ChIJJRLuqPrMHkcRF-yFun5W8Lo",
+   "cuisines": [
+    "polish"
+   ],
+   "website": "http://www.alewino.pl/"
+  },
+  {
+   "id": "113ec58f-cb52-543e-8629-92719bd2c12c",
+   "name": "Pyzy, Flaki Gorące",
+   "city": "warsaw",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "description": "Potato dumplings served in jars, a Praga speciality.",
+   "address": "Brzeska 29/31, 03-739 Warszawa, Poland",
+   "coordinates": {
+    "latitude": 52.2528996,
+    "longitude": 21.0412598
+   },
+   "googlePlaceId": "ChIJv1e46kfMHkcRRpF50MNgRjE",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Pyzy%2C%20Flaki%20Gor%C4%85ce&query_place_id=ChIJv1e46kfMHkcRRpF50MNgRjE",
+   "cuisines": [
+    "polish"
+   ],
+   "website": "http://pyzyflakigorace.pl/"
+  },
+  {
+   "id": "ab2985dc-d85b-569e-a02a-ba3c163cc903",
+   "name": "Pan tu nie stał",
+   "city": "warsaw",
+   "category": "shop",
+   "kind": "design_shop",
+   "labels": [],
+   "description": "Polish clothes and gifts with a retro sense of humour.",
+   "address": "Koszykowa 34/50, 00-553 Warszawa, Poland",
+   "coordinates": {
+    "latitude": 52.2229357,
+    "longitude": 21.0140925
+   },
+   "googlePlaceId": "ChIJzdzV9u7MHkcRzy215vwhny0",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Pan%20tu%20nie%20sta%C5%82&query_place_id=ChIJzdzV9u7MHkcRzy215vwhny0",
+   "website": "https://pantuniestal.com/"
+  },
+  {
+   "id": "6a649da3-399d-5adf-8dfc-66ae1ff19095",
+   "name": "Antykwariat na Chmielnej",
+   "city": "warsaw",
+   "category": "shop",
+   "kind": "bookshop",
+   "labels": [],
+   "description": "Second-hand bookshop on Chmielna Street.",
+   "address": "Chmielna 10, 00-021 Warszawa, Poland",
+   "coordinates": {
+    "latitude": 52.2332467,
+    "longitude": 21.0173177
+   },
+   "googlePlaceId": "ChIJp6ZpyUjNHkcRhONqTAJokVE",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Antykwariat%20na%20Chmielnej&query_place_id=ChIJp6ZpyUjNHkcRhONqTAJokVE"
+  }
+ ],
+ "addGuides": [
+  {
+   "id": "3days-amsterdam",
+   "title": "3 days in Amsterdam",
+   "subtitle": "Canals, big museums and good coffee",
+   "city": "amsterdam",
+   "body": "Day one stays on the canals and ends in the Jordaan, day two is for Museumplein, day three crosses the old centre towards the Amstel. Book Van Gogh Museum tickets online in advance. Many museums close on Mondays, so check hours before you go, and book dinners ahead.",
+   "placeIDs": [
+    "b66086bf-d969-51dd-852e-f4fed21d41c6",
+    "3d603a77-9c58-4b6d-9773-5c375a9b1644",
+    "b890c953-ec76-5d8f-85ae-eb8a7e3afbd9",
+    "d8f7ebbb-51bf-5baa-9325-5701573cda7a",
+    "3bcbecc4-a59b-5c77-b85d-92bbf8d9255c",
+    "4229b6fa-b35a-4c33-b79e-c33f621e1d29",
+    "8ac2059f-cb9c-5b6d-bfe8-ff6950fa26cc",
+    "96f723d9-aa5a-4122-8731-d354720affe3",
+    "1c353dd5-9262-534e-8e6d-50bfd8a84c30",
+    "c57862e9-4aaa-4ceb-9ad3-b672a8bcd9a0",
+    "695b8fcc-db7c-5b9c-8451-3f1a1e3515e7",
+    "f286be23-b70f-5288-834f-2134ac2273a1",
+    "008fb19c-a9f3-5477-a2e4-e124a8595e82",
+    "ace30a17-8bd2-45b0-804a-88c019cbe1d0",
+    "5e994926-3e58-514b-8f6e-c88dac24c632",
+    "bc19e5b4-f025-5f9e-b02a-d0316bae726c",
+    "6a20bee5-f946-5769-80d1-893d9e7e865d",
+    "5e5f6b65-b157-57bc-835c-4f2e5eec08da",
+    "336e3029-d1ab-4ed2-a478-dc0ccda91ca3",
+    "e28c9194-c35b-5578-8dd0-d0a3c0f54c81"
+   ],
+   "localized": {
+    "ru": {
+     "title": "3 дня в Амстердаме",
+     "subtitle": "Каналы, большие музеи и хороший кофе",
+     "body": "Первый день — каналы и ужин в Йордане, второй — Музейная площадь, третий ведёт через старый центр к Амстелу. Билеты в музей Ван Гога берите онлайн заранее. Многие музеи закрыты по понедельникам: проверьте часы работы заранее и забронируйте ужины."
+    }
+   },
+   "days": [
+    {
+     "title": "Canal belt and Jordaan",
+     "placeIDs": [
+      "b66086bf-d969-51dd-852e-f4fed21d41c6",
+      "3d603a77-9c58-4b6d-9773-5c375a9b1644",
+      "b890c953-ec76-5d8f-85ae-eb8a7e3afbd9",
+      "d8f7ebbb-51bf-5baa-9325-5701573cda7a",
+      "3bcbecc4-a59b-5c77-b85d-92bbf8d9255c",
+      "4229b6fa-b35a-4c33-b79e-c33f621e1d29",
+      "8ac2059f-cb9c-5b6d-bfe8-ff6950fa26cc"
+     ],
+     "localized": {
+      "ru": "Каналы и Йордан"
+     }
+    },
+    {
+     "title": "Museum Quarter and Oud-West",
+     "placeIDs": [
+      "96f723d9-aa5a-4122-8731-d354720affe3",
+      "1c353dd5-9262-534e-8e6d-50bfd8a84c30",
+      "c57862e9-4aaa-4ceb-9ad3-b672a8bcd9a0",
+      "695b8fcc-db7c-5b9c-8451-3f1a1e3515e7",
+      "f286be23-b70f-5288-834f-2134ac2273a1",
+      "008fb19c-a9f3-5477-a2e4-e124a8595e82"
+     ],
+     "localized": {
+      "ru": "Музейный квартал и Ауд-Вест"
+     }
+    },
+    {
+     "title": "Old centre, the Amstel and East",
+     "placeIDs": [
+      "ace30a17-8bd2-45b0-804a-88c019cbe1d0",
+      "5e994926-3e58-514b-8f6e-c88dac24c632",
+      "bc19e5b4-f025-5f9e-b02a-d0316bae726c",
+      "6a20bee5-f946-5769-80d1-893d9e7e865d",
+      "5e5f6b65-b157-57bc-835c-4f2e5eec08da",
+      "336e3029-d1ab-4ed2-a478-dc0ccda91ca3",
+      "e28c9194-c35b-5578-8dd0-d0a3c0f54c81"
+     ],
+     "localized": {
+      "ru": "Старый центр, Амстел и Восток"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3days-barcelona",
+   "title": "3 days in Barcelona",
+   "subtitle": "From the Gothic Quarter to Montjuïc",
+   "city": "barcelona",
+   "body": "Old streets and the Born first, then modern art, books and Gaudí's early Casa Vicens, then a slow day on Montjuïc hill. Reserve a slot for the Picasso Museum and Casa Vicens. Many museums close on Mondays, so check hours before you go, and book dinners ahead.",
+   "placeIDs": [
+    "0dea22ec-6045-453e-bedf-b61aca1e4289",
+    "98726f78-0979-414e-9243-e4f405561eda",
+    "bcac8469-7d36-5f04-9545-eb83f23d5ad1",
+    "5096e00b-f311-5ec5-8ff6-544ceafc8c46",
+    "0eb09600-69cd-537c-8059-cbd6e6375708",
+    "be694b0a-8c17-4654-8959-ad2dc1509a77",
+    "5ad2d5b7-fbef-510d-8fa3-76341d212560",
+    "76e0dbd6-bf9c-52ee-a054-72d40947275a",
+    "86f03843-12a9-4e86-aa72-372815a286d4",
+    "4bd25c66-c468-5831-8bc6-fea0371973e5",
+    "126be226-e1ad-59bd-be95-ba92611bb0c5",
+    "7dab3f4b-278d-4b8c-9b59-c66ad3d05387",
+    "8b4e576f-c249-5814-8aea-e607b6d122df",
+    "02bc727f-61ef-57fa-b4a3-985f40e2fb90",
+    "2617acc0-4937-41a2-af34-1a9fd0fc1dc8",
+    "6df18f08-8cde-5f31-8013-e9148fd60f3a",
+    "d1fe8fd7-e8f7-5545-8b70-21f97f325e2a",
+    "13e7d9e6-2ba6-572f-8256-d826713f86be",
+    "49cc7ddd-3383-4b28-8da9-e4ae5a3b6722",
+    "29cfb6de-a67f-5cdd-a0cb-1e3ec48eb22b"
+   ],
+   "localized": {
+    "ru": {
+     "title": "3 дня в Барселоне",
+     "subtitle": "От Готического квартала до Монжуика",
+     "body": "Сначала старые улицы и Борн, потом современное искусство, книги и ранний Гауди в Каса-Висенс, на третий день — неспешный Монжуик. В музей Пикассо и Каса-Висенс бронируйте время. Многие музеи закрыты по понедельникам: проверьте часы работы заранее и забронируйте ужины."
+    }
+   },
+   "days": [
+    {
+     "title": "Gothic Quarter and El Born",
+     "placeIDs": [
+      "0dea22ec-6045-453e-bedf-b61aca1e4289",
+      "98726f78-0979-414e-9243-e4f405561eda",
+      "bcac8469-7d36-5f04-9545-eb83f23d5ad1",
+      "5096e00b-f311-5ec5-8ff6-544ceafc8c46",
+      "0eb09600-69cd-537c-8059-cbd6e6375708",
+      "be694b0a-8c17-4654-8959-ad2dc1509a77",
+      "5ad2d5b7-fbef-510d-8fa3-76341d212560",
+      "76e0dbd6-bf9c-52ee-a054-72d40947275a"
+     ],
+     "localized": {
+      "ru": "Готический квартал и Борн"
+     }
+    },
+    {
+     "title": "Raval, Eixample and Gràcia",
+     "placeIDs": [
+      "86f03843-12a9-4e86-aa72-372815a286d4",
+      "4bd25c66-c468-5831-8bc6-fea0371973e5",
+      "126be226-e1ad-59bd-be95-ba92611bb0c5",
+      "7dab3f4b-278d-4b8c-9b59-c66ad3d05387",
+      "8b4e576f-c249-5814-8aea-e607b6d122df",
+      "02bc727f-61ef-57fa-b4a3-985f40e2fb90"
+     ],
+     "localized": {
+      "ru": "Раваль, Эшампле и Грасия"
+     }
+    },
+    {
+     "title": "Montjuïc",
+     "placeIDs": [
+      "2617acc0-4937-41a2-af34-1a9fd0fc1dc8",
+      "6df18f08-8cde-5f31-8013-e9148fd60f3a",
+      "d1fe8fd7-e8f7-5545-8b70-21f97f325e2a",
+      "13e7d9e6-2ba6-572f-8256-d826713f86be",
+      "49cc7ddd-3383-4b28-8da9-e4ae5a3b6722",
+      "29cfb6de-a67f-5cdd-a0cb-1e3ec48eb22b"
+     ],
+     "localized": {
+      "ru": "Монжуик"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3days-belgrade",
+   "title": "3 days in Belgrade",
+   "subtitle": "Dorćol coffee, kafanas and modern art",
+   "city": "belgrade",
+   "body": "Dorćol and the old town are easy on foot. On day three take a taxi or tram from Vračar to the Museum of Contemporary Art across the river, then return for dinner on the Sava. Many museums close on Mondays, so check hours before you go, and book dinners ahead.",
+   "placeIDs": [
+    "5b94a7ba-5006-4fe6-92f4-5a6c2afa874a",
+    "4f0eca8e-198d-40cc-a640-b64ddb04ce91",
+    "d3117aa7-9d9f-5621-8ee9-b180574b49f3",
+    "3f4ce9c0-fb21-56be-bbb5-206b8d51301b",
+    "7a6f6ff1-a495-562e-ac09-195ee07b1555",
+    "1948937b-1d01-4be5-8262-ebc3d8a17e61",
+    "7c9a8162-777d-5c03-ae2f-02f9b37f445e",
+    "a88434fe-084d-4ff1-bcd6-0cd1271cc6f7",
+    "6ee3ccfb-cf2b-557f-8a8a-d05975e8a9d6",
+    "0e6bf7cc-51ef-54b9-8ee2-ae3b62ec0c65",
+    "e3d0fb53-a52d-4bbc-83e9-8e11ba6a141d",
+    "799d1ae3-ba59-5b86-80f0-7507c31aeddf",
+    "104e8047-b8c4-5942-8352-e3aa3d328025",
+    "7b9a8717-15a8-5458-9ca7-4ea940cc4030",
+    "0692cabb-e06a-4a34-89c9-ab721c5977fd",
+    "13dda1c3-8510-5cdf-89b2-b2e2e1eba6da",
+    "7b049f0f-5281-5c59-abd9-a2e281fca730",
+    "a0b5b362-cf38-5b66-8055-fb4d51fed777",
+    "915483ff-3451-5ecd-8b1b-62a4cf2bbdb7"
+   ],
+   "localized": {
+    "ru": {
+     "title": "3 дня в Белграде",
+     "subtitle": "Кофе в Дорчоле, кафаны и современное искусство",
+     "body": "Дорчол и старый город легко обойти пешком. На третий день доезжайте на такси или трамвае из Врачара до Музея современного искусства за рекой, а ужинать возвращайтесь на берег Савы. Многие музеи закрыты по понедельникам: проверьте часы работы заранее и забронируйте ужины."
+    }
+   },
+   "days": [
+    {
+     "title": "Dorćol",
+     "placeIDs": [
+      "5b94a7ba-5006-4fe6-92f4-5a6c2afa874a",
+      "4f0eca8e-198d-40cc-a640-b64ddb04ce91",
+      "d3117aa7-9d9f-5621-8ee9-b180574b49f3",
+      "3f4ce9c0-fb21-56be-bbb5-206b8d51301b",
+      "7a6f6ff1-a495-562e-ac09-195ee07b1555",
+      "1948937b-1d01-4be5-8262-ebc3d8a17e61",
+      "7c9a8162-777d-5c03-ae2f-02f9b37f445e"
+     ],
+     "localized": {
+      "ru": "Дорчол"
+     }
+    },
+    {
+     "title": "Old town",
+     "placeIDs": [
+      "a88434fe-084d-4ff1-bcd6-0cd1271cc6f7",
+      "6ee3ccfb-cf2b-557f-8a8a-d05975e8a9d6",
+      "0e6bf7cc-51ef-54b9-8ee2-ae3b62ec0c65",
+      "e3d0fb53-a52d-4bbc-83e9-8e11ba6a141d",
+      "799d1ae3-ba59-5b86-80f0-7507c31aeddf",
+      "104e8047-b8c4-5942-8352-e3aa3d328025",
+      "7b9a8717-15a8-5458-9ca7-4ea940cc4030"
+     ],
+     "localized": {
+      "ru": "Старый город"
+     }
+    },
+    {
+     "title": "Vračar and the Sava",
+     "placeIDs": [
+      "0692cabb-e06a-4a34-89c9-ab721c5977fd",
+      "13dda1c3-8510-5cdf-89b2-b2e2e1eba6da",
+      "7b049f0f-5281-5c59-abd9-a2e281fca730",
+      "a0b5b362-cf38-5b66-8055-fb4d51fed777",
+      "915483ff-3451-5ecd-8b1b-62a4cf2bbdb7"
+     ],
+     "localized": {
+      "ru": "Врачар и берег Савы"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3days-berlin",
+   "title": "3 days in Berlin",
+   "subtitle": "Kreuzberg, Mitte and the west",
+   "city": "berlin",
+   "body": "Three different sides of the city, one per day. Distances are longer than they look: use the U-Bahn to reach Neukölln on day one and Charlottenburg on day three. Many museums close on Mondays, so check hours before you go, and book dinners ahead.",
+   "placeIDs": [
+    "09f18026-aab9-50ac-8cfb-4596b3aee620",
+    "aec3269c-56da-4bc0-92ec-6aa4b929ec33",
+    "b98e1b01-54b8-5011-82c0-e3f877aa2004",
+    "3e13a8d3-cef0-5215-8c35-b750743c7677",
+    "677dc110-6ece-5b81-a658-13770ae23aad",
+    "c16de39c-938c-57ed-991d-1e990ca12685",
+    "1a13e0cc-0cb7-4246-a02d-c9582c862a3d",
+    "689865f5-70ac-5658-989c-32e52cde0d6a",
+    "54511aa3-bd13-4baf-8c8e-8fb13c89b0a9",
+    "44f8bf3c-e9a1-5b0a-87f8-092c11656662",
+    "9e2e7755-0d4a-5d3c-8962-a26095e675be",
+    "270b43fa-7be1-5539-89c4-163e3eb0df51",
+    "b7f3de17-6dc3-42f9-b836-7faafcfa70d1",
+    "1cba3369-25b0-5534-bf57-c2da02cd6631",
+    "da8d81ac-44f1-47ff-aa8f-fdb69fea28cf",
+    "b0eeeac3-82c0-5488-80f8-06a9fdd7eb5b",
+    "f7245200-e094-5f6d-8a91-9535b6e85235",
+    "df8bae8e-3226-57a0-ad78-32ec3c59b88b",
+    "63df2da5-af4d-4e05-a46d-1aa8bfcf8581",
+    "a74c0b9e-4cc1-5559-8296-5d6b74e4e3e2",
+    "83b7855b-46e5-5813-975b-0201c4ce0615"
+   ],
+   "localized": {
+    "ru": {
+     "title": "3 дня в Берлине",
+     "subtitle": "Кройцберг, Митте и запад города",
+     "body": "Три разных Берлина, по одному на день. Расстояния больше, чем кажется: в Нойкёльн в первый день и в Шарлоттенбург на третий удобнее ехать на метро. Многие музеи закрыты по понедельникам: проверьте часы работы заранее и забронируйте ужины."
+    }
+   },
+   "days": [
+    {
+     "title": "Kreuzberg and Neukölln",
+     "placeIDs": [
+      "09f18026-aab9-50ac-8cfb-4596b3aee620",
+      "aec3269c-56da-4bc0-92ec-6aa4b929ec33",
+      "b98e1b01-54b8-5011-82c0-e3f877aa2004",
+      "3e13a8d3-cef0-5215-8c35-b750743c7677",
+      "677dc110-6ece-5b81-a658-13770ae23aad",
+      "c16de39c-938c-57ed-991d-1e990ca12685",
+      "1a13e0cc-0cb7-4246-a02d-c9582c862a3d",
+      "689865f5-70ac-5658-989c-32e52cde0d6a"
+     ],
+     "localized": {
+      "ru": "Кройцберг и Нойкёльн"
+     }
+    },
+    {
+     "title": "Mitte and Prenzlauer Berg",
+     "placeIDs": [
+      "54511aa3-bd13-4baf-8c8e-8fb13c89b0a9",
+      "44f8bf3c-e9a1-5b0a-87f8-092c11656662",
+      "9e2e7755-0d4a-5d3c-8962-a26095e675be",
+      "270b43fa-7be1-5539-89c4-163e3eb0df51",
+      "b7f3de17-6dc3-42f9-b836-7faafcfa70d1",
+      "1cba3369-25b0-5534-bf57-c2da02cd6631"
+     ],
+     "localized": {
+      "ru": "Митте и Пренцлауэр-Берг"
+     }
+    },
+    {
+     "title": "Tiergarten and Charlottenburg",
+     "placeIDs": [
+      "da8d81ac-44f1-47ff-aa8f-fdb69fea28cf",
+      "b0eeeac3-82c0-5488-80f8-06a9fdd7eb5b",
+      "f7245200-e094-5f6d-8a91-9535b6e85235",
+      "df8bae8e-3226-57a0-ad78-32ec3c59b88b",
+      "63df2da5-af4d-4e05-a46d-1aa8bfcf8581",
+      "a74c0b9e-4cc1-5559-8296-5d6b74e4e3e2",
+      "83b7855b-46e5-5813-975b-0201c4ce0615"
+     ],
+     "localized": {
+      "ru": "Тиргартен и Шарлоттенбург"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3days-bucharest",
+   "title": "3 days in Bucharest",
+   "subtitle": "Books, crafts and new Romanian cooking",
+   "city": "bucharest",
+   "body": "Start around Cișmigiu and the Old Town, walk up Calea Victoriei the next day, and keep the parks in the north for last. Take a taxi to dinner on days two and three. Many museums close on Mondays, so check hours before you go, and book dinners ahead.",
+   "placeIDs": [
+    "1422bf37-d29f-5843-8dd9-a5e36c559090",
+    "d82cc8af-ccfd-4c95-ad6a-e4d61c660b16",
+    "1973c60c-5684-531f-81f4-26044d4f1fc5",
+    "6956baf2-3a10-5693-8ad7-bb4e206c3f23",
+    "ddce92f7-6aa4-5b2c-a44b-7783e7ed9eab",
+    "66cf9ff2-0cad-48e1-b8c5-cb14062867e3",
+    "bb6fc7db-635a-5f85-9e0f-6ccf6c721938",
+    "a9d4a10a-ee21-4dd8-b90f-d8f38be62f72",
+    "1e6cd299-1841-575b-b2f8-ca479d140513",
+    "094228d3-1d6b-56f1-8f93-4c32af3a781c",
+    "fa522e34-3bd1-4e13-a868-c8e4871c4b07",
+    "a408339b-5763-54eb-8978-a5c92be243c6",
+    "7c7fca76-3305-481f-9ede-01effb029a78",
+    "06abb851-283b-46c6-a9ec-991e40847979",
+    "e3b7ad06-6c4f-53e1-8594-5393ce6d2d94",
+    "a9099313-a0b5-58d6-8c07-2a5e891ab0b8",
+    "363a4498-227a-5acb-8b5c-9c075278eb9d",
+    "e2ce5dde-286e-49dd-9c8b-ca2aef4f91c9",
+    "102c7609-52dc-522a-9c3f-f6d8a158117f"
+   ],
+   "localized": {
+    "ru": {
+     "title": "3 дня в Бухаресте",
+     "subtitle": "Книги, ремёсла и новая румынская кухня",
+     "body": "Начните с Чишмиджиу и Старого города, на второй день пройдите по Калея Викторией, а парки на севере оставьте напоследок. На ужин во второй и третий день удобнее ехать на такси. Многие музеи закрыты по понедельникам: проверьте часы работы заранее и забронируйте ужины."
+    }
+   },
+   "days": [
+    {
+     "title": "Cișmigiu and the Old Town",
+     "placeIDs": [
+      "1422bf37-d29f-5843-8dd9-a5e36c559090",
+      "d82cc8af-ccfd-4c95-ad6a-e4d61c660b16",
+      "1973c60c-5684-531f-81f4-26044d4f1fc5",
+      "6956baf2-3a10-5693-8ad7-bb4e206c3f23",
+      "ddce92f7-6aa4-5b2c-a44b-7783e7ed9eab",
+      "66cf9ff2-0cad-48e1-b8c5-cb14062867e3",
+      "bb6fc7db-635a-5f85-9e0f-6ccf6c721938"
+     ],
+     "localized": {
+      "ru": "Чишмиджиу и Старый город"
+     }
+    },
+    {
+     "title": "Calea Victoriei",
+     "placeIDs": [
+      "a9d4a10a-ee21-4dd8-b90f-d8f38be62f72",
+      "1e6cd299-1841-575b-b2f8-ca479d140513",
+      "094228d3-1d6b-56f1-8f93-4c32af3a781c",
+      "fa522e34-3bd1-4e13-a868-c8e4871c4b07",
+      "a408339b-5763-54eb-8978-a5c92be243c6",
+      "7c7fca76-3305-481f-9ede-01effb029a78"
+     ],
+     "localized": {
+      "ru": "Калея Викторией"
+     }
+    },
+    {
+     "title": "The parks in the north",
+     "placeIDs": [
+      "06abb851-283b-46c6-a9ec-991e40847979",
+      "e3b7ad06-6c4f-53e1-8594-5393ce6d2d94",
+      "a9099313-a0b5-58d6-8c07-2a5e891ab0b8",
+      "363a4498-227a-5acb-8b5c-9c075278eb9d",
+      "e2ce5dde-286e-49dd-9c8b-ca2aef4f91c9",
+      "102c7609-52dc-522a-9c3f-f6d8a158117f"
+     ],
+     "localized": {
+      "ru": "Парки на севере"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3days-budapest",
+   "title": "3 days in Budapest",
+   "subtitle": "Pest, Buda and City Park",
+   "city": "budapest",
+   "body": "A day of designers and courtyards in Pest, a day on Castle Hill, and a day along Andrássy Avenue to the new museums in City Park. The old metro line M1 runs under Andrássy. Many museums close on Mondays, so check hours before you go, and book dinners ahead.",
+   "placeIDs": [
+    "19f0cf8c-2945-5b28-8eb5-1c0d880f68f3",
+    "4763e1d8-4b1a-4dc2-9632-8aa60df8822f",
+    "c380cfdd-014f-5f56-943b-fa6b2b3762c9",
+    "b0f1d7a7-6fc7-514b-8719-439013e0736c",
+    "9c4bdf51-0d85-5ba9-87df-c2c2110aebb7",
+    "e6508943-18e3-445f-b6e3-a152d79ca829",
+    "63ef26aa-e049-580f-874d-5a25025e3f3e",
+    "93445b1f-cb0b-45e0-a041-28fca56eac15",
+    "e06d9150-e467-5b83-82e6-faa765a9bb1f",
+    "bcb98ad1-801a-5723-83d8-320b9c53987c",
+    "417e4df6-4fb9-5955-8aac-5d846d5e9dad",
+    "df7a6851-eea7-4d64-8362-b6b3e7f4d13c",
+    "3ea08e0a-25f8-5114-aa37-42857cc45fe7",
+    "c65c1b7f-ab21-487c-a0db-52b611a01550",
+    "40df8117-203b-5130-8769-42ef49f6e229",
+    "9ec64560-d203-59d7-9f9c-efa1ca084285",
+    "880063c8-34a9-5775-84d9-afe3f5cda70e",
+    "aaa4af23-49d3-55af-8038-af74b558480e",
+    "52dad6d5-fb63-4101-8f48-413f788d9fe0",
+    "b79d2027-fde3-5ae9-bcde-7bfe311a09c9"
+   ],
+   "localized": {
+    "ru": {
+     "title": "3 дня в Будапеште",
+     "subtitle": "Пешт, Буда и парк Варошлигет",
+     "body": "День дизайнеров и дворов в Пеште, день на Крепостном холме и день вдоль проспекта Андраши до новых музеев в парке Варошлигет. Под проспектом ходит старая линия метро M1. Многие музеи закрыты по понедельникам: проверьте часы работы заранее и забронируйте ужины."
+    }
+   },
+   "days": [
+    {
+     "title": "Inner city",
+     "placeIDs": [
+      "19f0cf8c-2945-5b28-8eb5-1c0d880f68f3",
+      "4763e1d8-4b1a-4dc2-9632-8aa60df8822f",
+      "c380cfdd-014f-5f56-943b-fa6b2b3762c9",
+      "b0f1d7a7-6fc7-514b-8719-439013e0736c",
+      "9c4bdf51-0d85-5ba9-87df-c2c2110aebb7",
+      "e6508943-18e3-445f-b6e3-a152d79ca829",
+      "63ef26aa-e049-580f-874d-5a25025e3f3e"
+     ],
+     "localized": {
+      "ru": "Центр Пешта"
+     }
+    },
+    {
+     "title": "Buda Castle",
+     "placeIDs": [
+      "93445b1f-cb0b-45e0-a041-28fca56eac15",
+      "e06d9150-e467-5b83-82e6-faa765a9bb1f",
+      "bcb98ad1-801a-5723-83d8-320b9c53987c",
+      "417e4df6-4fb9-5955-8aac-5d846d5e9dad",
+      "df7a6851-eea7-4d64-8362-b6b3e7f4d13c",
+      "3ea08e0a-25f8-5114-aa37-42857cc45fe7"
+     ],
+     "localized": {
+      "ru": "Будайская крепость"
+     }
+    },
+    {
+     "title": "Andrássy Avenue and City Park",
+     "placeIDs": [
+      "c65c1b7f-ab21-487c-a0db-52b611a01550",
+      "40df8117-203b-5130-8769-42ef49f6e229",
+      "9ec64560-d203-59d7-9f9c-efa1ca084285",
+      "880063c8-34a9-5775-84d9-afe3f5cda70e",
+      "aaa4af23-49d3-55af-8038-af74b558480e",
+      "52dad6d5-fb63-4101-8f48-413f788d9fe0",
+      "b79d2027-fde3-5ae9-bcde-7bfe311a09c9"
+     ],
+     "localized": {
+      "ru": "Проспект Андраши и Варошлигет"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3days-dresden",
+   "title": "3 days in Dresden",
+   "subtitle": "Old masters and the Neustadt",
+   "city": "dresden",
+   "body": "Shops and courtyards of the Neustadt, then the Zwinger and the Green Vault, then two museums further out. Day three needs trams. Book the Historic Green Vault ahead. Many museums close on Mondays, so check hours before you go, and book dinners ahead.",
+   "placeIDs": [
+    "8b00cabe-ca6b-5a00-81db-df79f52fcb29",
+    "d11bec00-e285-5c45-8fd3-96c53ce3ba2b",
+    "5a56f4e3-b216-4eb9-bf86-4fe46870032d",
+    "f85a97a8-f57b-538e-9a36-4ec867f7c528",
+    "be6aec65-7773-587c-98bc-8d3484ece875",
+    "a9132ab8-68fe-5d10-ab51-c7dada11a165",
+    "85fd5e0e-f9f0-5973-84b6-a9e4213dbd6a",
+    "82171b20-b3c3-4d29-9989-0bf14f2655fe",
+    "35570d88-07e9-5fcc-866e-8f9cd93a4407",
+    "f2b92cbf-1460-56dc-8ddb-1465f3c98da6",
+    "c6d0789c-5f5c-5c03-86b2-8b6d2911af08",
+    "75bacda3-9fd8-43e8-a62c-79bf691eebd4",
+    "1007fa5a-2177-5411-bb38-859282be63bc",
+    "cc9dc8a6-a1b0-49df-90e7-b48a787666f6",
+    "5726638e-9ec5-538e-8d4b-5fded6c38673",
+    "471688ee-696f-52d2-bb65-f4125d3fc582",
+    "e9bc68fc-a601-59df-8222-6a94fe1765b1",
+    "976db903-c892-5568-b11e-79080c4849dc"
+   ],
+   "localized": {
+    "ru": {
+     "title": "3 дня в Дрездене",
+     "subtitle": "Старые мастера и Нойштадт",
+     "body": "Магазины и дворы Нойштадта, затем Цвингер и «Зелёные своды», на третий день — два музея подальше, туда на трамвае. В Историческую часть «Зелёных сводов» билет нужен заранее. Многие музеи закрыты по понедельникам: проверьте часы работы заранее и забронируйте ужины."
+    }
+   },
+   "days": [
+    {
+     "title": "Neustadt",
+     "placeIDs": [
+      "8b00cabe-ca6b-5a00-81db-df79f52fcb29",
+      "d11bec00-e285-5c45-8fd3-96c53ce3ba2b",
+      "5a56f4e3-b216-4eb9-bf86-4fe46870032d",
+      "f85a97a8-f57b-538e-9a36-4ec867f7c528",
+      "be6aec65-7773-587c-98bc-8d3484ece875",
+      "a9132ab8-68fe-5d10-ab51-c7dada11a165",
+      "85fd5e0e-f9f0-5973-84b6-a9e4213dbd6a"
+     ],
+     "localized": {
+      "ru": "Нойштадт"
+     }
+    },
+    {
+     "title": "Old Town",
+     "placeIDs": [
+      "82171b20-b3c3-4d29-9989-0bf14f2655fe",
+      "35570d88-07e9-5fcc-866e-8f9cd93a4407",
+      "f2b92cbf-1460-56dc-8ddb-1465f3c98da6",
+      "c6d0789c-5f5c-5c03-86b2-8b6d2911af08",
+      "75bacda3-9fd8-43e8-a62c-79bf691eebd4",
+      "1007fa5a-2177-5411-bb38-859282be63bc"
+     ],
+     "localized": {
+      "ru": "Старый город"
+     }
+    },
+    {
+     "title": "Löbtau, Hygiene Museum and Outer Neustadt",
+     "placeIDs": [
+      "cc9dc8a6-a1b0-49df-90e7-b48a787666f6",
+      "5726638e-9ec5-538e-8d4b-5fded6c38673",
+      "471688ee-696f-52d2-bb65-f4125d3fc582",
+      "e9bc68fc-a601-59df-8222-6a94fe1765b1",
+      "976db903-c892-5568-b11e-79080c4849dc"
+     ],
+     "localized": {
+      "ru": "Лёбтау, Музей гигиены и Внешний Нойштадт"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3days-frankfurt",
+   "title": "3 days in Frankfurt",
+   "subtitle": "Museum embankment, markets and apple wine",
+   "city": "frankfurt",
+   "body": "Everything is close: Sachsenhausen and the Städel, the old town around Kleinmarkthalle, and the museums on both banks of the Main. The market hall is best around lunch. Many museums close on Mondays, so check hours before you go, and book dinners ahead.",
+   "placeIDs": [
+    "fcca21a1-f834-525d-871f-83e92a84afe9",
+    "2469c352-5505-4cbd-bc0a-d1fbbfa794df",
+    "97008541-3d03-5c31-a817-c5735a18e83f",
+    "b812b188-9312-5a76-867b-a83840853078",
+    "d40dd536-2f61-4818-8e12-9a4d109f7b99",
+    "067e4c15-c169-509a-83f7-865128d0405f",
+    "76382828-3ac3-58b0-baff-6b9e0dbb1d8b",
+    "4fc47831-03f3-4e52-a9bc-ee3f8e4f8a65",
+    "0e92eab3-8e45-577a-807c-32fa8d36d69e",
+    "66a6486b-46a4-5eb8-a782-5af1756fb7bc",
+    "936e7665-31d8-507f-8cf4-2210ba8d62cb",
+    "c4107a16-875e-41c6-972d-648228813a3d",
+    "293429c0-3e3b-5bea-879b-09bdfff77fd0",
+    "0f2670b3-33b8-5e78-b333-25b4b211dc7e",
+    "079606fe-3177-476e-81db-4af048ba5478",
+    "528d43ab-7651-5518-8877-2a92c8175dc2",
+    "601df6c5-5521-56c2-89aa-b172744af672",
+    "71c3f542-22b9-5f3a-82a2-ec478e474a0f",
+    "20cef285-93ad-55fc-8ca8-c7da29065c60",
+    "e47e5776-f53a-4fbb-b5d2-deb5004820af",
+    "f4944736-ca0e-57fb-b4d3-03c70cdac01e"
+   ],
+   "localized": {
+    "ru": {
+     "title": "3 дня во Франкфурте",
+     "subtitle": "Музейная набережная, рынок и яблочное вино",
+     "body": "Всё рядом: Заксенхаузен и Штедель, старый город вокруг Кляйнмарктхалле и музеи по обоим берегам Майна. На рынок лучше прийти к обеду. Многие музеи закрыты по понедельникам: проверьте часы работы заранее и забронируйте ужины."
+    }
+   },
+   "days": [
+    {
+     "title": "Sachsenhausen",
+     "placeIDs": [
+      "fcca21a1-f834-525d-871f-83e92a84afe9",
+      "2469c352-5505-4cbd-bc0a-d1fbbfa794df",
+      "97008541-3d03-5c31-a817-c5735a18e83f",
+      "b812b188-9312-5a76-867b-a83840853078",
+      "d40dd536-2f61-4818-8e12-9a4d109f7b99",
+      "067e4c15-c169-509a-83f7-865128d0405f",
+      "76382828-3ac3-58b0-baff-6b9e0dbb1d8b"
+     ],
+     "localized": {
+      "ru": "Заксенхаузен"
+     }
+    },
+    {
+     "title": "Old town",
+     "placeIDs": [
+      "4fc47831-03f3-4e52-a9bc-ee3f8e4f8a65",
+      "0e92eab3-8e45-577a-807c-32fa8d36d69e",
+      "66a6486b-46a4-5eb8-a782-5af1756fb7bc",
+      "936e7665-31d8-507f-8cf4-2210ba8d62cb",
+      "c4107a16-875e-41c6-972d-648228813a3d",
+      "293429c0-3e3b-5bea-879b-09bdfff77fd0",
+      "0f2670b3-33b8-5e78-b333-25b4b211dc7e"
+     ],
+     "localized": {
+      "ru": "Старый город"
+     }
+    },
+    {
+     "title": "Museum embankment and Bahnhofsviertel",
+     "placeIDs": [
+      "079606fe-3177-476e-81db-4af048ba5478",
+      "528d43ab-7651-5518-8877-2a92c8175dc2",
+      "601df6c5-5521-56c2-89aa-b172744af672",
+      "71c3f542-22b9-5f3a-82a2-ec478e474a0f",
+      "20cef285-93ad-55fc-8ca8-c7da29065c60",
+      "e47e5776-f53a-4fbb-b5d2-deb5004820af",
+      "f4944736-ca0e-57fb-b4d3-03c70cdac01e"
+     ],
+     "localized": {
+      "ru": "Музейная набережная и Банхофсфиртель"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3days-hamburg",
+   "title": "3 days in Hamburg",
+   "subtitle": "Art, warehouses and the Schanze",
+   "city": "hamburg",
+   "body": "Museums by the main station, the brick warehouses of the Speicherstadt, then an S-Bahn or bus trip west to the Jenischpark before shopping in the Schanze. Reserve Miniatur Wunderland in advance. Many museums close on Mondays, so check hours before you go, and book dinners ahead.",
+   "placeIDs": [
+    "4677520d-ebad-54b4-8662-caebc1323735",
+    "4c284415-4ee9-48c8-8366-1e4a483316c6",
+    "230ee4a5-4e50-5ead-8f13-59fd8bedcddb",
+    "f42e2b35-cd02-5bf0-8677-797629e1a946",
+    "be724749-0d4c-4a98-8798-fe7396574563",
+    "751da4a9-9da5-5898-8c5f-2f65ed1418e3",
+    "cca955f2-6519-5c8d-98cc-2791e422f3aa",
+    "dd109b3a-0af7-4e45-ae42-5b5222634de8",
+    "708d1858-3d93-5c26-8705-d57355cfeffd",
+    "1fc693bd-3423-548f-8102-e8ae508b2638",
+    "918def1d-9fda-45d4-a755-d6fa2af28740",
+    "ff670130-ad82-5b73-8668-934ca328c4ba",
+    "4e3b8f7d-e245-59ab-afd0-b214a66bab70",
+    "5ad4bb16-2e23-4685-8e55-d1bf4fc60292",
+    "c39c4102-0b32-57f6-8a48-e1bb7dbf1e21",
+    "4d43e686-214b-4191-a286-cb7839d13f00",
+    "6139d847-e96a-584a-9591-c4dc4be827b0",
+    "01423a2c-01e5-562d-b092-f22addb54573",
+    "6fcb27da-5301-58e0-be42-274ecd9760d6"
+   ],
+   "localized": {
+    "ru": {
+     "title": "3 дня в Гамбурге",
+     "subtitle": "Искусство, склады и Шанце",
+     "body": "Музеи у вокзала, кирпичные склады Шпайхерштадта, а потом поездка на запад в Йенишпарк и магазины Шанце. В «Миниатюрную страну чудес» бронируйте время заранее. Многие музеи закрыты по понедельникам: проверьте часы работы заранее и забронируйте ужины."
+    }
+   },
+   "days": [
+    {
+     "title": "St. Georg and the centre",
+     "placeIDs": [
+      "4677520d-ebad-54b4-8662-caebc1323735",
+      "4c284415-4ee9-48c8-8366-1e4a483316c6",
+      "230ee4a5-4e50-5ead-8f13-59fd8bedcddb",
+      "f42e2b35-cd02-5bf0-8677-797629e1a946",
+      "be724749-0d4c-4a98-8798-fe7396574563",
+      "751da4a9-9da5-5898-8c5f-2f65ed1418e3",
+      "cca955f2-6519-5c8d-98cc-2791e422f3aa"
+     ],
+     "localized": {
+      "ru": "Санкт-Георг и центр"
+     }
+    },
+    {
+     "title": "Speicherstadt and HafenCity",
+     "placeIDs": [
+      "dd109b3a-0af7-4e45-ae42-5b5222634de8",
+      "708d1858-3d93-5c26-8705-d57355cfeffd",
+      "1fc693bd-3423-548f-8102-e8ae508b2638",
+      "918def1d-9fda-45d4-a755-d6fa2af28740",
+      "ff670130-ad82-5b73-8668-934ca328c4ba",
+      "4e3b8f7d-e245-59ab-afd0-b214a66bab70"
+     ],
+     "localized": {
+      "ru": "Шпайхерштадт и Хафенсити"
+     }
+    },
+    {
+     "title": "Jenischpark and Schanze",
+     "placeIDs": [
+      "5ad4bb16-2e23-4685-8e55-d1bf4fc60292",
+      "c39c4102-0b32-57f6-8a48-e1bb7dbf1e21",
+      "4d43e686-214b-4191-a286-cb7839d13f00",
+      "6139d847-e96a-584a-9591-c4dc4be827b0",
+      "01423a2c-01e5-562d-b092-f22addb54573",
+      "6fcb27da-5301-58e0-be42-274ecd9760d6"
+     ],
+     "localized": {
+      "ru": "Йенишпарк и Шанце"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3days-istanbul",
+   "title": "3 days in Istanbul",
+   "subtitle": "Galata, the old city and a ferry to Asia",
+   "city": "istanbul",
+   "body": "Galata and the waterfront on day one, Topkapı and the Grand Bazaar on day two with a ferry to Kadıköy for dinner, Pera on day three. The Grand Bazaar is closed on Sundays, Topkapı on Tuesdays. Many museums close on Mondays, so check hours before you go, and book dinners ahead.",
+   "placeIDs": [
+    "0aea8233-003b-5c03-8957-bfe47ba525af",
+    "2cc31e34-0903-49a3-ad89-0e3d8042e7cd",
+    "2ec71a4b-169b-51bf-8593-ae76684e23fa",
+    "915aeaae-0e90-5bf3-8758-2eaf494a39ba",
+    "22bf5c83-31e2-596e-a173-125b79b89eb6",
+    "084638ab-64ed-44c6-8c9f-c2d8d0ec95f8",
+    "60d2d709-7b4d-5fd8-84d7-c1424cdc2409",
+    "6c04e8a4-5375-5bd0-8b17-2cafa0ae6b00",
+    "0fbd05d7-f820-5f23-a659-109604ac1de8",
+    "4fb14828-0caf-4797-891a-ae2b6348d425",
+    "b0923d74-f9df-5c3e-a884-baf657b23ed7",
+    "883c6bc3-aa6d-5618-8685-416c7645a89d",
+    "0475a4c4-56aa-54e9-a7a0-f0cda7b4e8f5",
+    "6fa7d1f4-dd42-5d60-8668-f3985f6321eb",
+    "9c9cd314-6f85-4f3c-a005-2a5a5399dd76",
+    "b3b600c2-05e2-5af9-8cf9-0fca212be350",
+    "a45d676c-98fc-590f-b6fe-03db0221c35d"
+   ],
+   "localized": {
+    "ru": {
+     "title": "3 дня в Стамбуле",
+     "subtitle": "Галата, старый город и паром в Азию",
+     "body": "В первый день Галата и набережная, во второй — Топкапы, Гранд-базар и паром в Кадыкёй на ужин, на третий — Пера. Гранд-базар закрыт по воскресеньям, Топкапы — по вторникам. Многие музеи закрыты по понедельникам: проверьте часы работы заранее и забронируйте ужины."
+    }
+   },
+   "days": [
+    {
+     "title": "Galata and Karaköy",
+     "placeIDs": [
+      "0aea8233-003b-5c03-8957-bfe47ba525af",
+      "2cc31e34-0903-49a3-ad89-0e3d8042e7cd",
+      "2ec71a4b-169b-51bf-8593-ae76684e23fa",
+      "915aeaae-0e90-5bf3-8758-2eaf494a39ba",
+      "22bf5c83-31e2-596e-a173-125b79b89eb6"
+     ],
+     "localized": {
+      "ru": "Галата и Каракёй"
+     }
+    },
+    {
+     "title": "Old city, then Kadıköy by ferry",
+     "placeIDs": [
+      "084638ab-64ed-44c6-8c9f-c2d8d0ec95f8",
+      "60d2d709-7b4d-5fd8-84d7-c1424cdc2409",
+      "6c04e8a4-5375-5bd0-8b17-2cafa0ae6b00",
+      "0fbd05d7-f820-5f23-a659-109604ac1de8",
+      "4fb14828-0caf-4797-891a-ae2b6348d425",
+      "b0923d74-f9df-5c3e-a884-baf657b23ed7"
+     ],
+     "localized": {
+      "ru": "Старый город и паром в Кадыкёй"
+     }
+    },
+    {
+     "title": "Pera and Çukurcuma",
+     "placeIDs": [
+      "883c6bc3-aa6d-5618-8685-416c7645a89d",
+      "0475a4c4-56aa-54e9-a7a0-f0cda7b4e8f5",
+      "6fa7d1f4-dd42-5d60-8668-f3985f6321eb",
+      "9c9cd314-6f85-4f3c-a005-2a5a5399dd76",
+      "b3b600c2-05e2-5af9-8cf9-0fca212be350",
+      "a45d676c-98fc-590f-b6fe-03db0221c35d"
+     ],
+     "localized": {
+      "ru": "Пера и Чукурджума"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3days-leipzig",
+   "title": "3 days in Leipzig",
+   "subtitle": "Bach, design and old cotton mills",
+   "city": "leipzig",
+   "body": "The centre is compact and walkable, the Grassi museum and Kolonnadenstrasse fill day two, and Plagwitz with the Spinnerei galleries is a tram ride west. Galleries there are liveliest from Wednesday to Saturday. Many museums close on Mondays, so check hours before you go, and book dinners ahead.",
+   "placeIDs": [
+    "8ed4f37c-341c-5dd4-84bd-a12d6796f7a1",
+    "75119cb3-c7e7-4e96-b6d3-62001803a6dc",
+    "e16c7a69-a156-5e7c-82fc-a277d2ebaf47",
+    "51a2ac01-64fc-5cee-84e5-688b6ee5f2b1",
+    "fb93716c-ae11-4234-8e82-bffe36d0cb8a",
+    "07673208-e420-50a5-8f80-58ada91b0832",
+    "01525c7f-8204-5d89-befc-a90892402b10",
+    "7307e796-cb3c-45ed-b70d-e40dc5b02517",
+    "4c878da9-a618-50e4-8a1f-9e1cc0d53705",
+    "097d630a-3d6d-45ef-9f51-a43533e44b5c",
+    "876f6872-a3ae-5988-88f1-f811864f0138",
+    "161ba8aa-9ed8-5677-9e3a-1e5135f975b7",
+    "3da8b627-ffba-5604-aa47-bbd67361053b",
+    "5892de14-379e-5101-9f11-3c32abca9b9b",
+    "c9adf9d9-ea67-414b-bc3e-8c6537fd3b1c",
+    "9d882c38-eae0-538f-8063-9d1dca27705c",
+    "d28e1081-c53b-53e1-81d4-2a2123bff5e6",
+    "cb837f93-51a1-50f9-8599-a4edc85aec4a",
+    "cc1ea986-0f95-5686-bbbf-6306435830e3"
+   ],
+   "localized": {
+    "ru": {
+     "title": "3 дня в Лейпциге",
+     "subtitle": "Бах, дизайн и старые фабрики",
+     "body": "Центр компактный и пешеходный, на второй день — музей Грасси и Колоннаденштрассе, а в Плагвиц с галереями Шпиннерай ехать на трамвае. Галереи там лучше смотреть со среды по субботу. Многие музеи закрыты по понедельникам: проверьте часы работы заранее и забронируйте ужины."
+    }
+   },
+   "days": [
+    {
+     "title": "City centre",
+     "placeIDs": [
+      "8ed4f37c-341c-5dd4-84bd-a12d6796f7a1",
+      "75119cb3-c7e7-4e96-b6d3-62001803a6dc",
+      "e16c7a69-a156-5e7c-82fc-a277d2ebaf47",
+      "51a2ac01-64fc-5cee-84e5-688b6ee5f2b1",
+      "fb93716c-ae11-4234-8e82-bffe36d0cb8a",
+      "07673208-e420-50a5-8f80-58ada91b0832",
+      "01525c7f-8204-5d89-befc-a90892402b10"
+     ],
+     "localized": {
+      "ru": "Центр"
+     }
+    },
+    {
+     "title": "Grassi and Kolonnadenstrasse",
+     "placeIDs": [
+      "7307e796-cb3c-45ed-b70d-e40dc5b02517",
+      "4c878da9-a618-50e4-8a1f-9e1cc0d53705",
+      "097d630a-3d6d-45ef-9f51-a43533e44b5c",
+      "876f6872-a3ae-5988-88f1-f811864f0138",
+      "161ba8aa-9ed8-5677-9e3a-1e5135f975b7",
+      "3da8b627-ffba-5604-aa47-bbd67361053b",
+      "5892de14-379e-5101-9f11-3c32abca9b9b"
+     ],
+     "localized": {
+      "ru": "Музей Грасси и Колоннаденштрассе"
+     }
+    },
+    {
+     "title": "Plagwitz",
+     "placeIDs": [
+      "c9adf9d9-ea67-414b-bc3e-8c6537fd3b1c",
+      "9d882c38-eae0-538f-8063-9d1dca27705c",
+      "d28e1081-c53b-53e1-81d4-2a2123bff5e6",
+      "cb837f93-51a1-50f9-8599-a4edc85aec4a",
+      "cc1ea986-0f95-5686-bbbf-6306435830e3"
+     ],
+     "localized": {
+      "ru": "Плагвиц"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3days-limassol",
+   "title": "3 days in Limassol",
+   "subtitle": "The old port, small makers and long meze",
+   "city": "limassol",
+   "body": "The old town is small, so days one and two are on foot. The motor museum on day three is a short drive west. The Municipal Art Gallery opens on weekdays until early afternoon. Many museums close on Mondays, so check hours before you go, and book dinners ahead.",
+   "placeIDs": [
+    "a453efb8-fb58-5a9e-9d59-a6809ee17ab5",
+    "07f3df78-73aa-4398-9275-a85e83f8fd76",
+    "fd542f11-6048-5687-8ddf-6b201f544153",
+    "aa904b44-91f8-52be-9899-21612d15e999",
+    "5a2beb6f-c803-5b96-ac01-1ce0a509608f",
+    "d9760bd4-a367-4115-b12f-9a0e705af000",
+    "72d52d5f-c843-5b01-9e46-54c79f5e25a8",
+    "9b7ecada-a762-44a4-9c63-0eef4ba87459",
+    "0a2cff18-3f62-5f29-a352-f6929291ad9f",
+    "b7587139-2a57-5668-9918-8a4dedf953d4",
+    "be92f62e-c992-43ea-be95-21306bbec2ac",
+    "d3c23803-2db2-5641-a78e-8b09add4da47",
+    "84761676-1ab3-44eb-b9bc-2e55df168c3c",
+    "8440986d-a810-5b40-85d5-bd1d0cebf23e",
+    "7fe481d8-0073-5aa4-9d11-7ebbfeb7791a",
+    "84ebad9d-acc1-5ce5-a0ff-2e4caee40a51"
+   ],
+   "localized": {
+    "ru": {
+     "title": "3 дня в Лимасоле",
+     "subtitle": "Старый порт, мастерские и долгое мезе",
+     "body": "Старый город маленький, первые два дня — пешком. До музея автомобилей на третий день нужно доехать на машине. Муниципальная галерея работает по будням до середины дня. Многие музеи закрыты по понедельникам: проверьте часы работы заранее и забронируйте ужины."
+    }
+   },
+   "days": [
+    {
+     "title": "Old port",
+     "placeIDs": [
+      "a453efb8-fb58-5a9e-9d59-a6809ee17ab5",
+      "07f3df78-73aa-4398-9275-a85e83f8fd76",
+      "fd542f11-6048-5687-8ddf-6b201f544153",
+      "aa904b44-91f8-52be-9899-21612d15e999",
+      "5a2beb6f-c803-5b96-ac01-1ce0a509608f",
+      "d9760bd4-a367-4115-b12f-9a0e705af000",
+      "72d52d5f-c843-5b01-9e46-54c79f5e25a8"
+     ],
+     "localized": {
+      "ru": "Старый порт"
+     }
+    },
+    {
+     "title": "Old town and the seafront",
+     "placeIDs": [
+      "9b7ecada-a762-44a4-9c63-0eef4ba87459",
+      "0a2cff18-3f62-5f29-a352-f6929291ad9f",
+      "b7587139-2a57-5668-9918-8a4dedf953d4",
+      "be92f62e-c992-43ea-be95-21306bbec2ac",
+      "d3c23803-2db2-5641-a78e-8b09add4da47"
+     ],
+     "localized": {
+      "ru": "Старый город и набережная"
+     }
+    },
+    {
+     "title": "Motor museum and the carob mill",
+     "placeIDs": [
+      "84761676-1ab3-44eb-b9bc-2e55df168c3c",
+      "8440986d-a810-5b40-85d5-bd1d0cebf23e",
+      "7fe481d8-0073-5aa4-9d11-7ebbfeb7791a",
+      "84ebad9d-acc1-5ce5-a0ff-2e4caee40a51"
+     ],
+     "localized": {
+      "ru": "Музей автомобилей и старая мельница"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3days-london",
+   "title": "3 days in London",
+   "subtitle": "Soho, the East End and the South Bank",
+   "city": "london",
+   "body": "One neighbourhood cluster per day, with the Tube for the jump from Marylebone to the river. The British Museum and Tate Modern are free, but booking a time slot saves queueing. Many museums close on Mondays, so check hours before you go, and book dinners ahead.",
+   "placeIDs": [
+    "86264409-81c8-5b3d-8a10-2ca7a6a1c07f",
+    "4ed402a0-6dbf-4dd5-a91a-837380b6b620",
+    "a32dbf29-751a-5337-83eb-0d0bff18b588",
+    "59f224b4-eefa-5082-8262-97ad7617c140",
+    "01c38f7d-1b08-4473-8a51-b33a619c61f7",
+    "52456e5f-8e2b-5053-86c6-08b7def5ab19",
+    "7c2291be-94e7-5494-a8d6-c735bdef2a13",
+    "dd48656b-0650-5c41-bd7d-de26d0420ff2",
+    "f7dbec5d-ceab-44c8-83b4-635591524cb7",
+    "70bf3959-124e-5f23-876d-b1c33748d9b5",
+    "89db780b-057f-495a-8d8c-bb8b5b9d718a",
+    "6dbcd4ed-e63b-5d45-8b16-b428c306f15a",
+    "6070b5f3-562f-577c-80c2-37bb3e518f31",
+    "fe2b323b-445a-4998-ae8a-06251ecd4e4c",
+    "028a9c39-dcef-58db-882c-89b09b5cca45",
+    "1397d18b-4df3-5690-bd0f-f1c0b08d571a",
+    "8a6ed7f3-e2cc-4aaf-bdd5-cdbb641689b7",
+    "c403303c-ea7d-5383-82f5-c199ea8358a5",
+    "6f89535f-2fb9-5330-b9f8-fb31ea45fa45"
+   ],
+   "localized": {
+    "ru": {
+     "title": "3 дня в Лондоне",
+     "subtitle": "Сохо, Ист-Энд и Саут-Банк",
+     "body": "На каждый день свой район, а от Марилебона до реки — на метро. Вход в Британский музей и Тейт Модерн бесплатный, но с бронью времени меньше очередей. Многие музеи закрыты по понедельникам: проверьте часы работы заранее и забронируйте ужины."
+    }
+   },
+   "days": [
+    {
+     "title": "Soho and Bloomsbury",
+     "placeIDs": [
+      "86264409-81c8-5b3d-8a10-2ca7a6a1c07f",
+      "4ed402a0-6dbf-4dd5-a91a-837380b6b620",
+      "a32dbf29-751a-5337-83eb-0d0bff18b588",
+      "59f224b4-eefa-5082-8262-97ad7617c140",
+      "01c38f7d-1b08-4473-8a51-b33a619c61f7",
+      "52456e5f-8e2b-5053-86c6-08b7def5ab19",
+      "7c2291be-94e7-5494-a8d6-c735bdef2a13",
+      "dd48656b-0650-5c41-bd7d-de26d0420ff2"
+     ],
+     "localized": {
+      "ru": "Сохо и Блумсбери"
+     }
+    },
+    {
+     "title": "Whitechapel and Shoreditch",
+     "placeIDs": [
+      "f7dbec5d-ceab-44c8-83b4-635591524cb7",
+      "70bf3959-124e-5f23-876d-b1c33748d9b5",
+      "89db780b-057f-495a-8d8c-bb8b5b9d718a",
+      "6dbcd4ed-e63b-5d45-8b16-b428c306f15a",
+      "6070b5f3-562f-577c-80c2-37bb3e518f31"
+     ],
+     "localized": {
+      "ru": "Уайтчепел и Шордич"
+     }
+    },
+    {
+     "title": "Marylebone, South Bank and Clerkenwell",
+     "placeIDs": [
+      "fe2b323b-445a-4998-ae8a-06251ecd4e4c",
+      "028a9c39-dcef-58db-882c-89b09b5cca45",
+      "1397d18b-4df3-5690-bd0f-f1c0b08d571a",
+      "8a6ed7f3-e2cc-4aaf-bdd5-cdbb641689b7",
+      "c403303c-ea7d-5383-82f5-c199ea8358a5",
+      "6f89535f-2fb9-5330-b9f8-fb31ea45fa45"
+     ],
+     "localized": {
+      "ru": "Марилебон, Саут-Банк и Кларкенуэлл"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3days-madrid",
+   "title": "3 days in Madrid",
+   "subtitle": "Old taverns and the Paseo del Arte",
+   "city": "madrid",
+   "body": "Espadrilles and crafts in La Latina, the Prado and Reina Sofía on day two, quieter house museums on day three. Dinner starts late: most kitchens open after 20:00. The Reina Sofía is closed on Tuesdays. Many museums close on Mondays, so check hours before you go, and book dinners ahead.",
+   "placeIDs": [
+    "2fad0cc7-750c-42e8-9698-6eea285b393f",
+    "04736a09-eb8d-495b-be42-5365fc800f26",
+    "e6b0b68f-cd60-5d42-8f6b-21ab348f88d0",
+    "8d2e590c-e358-5d4c-bde2-958c41a90745",
+    "9799358c-3c26-5edf-827b-ec8cbc735aa0",
+    "041b304e-ad72-4117-8573-14c74fc9e26c",
+    "d3a1ed0c-262d-5f06-8ef3-080835dddcbd",
+    "bc50b42d-6fcb-47f9-9ce0-eeb63dad16dd",
+    "ca7ac676-6f04-55e1-8743-b9f2856e36eb",
+    "7b3aefd5-cb31-5566-aaf5-0dccf87b1537",
+    "72190fda-9211-4024-8931-6002b28921ed",
+    "5b5ae964-1274-589f-8173-ca9417a4f6a8",
+    "3aa9977b-5296-5b26-b79c-1ccb9d1a57c6",
+    "0ed9eb3c-9066-4bbb-a2b7-2690339ee29c",
+    "da11d052-1417-507d-89de-b64f500beb43",
+    "eec8f697-a173-418f-aed3-6acf031fe0df",
+    "3f2be1e6-4b6e-5db1-830a-371ab72b4b27",
+    "7e63b55d-48ff-5576-9d69-b190c4188c9b"
+   ],
+   "localized": {
+    "ru": {
+     "title": "3 дня в Мадриде",
+     "subtitle": "Старые таверны и бульвар искусств",
+     "body": "Эспадрильи и ремёсла в Ла-Латине, Прадо и музей королевы Софии во второй день, тихие дома-музеи — на третий. Ужинают поздно: кухни обычно открываются после 20:00. Музей королевы Софии закрыт по вторникам. Многие музеи закрыты по понедельникам: проверьте часы работы заранее и забронируйте ужины."
+    }
+   },
+   "days": [
+    {
+     "title": "La Latina and Malasaña",
+     "placeIDs": [
+      "2fad0cc7-750c-42e8-9698-6eea285b393f",
+      "04736a09-eb8d-495b-be42-5365fc800f26",
+      "e6b0b68f-cd60-5d42-8f6b-21ab348f88d0",
+      "8d2e590c-e358-5d4c-bde2-958c41a90745",
+      "9799358c-3c26-5edf-827b-ec8cbc735aa0",
+      "041b304e-ad72-4117-8573-14c74fc9e26c",
+      "d3a1ed0c-262d-5f06-8ef3-080835dddcbd"
+     ],
+     "localized": {
+      "ru": "Ла-Латина и Маласанья"
+     }
+    },
+    {
+     "title": "Paseo del Arte",
+     "placeIDs": [
+      "bc50b42d-6fcb-47f9-9ce0-eeb63dad16dd",
+      "ca7ac676-6f04-55e1-8743-b9f2856e36eb",
+      "7b3aefd5-cb31-5566-aaf5-0dccf87b1537",
+      "72190fda-9211-4024-8931-6002b28921ed",
+      "5b5ae964-1274-589f-8173-ca9417a4f6a8",
+      "3aa9977b-5296-5b26-b79c-1ccb9d1a57c6"
+     ],
+     "localized": {
+      "ru": "Бульвар искусств"
+     }
+    },
+    {
+     "title": "Justicia and Chamberí",
+     "placeIDs": [
+      "0ed9eb3c-9066-4bbb-a2b7-2690339ee29c",
+      "da11d052-1417-507d-89de-b64f500beb43",
+      "eec8f697-a173-418f-aed3-6acf031fe0df",
+      "3f2be1e6-4b6e-5db1-830a-371ab72b4b27",
+      "7e63b55d-48ff-5576-9d69-b190c4188c9b"
+     ],
+     "localized": {
+      "ru": "Хустисия и Чамбери"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3days-milan",
+   "title": "3 days in Milan",
+   "subtitle": "Brera, design and trattorias",
+   "city": "milan",
+   "body": "Brera and the new towers first, then design addresses from Magenta to Porta Venezia, then the Duomo and Fondazione Prada. Book Trippa and Ratanà well ahead. Fondazione Prada is closed on Tuesdays. Many museums close on Mondays, so check hours before you go, and book dinners ahead.",
+   "placeIDs": [
+    "69b49299-52bb-4787-8cb3-34609c4fea50",
+    "edd9864d-ad6f-5d6e-84c3-ad68fd2e0f66",
+    "ace5d292-6d29-5e65-8e88-e098071b3e7f",
+    "dba703bf-65e8-54ca-8982-db4f425643bb",
+    "bddfcfd3-540c-4a66-8dcb-8adc7baacb11",
+    "11cbc233-f285-5d99-b9df-c321c5edee4c",
+    "a7e8bb0b-8202-532a-903d-390e358ee000",
+    "791fa42a-6d51-43d9-9a66-2a0707bc0625",
+    "78d54104-9f43-5569-b142-50a1a5dfb85e",
+    "972b2242-6685-5f17-8253-6ae85c91ecad",
+    "ee514f65-0767-4a0a-88fb-6344f79dfae6",
+    "c7bc0cc3-f203-5b51-841b-6d79420683f3",
+    "e9fab181-6848-5605-8054-c50123d09419",
+    "a42fc599-0a42-43d5-882c-bb77abbc78b0",
+    "68e5ba2e-aa9d-5ab9-8675-76b7384724b8",
+    "5e8ffc8f-756e-47a1-b438-0e46d70bcaa1",
+    "2e34969b-ad16-5ecf-8b98-5e9089f5345e",
+    "22741d9f-7da6-5e07-b40a-ceae96cce1a3"
+   ],
+   "localized": {
+    "ru": {
+     "title": "3 дня в Милане",
+     "subtitle": "Брера, дизайн и траттории",
+     "body": "Сначала Брера и новые башни, потом дизайн от Мадженты до Порта-Венеции, на третий день — Дуомо и Фонд Прада. Столик в Trippa и Ratanà бронируйте сильно заранее. Фонд Прада закрыт по вторникам. Многие музеи закрыты по понедельникам: проверьте часы работы заранее и забронируйте ужины."
+    }
+   },
+   "days": [
+    {
+     "title": "Brera and Porta Nuova",
+     "placeIDs": [
+      "69b49299-52bb-4787-8cb3-34609c4fea50",
+      "edd9864d-ad6f-5d6e-84c3-ad68fd2e0f66",
+      "ace5d292-6d29-5e65-8e88-e098071b3e7f",
+      "dba703bf-65e8-54ca-8982-db4f425643bb",
+      "bddfcfd3-540c-4a66-8dcb-8adc7baacb11",
+      "11cbc233-f285-5d99-b9df-c321c5edee4c",
+      "a7e8bb0b-8202-532a-903d-390e358ee000"
+     ],
+     "localized": {
+      "ru": "Брера и Порта-Нуова"
+     }
+    },
+    {
+     "title": "Magenta to Porta Venezia",
+     "placeIDs": [
+      "791fa42a-6d51-43d9-9a66-2a0707bc0625",
+      "78d54104-9f43-5569-b142-50a1a5dfb85e",
+      "972b2242-6685-5f17-8253-6ae85c91ecad",
+      "ee514f65-0767-4a0a-88fb-6344f79dfae6",
+      "c7bc0cc3-f203-5b51-841b-6d79420683f3",
+      "e9fab181-6848-5605-8054-c50123d09419"
+     ],
+     "localized": {
+      "ru": "От Мадженты до Порта-Венеции"
+     }
+    },
+    {
+     "title": "Duomo and Porta Romana",
+     "placeIDs": [
+      "a42fc599-0a42-43d5-882c-bb77abbc78b0",
+      "68e5ba2e-aa9d-5ab9-8675-76b7384724b8",
+      "5e8ffc8f-756e-47a1-b438-0e46d70bcaa1",
+      "2e34969b-ad16-5ecf-8b98-5e9089f5345e",
+      "22741d9f-7da6-5e07-b40a-ceae96cce1a3"
+     ],
+     "localized": {
+      "ru": "Дуомо и Порта-Романа"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3days-munich",
+   "title": "3 days in Munich",
+   "subtitle": "Markets, great painting and Bavarian inns",
+   "city": "munich",
+   "body": "The old town and the Isar on day one, the Kunstareal museums on day two, Villa Stuck and Haus der Kunst by the English Garden on day three. Shops and the Viktualienmarkt are closed on Sundays. Many museums close on Mondays, so check hours before you go, and book dinners ahead.",
+   "placeIDs": [
+    "82d9e641-10d3-52da-82b5-0512a66ff0d3",
+    "7b46d8ac-86c9-4b8d-bf49-e7502ed19902",
+    "468dce24-f6b7-52fc-8491-fa8bb2360bc2",
+    "0dd5d5c2-e70d-5a6f-aa52-d0714abb7ef6",
+    "6d3d16af-68f8-5c48-abd2-b3fe24324103",
+    "18a27fe5-ed34-4b58-b946-8559d3d49d76",
+    "e47d58e6-51bc-53db-8a5d-d0f11e4e6374",
+    "4a61632f-c782-5ea8-bdcf-cefe7712111b",
+    "adb536d4-02cd-4040-ae7f-56a20b09136a",
+    "4fd0532e-e13f-5d58-8b11-fd06b7e86b99",
+    "7c0fb0aa-5103-57dd-85ec-02cac33163e9",
+    "e43fe78f-28cc-5889-8652-d3aedd8fd808",
+    "0bec326e-c77c-40fa-b01e-77df312bfb5e",
+    "44d5c960-4750-578b-88b3-ce2d0456c4e7",
+    "62b45b9d-c836-5a55-8885-c95d730b2a4c",
+    "57ca86cc-bff9-4222-89c9-24739fd92fef",
+    "80faf46a-aa97-516e-8d3a-d5a3a6cf5b0f",
+    "8f7dda3c-d934-5de8-8e62-bb1c1e801e7f",
+    "b7b9791f-b2d4-5022-b021-200d1c515678"
+   ],
+   "localized": {
+    "ru": {
+     "title": "3 дня в Мюнхене",
+     "subtitle": "Рынок, большая живопись и баварские трактиры",
+     "body": "Старый город и Изар в первый день, музеи Кунстареала во второй, вилла Штука и Дом искусства у Английского сада — на третий. По воскресеньям магазины и Виктуалиенмаркт закрыты. Многие музеи закрыты по понедельникам: проверьте часы работы заранее и забронируйте ужины."
+    }
+   },
+   "days": [
+    {
+     "title": "Old town and the Isar",
+     "placeIDs": [
+      "82d9e641-10d3-52da-82b5-0512a66ff0d3",
+      "7b46d8ac-86c9-4b8d-bf49-e7502ed19902",
+      "468dce24-f6b7-52fc-8491-fa8bb2360bc2",
+      "0dd5d5c2-e70d-5a6f-aa52-d0714abb7ef6",
+      "6d3d16af-68f8-5c48-abd2-b3fe24324103",
+      "18a27fe5-ed34-4b58-b946-8559d3d49d76",
+      "e47d58e6-51bc-53db-8a5d-d0f11e4e6374",
+      "4a61632f-c782-5ea8-bdcf-cefe7712111b"
+     ],
+     "localized": {
+      "ru": "Старый город и Изар"
+     }
+    },
+    {
+     "title": "Kunstareal and Maxvorstadt",
+     "placeIDs": [
+      "adb536d4-02cd-4040-ae7f-56a20b09136a",
+      "4fd0532e-e13f-5d58-8b11-fd06b7e86b99",
+      "7c0fb0aa-5103-57dd-85ec-02cac33163e9",
+      "e43fe78f-28cc-5889-8652-d3aedd8fd808",
+      "0bec326e-c77c-40fa-b01e-77df312bfb5e",
+      "44d5c960-4750-578b-88b3-ce2d0456c4e7"
+     ],
+     "localized": {
+      "ru": "Кунстареал и Максфорштадт"
+     }
+    },
+    {
+     "title": "Bogenhausen and the English Garden",
+     "placeIDs": [
+      "62b45b9d-c836-5a55-8885-c95d730b2a4c",
+      "57ca86cc-bff9-4222-89c9-24739fd92fef",
+      "80faf46a-aa97-516e-8d3a-d5a3a6cf5b0f",
+      "8f7dda3c-d934-5de8-8e62-bb1c1e801e7f",
+      "b7b9791f-b2d4-5022-b021-200d1c515678"
+     ],
+     "localized": {
+      "ru": "Богенхаузен и Английский сад"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3days-nicosia",
+   "title": "3 days in Nicosia",
+   "subtitle": "Inside the walls and beyond",
+   "city": "nicosia",
+   "body": "Two days inside the Venetian walls with crafts, vintage and the island's archaeology, then one in the new town around the Leventis Gallery. In summer do the walking early and keep museums for midday. Many museums close on Mondays, so check hours before you go, and book dinners ahead.",
+   "placeIDs": [
+    "a0b9eec8-561d-5e36-89df-5341d54e9d2b",
+    "5dea161f-663c-428b-8210-9c7c4dc7c430",
+    "a5ed74ee-bde2-5adf-831b-96dccdb01d2d",
+    "5f8ee998-7c50-5b48-816e-3fac4af7892d",
+    "05d1f129-5ed1-55d1-bd58-24323f825eae",
+    "eb8923a5-b62f-467b-b340-54eb62be6c04",
+    "00bd198b-9b66-510b-8037-778937def5af",
+    "50e2c8bf-b8a9-4fa5-a809-c950d1b2c0db",
+    "7506fbdc-ae0b-54a0-88c3-42a6877e80d1",
+    "86b26057-e1bf-574f-8f38-7873cb96e473",
+    "8deff481-6756-41f5-814c-bd88337e4fcf",
+    "0e351121-3a13-5d70-8aa5-75a47357ccce",
+    "57ef78ce-76a9-5361-87b4-b74dca2d310b",
+    "a1b4a335-b25c-4c23-a879-93ab0bd7c4be",
+    "42c1263a-68e9-593d-833a-3393c50b7903",
+    "4928fe1e-6770-5dc7-bbc7-7a99a1cddfeb",
+    "7151ab75-1370-4ced-b057-83777562cf6e",
+    "e876c44b-9de0-5b4f-9d04-52397c8c6be3"
+   ],
+   "localized": {
+    "ru": {
+     "title": "3 дня в Никосии",
+     "subtitle": "Старый город и новые кварталы",
+     "body": "Два дня внутри венецианских стен: ремёсла, винтаж и археология острова, затем день в новом городе вокруг галереи Левентиса. Летом гуляйте утром, а музеи оставьте на середину дня. Многие музеи закрыты по понедельникам: проверьте часы работы заранее и забронируйте ужины."
+    }
+   },
+   "days": [
+    {
+     "title": "Inside the walls",
+     "placeIDs": [
+      "a0b9eec8-561d-5e36-89df-5341d54e9d2b",
+      "5dea161f-663c-428b-8210-9c7c4dc7c430",
+      "a5ed74ee-bde2-5adf-831b-96dccdb01d2d",
+      "5f8ee998-7c50-5b48-816e-3fac4af7892d",
+      "05d1f129-5ed1-55d1-bd58-24323f825eae",
+      "eb8923a5-b62f-467b-b340-54eb62be6c04",
+      "00bd198b-9b66-510b-8037-778937def5af"
+     ],
+     "localized": {
+      "ru": "Внутри городских стен"
+     }
+    },
+    {
+     "title": "Cyprus Museum and Chrysaliniotissa",
+     "placeIDs": [
+      "50e2c8bf-b8a9-4fa5-a809-c950d1b2c0db",
+      "7506fbdc-ae0b-54a0-88c3-42a6877e80d1",
+      "86b26057-e1bf-574f-8f38-7873cb96e473",
+      "8deff481-6756-41f5-814c-bd88337e4fcf",
+      "0e351121-3a13-5d70-8aa5-75a47357ccce",
+      "57ef78ce-76a9-5361-87b4-b74dca2d310b"
+     ],
+     "localized": {
+      "ru": "Кипрский музей и Хрисалиниотисса"
+     }
+    },
+    {
+     "title": "New town",
+     "placeIDs": [
+      "a1b4a335-b25c-4c23-a879-93ab0bd7c4be",
+      "42c1263a-68e9-593d-833a-3393c50b7903",
+      "4928fe1e-6770-5dc7-bbc7-7a99a1cddfeb",
+      "7151ab75-1370-4ced-b057-83777562cf6e",
+      "e876c44b-9de0-5b4f-9d04-52397c8c6be3"
+     ],
+     "localized": {
+      "ru": "Новый город"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3days-paris",
+   "title": "3 days in Paris",
+   "subtitle": "Three walks between coffee and art",
+   "city": "paris",
+   "body": "The Marais, then the Tuileries and Palais-Royal, then the Left Bank. On day three take metro line 12 from Falguière to Pigalle for dinner. The Orangerie and the Picasso Museum are best booked online. Many museums close on Mondays, so check hours before you go, and book dinners ahead.",
+   "placeIDs": [
+    "32d3b98e-f8ba-40e8-96ed-c7902ecc3048",
+    "54fd30e8-a392-471e-aebb-3c59f20e7f9c",
+    "c37edb44-63f1-571c-8d0d-2553d51773c8",
+    "3590d4b4-524f-5bc1-bd1d-1bf686b1fc92",
+    "00b57c3c-46a6-4d17-9e25-65913bbf5d96",
+    "712a5f01-f3d7-51cf-a850-9aafba77dcf0",
+    "910391e2-af0c-5fc5-866f-b380b963e624",
+    "5c31a7ab-4411-52a8-936e-bf6e7868734c",
+    "85602b0b-f9e0-45b1-a71f-1220cfb612bc",
+    "f6be3106-7034-5a6d-8afc-6a46eeefc058",
+    "a1c59788-b9d1-5784-8ae9-99765806f334",
+    "d5dca268-1351-4032-ba2d-b37e77573c61",
+    "d37ef48e-781f-580c-84ab-f27fad119de6",
+    "e3d9a0ae-179e-5e15-a7f6-17101c44cf41",
+    "42cd6ad3-3d8d-4fe5-a54c-1b6390c0c7e4",
+    "26588d83-6993-5817-8352-6d9303d6fd9f",
+    "758ce5dd-5284-5ea0-8c90-b980bb077302",
+    "941ddc06-ba90-4b2e-85e3-c16758e4754b",
+    "2f83b6b1-2707-55da-ba68-8b22feb1bd96",
+    "fce9f3a8-6636-5f44-8e10-8dd041c42a05",
+    "a37da2a3-3f13-5e42-bb9a-4e7f7d82ef57"
+   ],
+   "localized": {
+    "ru": {
+     "title": "3 дня в Париже",
+     "subtitle": "Три прогулки между кофе и искусством",
+     "body": "Марэ, потом Тюильри и Пале-Рояль, потом Левый берег. На третий день на ужин доезжайте по линии метро 12 от Falguière до Pigalle. Билеты в Оранжери и музей Пикассо лучше купить онлайн. Многие музеи закрыты по понедельникам: проверьте часы работы заранее и забронируйте ужины."
+    }
+   },
+   "days": [
+    {
+     "title": "Le Marais",
+     "placeIDs": [
+      "32d3b98e-f8ba-40e8-96ed-c7902ecc3048",
+      "54fd30e8-a392-471e-aebb-3c59f20e7f9c",
+      "c37edb44-63f1-571c-8d0d-2553d51773c8",
+      "3590d4b4-524f-5bc1-bd1d-1bf686b1fc92",
+      "00b57c3c-46a6-4d17-9e25-65913bbf5d96",
+      "712a5f01-f3d7-51cf-a850-9aafba77dcf0",
+      "910391e2-af0c-5fc5-866f-b380b963e624",
+      "5c31a7ab-4411-52a8-936e-bf6e7868734c"
+     ],
+     "localized": {
+      "ru": "Марэ"
+     }
+    },
+    {
+     "title": "Tuileries and Palais-Royal",
+     "placeIDs": [
+      "85602b0b-f9e0-45b1-a71f-1220cfb612bc",
+      "f6be3106-7034-5a6d-8afc-6a46eeefc058",
+      "a1c59788-b9d1-5784-8ae9-99765806f334",
+      "d5dca268-1351-4032-ba2d-b37e77573c61",
+      "d37ef48e-781f-580c-84ab-f27fad119de6",
+      "e3d9a0ae-179e-5e15-a7f6-17101c44cf41"
+     ],
+     "localized": {
+      "ru": "Тюильри и Пале-Рояль"
+     }
+    },
+    {
+     "title": "Left Bank, then Pigalle",
+     "placeIDs": [
+      "42cd6ad3-3d8d-4fe5-a54c-1b6390c0c7e4",
+      "26588d83-6993-5817-8352-6d9303d6fd9f",
+      "758ce5dd-5284-5ea0-8c90-b980bb077302",
+      "941ddc06-ba90-4b2e-85e3-c16758e4754b",
+      "2f83b6b1-2707-55da-ba68-8b22feb1bd96",
+      "fce9f3a8-6636-5f44-8e10-8dd041c42a05",
+      "a37da2a3-3f13-5e42-bb9a-4e7f7d82ef57"
+     ],
+     "localized": {
+      "ru": "Левый берег и Пигаль"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3days-prague",
+   "title": "3 days in Prague",
+   "subtitle": "Cubism, the river and Holešovice",
+   "city": "prague",
+   "body": "Cubist design in the Old Town, small museums along the river, then the modern art district of Holešovice with dinner in Karlín. Use the tram between DOX and Karlín. Many museums close on Mondays, so check hours before you go, and book dinners ahead.",
+   "placeIDs": [
+    "ad3a4318-3ea8-5894-8c29-456713d0f6a0",
+    "94c5c396-5598-41f7-b776-1c2d49a83bc2",
+    "75237926-b8de-5488-8054-da62d91ffc61",
+    "f1cff245-65f9-5765-8687-0e855338d07a",
+    "18f8e6ec-3c90-5712-8415-9ef94a2d18e9",
+    "2d704f06-cd4c-4c7b-9186-78d884e28906",
+    "31214c94-e454-54b7-af6c-6e9b1caf8e3d",
+    "e4ceb6f1-3f69-4269-a138-d76f1a557653",
+    "b3431da5-253a-5364-8d7b-69b508d5e466",
+    "4991d66b-368a-53c9-8c98-fdc6bf8aa8ce",
+    "d60a18fa-8f88-55f6-8e8c-d9fb47d367bd",
+    "eb9ec777-dbf3-4a17-b792-ce56d513e977",
+    "3a18a5b2-4fa0-5240-b24a-8282a335ca01",
+    "a253b5e9-b3ec-5166-9d97-12592bbfbd1b",
+    "103a3c0d-93e7-4b98-a2cd-4b3606526b62",
+    "5bfd8187-6ba6-5f29-8771-10a21b7bcfac",
+    "5893f67a-0d32-5624-a6b0-49e4a49cdc97",
+    "4ea6b0c8-490a-4e22-82cb-299896aa4fd6",
+    "16f68b9c-ab7c-591c-8d9c-d4e6f749afbc",
+    "682d758f-e8ca-4286-a306-3a3c35789592"
+   ],
+   "localized": {
+    "ru": {
+     "title": "3 дня в Праге",
+     "subtitle": "Кубизм, река и Голешовице",
+     "body": "Кубистский дизайн в Старом городе, небольшие музеи у реки, а потом Голешовице с современным искусством и ужин в Карлине. От DOX до Карлина удобнее на трамвае. Многие музеи закрыты по понедельникам: проверьте часы работы заранее и забронируйте ужины."
+    }
+   },
+   "days": [
+    {
+     "title": "Old Town",
+     "placeIDs": [
+      "ad3a4318-3ea8-5894-8c29-456713d0f6a0",
+      "94c5c396-5598-41f7-b776-1c2d49a83bc2",
+      "75237926-b8de-5488-8054-da62d91ffc61",
+      "f1cff245-65f9-5765-8687-0e855338d07a",
+      "18f8e6ec-3c90-5712-8415-9ef94a2d18e9",
+      "2d704f06-cd4c-4c7b-9186-78d884e28906",
+      "31214c94-e454-54b7-af6c-6e9b1caf8e3d"
+     ],
+     "localized": {
+      "ru": "Старе-Место"
+     }
+    },
+    {
+     "title": "Malá Strana",
+     "placeIDs": [
+      "e4ceb6f1-3f69-4269-a138-d76f1a557653",
+      "b3431da5-253a-5364-8d7b-69b508d5e466",
+      "4991d66b-368a-53c9-8c98-fdc6bf8aa8ce",
+      "d60a18fa-8f88-55f6-8e8c-d9fb47d367bd",
+      "eb9ec777-dbf3-4a17-b792-ce56d513e977",
+      "3a18a5b2-4fa0-5240-b24a-8282a335ca01",
+      "a253b5e9-b3ec-5166-9d97-12592bbfbd1b"
+     ],
+     "localized": {
+      "ru": "Мала-Страна"
+     }
+    },
+    {
+     "title": "Holešovice and Karlín",
+     "placeIDs": [
+      "103a3c0d-93e7-4b98-a2cd-4b3606526b62",
+      "5bfd8187-6ba6-5f29-8771-10a21b7bcfac",
+      "5893f67a-0d32-5624-a6b0-49e4a49cdc97",
+      "4ea6b0c8-490a-4e22-82cb-299896aa4fd6",
+      "16f68b9c-ab7c-591c-8d9c-d4e6f749afbc",
+      "682d758f-e8ca-4286-a306-3a3c35789592"
+     ],
+     "localized": {
+      "ru": "Голешовице и Карлин"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3days-rome",
+   "title": "3 days in Rome",
+   "subtitle": "Palazzi, markets and trattorias",
+   "city": "rome",
+   "body": "The historic centre, then the Capitoline and down to Testaccio and Ostiense, then Villa Borghese and Trastevere. Galleria Borghese admits visitors only with a timed booking. Many museums close on Mondays, so check hours before you go, and book dinners ahead.",
+   "placeIDs": [
+    "4b59eeb9-67b0-5217-8b93-ebfec123288c",
+    "401de4df-1086-4b8b-8903-135c19dbc6c9",
+    "ac845ed3-9065-5e63-915f-400f740319fe",
+    "d7845815-f57c-5800-9d04-a91dd7dff435",
+    "80691859-f09b-5750-8040-4def6058f67d",
+    "67723417-c167-55e1-8439-a520ed9dd07d",
+    "da2e8f2d-ecb0-5aa4-8209-39ef620e1fec",
+    "1a755d0e-f86a-51df-b0fa-ee70f0a403d0",
+    "a8ebcec8-5a58-47ef-8c3d-5fe3670b231e",
+    "0e4cf10f-bb5b-5bf3-8b57-e17c790b3b77",
+    "3967ce5a-28bf-550a-be08-61b3b24edf99",
+    "2ad8b665-7f93-4f59-9b9d-01a4364d5df3",
+    "95742c45-8343-5120-8b21-3403472e7bcc",
+    "a8f02512-9ec5-5153-8132-a9b8b0ff4752",
+    "79d6525d-8bf2-419c-ae05-9ff4a613504a",
+    "db9a6ae0-0f2b-5e17-8d3a-49e338ac6557",
+    "06473e43-6d68-574b-8cbe-852f8719d909"
+   ],
+   "localized": {
+    "ru": {
+     "title": "3 дня в Риме",
+     "subtitle": "Палаццо, гастрономы и траттории",
+     "body": "Исторический центр, затем Капитолий, Тестаччо и Остиенсе, на третий день — вилла Боргезе и Трастевере. В галерею Боргезе пускают только по брони на время. Многие музеи закрыты по понедельникам: проверьте часы работы заранее и забронируйте ужины."
+    }
+   },
+   "days": [
+    {
+     "title": "Centro Storico",
+     "placeIDs": [
+      "4b59eeb9-67b0-5217-8b93-ebfec123288c",
+      "401de4df-1086-4b8b-8903-135c19dbc6c9",
+      "ac845ed3-9065-5e63-915f-400f740319fe",
+      "d7845815-f57c-5800-9d04-a91dd7dff435",
+      "80691859-f09b-5750-8040-4def6058f67d",
+      "67723417-c167-55e1-8439-a520ed9dd07d"
+     ],
+     "localized": {
+      "ru": "Исторический центр"
+     }
+    },
+    {
+     "title": "Capitoline, Testaccio and Ostiense",
+     "placeIDs": [
+      "da2e8f2d-ecb0-5aa4-8209-39ef620e1fec",
+      "1a755d0e-f86a-51df-b0fa-ee70f0a403d0",
+      "a8ebcec8-5a58-47ef-8c3d-5fe3670b231e",
+      "0e4cf10f-bb5b-5bf3-8b57-e17c790b3b77",
+      "3967ce5a-28bf-550a-be08-61b3b24edf99"
+     ],
+     "localized": {
+      "ru": "Капитолий, Тестаччо и Остиенсе"
+     }
+    },
+    {
+     "title": "Villa Borghese and Trastevere",
+     "placeIDs": [
+      "2ad8b665-7f93-4f59-9b9d-01a4364d5df3",
+      "95742c45-8343-5120-8b21-3403472e7bcc",
+      "a8f02512-9ec5-5153-8132-a9b8b0ff4752",
+      "79d6525d-8bf2-419c-ae05-9ff4a613504a",
+      "db9a6ae0-0f2b-5e17-8d3a-49e338ac6557",
+      "06473e43-6d68-574b-8cbe-852f8719d909"
+     ],
+     "localized": {
+      "ru": "Вилла Боргезе и Трастевере"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3days-sofia",
+   "title": "3 days in Sofia",
+   "subtitle": "Galleries, bookshops and slow dinners",
+   "city": "sofia",
+   "body": "The centre is small and best on foot. On day three take the metro or a taxi to the Museum of Socialist Art and come back to Angel Kanchev Street for dinner. Many museums close on Mondays, so check hours before you go, and book dinners ahead.",
+   "placeIDs": [
+    "a119ce13-d5db-5e27-8df9-ed8378971d96",
+    "efcb998d-04ad-41b8-9d3a-b6dba852de01",
+    "d78706e3-6d5a-52ab-82ff-98d1473d85f9",
+    "0636346a-3976-5e1a-a56e-b267f43d0a00",
+    "f2c75fc5-18e9-4786-a688-c748fcc63ffb",
+    "593334a4-8079-5944-88e1-4eeeabec236c",
+    "f9a39084-b879-482e-925c-e76d6d0e3af3",
+    "74659f09-6b02-5db5-840d-60acfb1c368b",
+    "5fbb7222-dfd0-5e81-9cc0-b23a7436383c",
+    "f9df3c57-6f93-5384-85ef-0e5c6f1d4376",
+    "e580a5ad-47f1-4296-8cae-0ae1b8c574ba",
+    "b028e197-1318-57cd-b05b-a92090711fed",
+    "16fe11fb-3d57-42f5-8817-89e0cb12b002",
+    "b9a9f33c-7f5d-5d85-831e-2eb240105417",
+    "04babb53-fec2-5612-82ac-b43202ce81e2",
+    "f0d618db-dab5-4d19-b31e-f15808c7ddb3",
+    "48bffab4-ece6-58d9-a1dc-35582f199ebc",
+    "135cad2e-c61a-555b-912b-9cbf88c106fe"
+   ],
+   "localized": {
+    "ru": {
+     "title": "3 дня в Софии",
+     "subtitle": "Галереи, книжные и неспешные ужины",
+     "body": "Центр небольшой, его лучше обходить пешком. На третий день съездите на метро или такси в Музей социалистического искусства и вернитесь ужинать на улицу Ангела Кынчева. Многие музеи закрыты по понедельникам: проверьте часы работы заранее и забронируйте ужины."
+    }
+   },
+   "days": [
+    {
+     "title": "Around Tsar Shishman Street",
+     "placeIDs": [
+      "a119ce13-d5db-5e27-8df9-ed8378971d96",
+      "efcb998d-04ad-41b8-9d3a-b6dba852de01",
+      "d78706e3-6d5a-52ab-82ff-98d1473d85f9",
+      "0636346a-3976-5e1a-a56e-b267f43d0a00",
+      "f2c75fc5-18e9-4786-a688-c748fcc63ffb",
+      "593334a4-8079-5944-88e1-4eeeabec236c"
+     ],
+     "localized": {
+      "ru": "Улица Царя Шишмана и окрестности"
+     }
+    },
+    {
+     "title": "Central Sofia",
+     "placeIDs": [
+      "f9a39084-b879-482e-925c-e76d6d0e3af3",
+      "74659f09-6b02-5db5-840d-60acfb1c368b",
+      "5fbb7222-dfd0-5e81-9cc0-b23a7436383c",
+      "f9df3c57-6f93-5384-85ef-0e5c6f1d4376",
+      "e580a5ad-47f1-4296-8cae-0ae1b8c574ba",
+      "b028e197-1318-57cd-b05b-a92090711fed"
+     ],
+     "localized": {
+      "ru": "Центр Софии"
+     }
+    },
+    {
+     "title": "Socialist art and Angel Kanchev",
+     "placeIDs": [
+      "16fe11fb-3d57-42f5-8817-89e0cb12b002",
+      "b9a9f33c-7f5d-5d85-831e-2eb240105417",
+      "04babb53-fec2-5612-82ac-b43202ce81e2",
+      "f0d618db-dab5-4d19-b31e-f15808c7ddb3",
+      "48bffab4-ece6-58d9-a1dc-35582f199ebc",
+      "135cad2e-c61a-555b-912b-9cbf88c106fe"
+     ],
+     "localized": {
+      "ru": "Соцарт и улица Ангела Кынчева"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3days-vienna",
+   "title": "3 days in Vienna",
+   "subtitle": "Grand museums, Neubau shops and Beisl dinners",
+   "city": "vienna",
+   "body": "The MuseumsQuartier and Neubau, then the Secession and the Albertina, then Hundertwasser's Kunst Haus and Leopoldstadt. Most shops close on Sundays. Many museums close on Mondays, so check hours before you go, and book dinners ahead.",
+   "placeIDs": [
+    "e114507c-5399-578a-8c60-06bfaa6f4798",
+    "51b2e8fe-dd5b-4a6c-9898-2564c4ca9168",
+    "81f78c8b-719b-5bf8-8e5e-5fb4b9f9b91f",
+    "b333a700-55b8-5a27-88a2-25a264182df7",
+    "40486cfa-c28a-5f76-9a03-a8973f961988",
+    "e431c85c-ea24-4c41-8ab3-7b15b61ab173",
+    "8567f68c-61a5-5090-b2d2-965af264d31f",
+    "ebadfa37-df2b-420d-ba16-684b5f979885",
+    "761a5bdf-ca09-5886-84c9-011540e4e0ff",
+    "d50de37d-ed26-52ce-bad2-33fa1313d765",
+    "cedf3bb3-b987-59ef-843b-19315256ee6d",
+    "31c1041f-7a55-47dc-a4be-6365a27c717e",
+    "cd6be1a8-7c8c-515e-a407-c966ac10e761",
+    "937f4367-02d2-4263-9fbf-e578695dcfc8",
+    "5981a25b-2ca6-5420-84c3-ccde1b257ed4",
+    "efbb4fd2-f257-58c9-8ea0-d1215b66a5d6",
+    "90ec934b-74a9-45da-8f73-974359256c97",
+    "b2d8c7d7-5b25-5110-9de4-4dcac5bb2f66",
+    "1cd1f757-9f25-5aa5-ba9d-1074fa3d3e6c"
+   ],
+   "localized": {
+    "ru": {
+     "title": "3 дня в Вене",
+     "subtitle": "Большие музеи, магазины Нойбау и ужины в бейслях",
+     "body": "Музейный квартал и Нойбау, потом Сецессион и Альбертина, на третий день — Кунстхаус Хундертвассера и Леопольдштадт. По воскресеньям магазины почти везде закрыты. Многие музеи закрыты по понедельникам: проверьте часы работы заранее и забронируйте ужины."
+    }
+   },
+   "days": [
+    {
+     "title": "MuseumsQuartier and Neubau",
+     "placeIDs": [
+      "e114507c-5399-578a-8c60-06bfaa6f4798",
+      "51b2e8fe-dd5b-4a6c-9898-2564c4ca9168",
+      "81f78c8b-719b-5bf8-8e5e-5fb4b9f9b91f",
+      "b333a700-55b8-5a27-88a2-25a264182df7",
+      "40486cfa-c28a-5f76-9a03-a8973f961988",
+      "e431c85c-ea24-4c41-8ab3-7b15b61ab173",
+      "8567f68c-61a5-5090-b2d2-965af264d31f"
+     ],
+     "localized": {
+      "ru": "Музейный квартал и Нойбау"
+     }
+    },
+    {
+     "title": "Naschmarkt and the Innere Stadt",
+     "placeIDs": [
+      "ebadfa37-df2b-420d-ba16-684b5f979885",
+      "761a5bdf-ca09-5886-84c9-011540e4e0ff",
+      "d50de37d-ed26-52ce-bad2-33fa1313d765",
+      "cedf3bb3-b987-59ef-843b-19315256ee6d",
+      "31c1041f-7a55-47dc-a4be-6365a27c717e",
+      "cd6be1a8-7c8c-515e-a407-c966ac10e761"
+     ],
+     "localized": {
+      "ru": "Нашмаркт и Внутренний город"
+     }
+    },
+    {
+     "title": "Landstrasse and Leopoldstadt",
+     "placeIDs": [
+      "937f4367-02d2-4263-9fbf-e578695dcfc8",
+      "5981a25b-2ca6-5420-84c3-ccde1b257ed4",
+      "efbb4fd2-f257-58c9-8ea0-d1215b66a5d6",
+      "90ec934b-74a9-45da-8f73-974359256c97",
+      "b2d8c7d7-5b25-5110-9de4-4dcac5bb2f66",
+      "1cd1f757-9f25-5aa5-ba9d-1074fa3d3e6c"
+     ],
+     "localized": {
+      "ru": "Ландштрассе и Леопольдштадт"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3days-warsaw",
+   "title": "3 days in Warsaw",
+   "subtitle": "New museums, Polish design and dumplings in Praga",
+   "city": "warsaw",
+   "body": "The new Museum of Modern Art and Powiśle, then the National Museum and the southern centre, then POLIN, the Old Town and across the Vistula to Praga. POLIN is closed on Tuesdays. Many museums close on Mondays, so check hours before you go, and book dinners ahead.",
+   "placeIDs": [
+    "3fa0aa60-6cc8-5714-86d7-e9a9d4a1a87e",
+    "20b9b0ba-aaba-436d-bcdc-38594ac195d4",
+    "91db22a1-a063-5a05-8990-f3685578f4ea",
+    "6a649da3-399d-5adf-8dfc-66ae1ff19095",
+    "0c6f38f3-5feb-5129-880a-93b4866ad847",
+    "5c235a60-ac96-4051-a265-cfbe63fe2b07",
+    "ee117b70-722a-5a2b-98c1-5e862ec9ebf1",
+    "08587b94-85e2-4711-a7dd-93ea06eaaa93",
+    "d186a4e4-c01c-5fe2-8983-078f9dae3ee2",
+    "29adc135-ba83-5131-8392-7acc4cfccfa3",
+    "6356ed16-07b9-4951-bb29-785326ad6a2a",
+    "ab2985dc-d85b-569e-a02a-ba3c163cc903",
+    "5300b436-0f19-5b49-ba2c-acff65800e9b",
+    "88a40907-4ef9-4ee0-b7fb-2c4fab5e3f01",
+    "be696d30-0f50-5642-89e3-d60e031e938c",
+    "bfd86b6a-6238-4b71-809c-8ca1cb31565c",
+    "8bb6e907-9f4e-5193-818c-f5d432212299",
+    "113ec58f-cb52-543e-8629-92719bd2c12c"
+   ],
+   "localized": {
+    "ru": {
+     "title": "3 дня в Варшаве",
+     "subtitle": "Новые музеи, польский дизайн и пызы в Праге",
+     "body": "Новый Музей современного искусства и Повисле, потом Национальный музей и южный центр, на третий день — ПОЛИН, Старый город и район Прага за Вислой. ПОЛИН закрыт по вторникам. Многие музеи закрыты по понедельникам: проверьте часы работы заранее и забронируйте ужины."
+    }
+   },
+   "days": [
+    {
+     "title": "Centre and Powiśle",
+     "placeIDs": [
+      "3fa0aa60-6cc8-5714-86d7-e9a9d4a1a87e",
+      "20b9b0ba-aaba-436d-bcdc-38594ac195d4",
+      "91db22a1-a063-5a05-8990-f3685578f4ea",
+      "6a649da3-399d-5adf-8dfc-66ae1ff19095",
+      "0c6f38f3-5feb-5129-880a-93b4866ad847",
+      "5c235a60-ac96-4051-a265-cfbe63fe2b07",
+      "ee117b70-722a-5a2b-98c1-5e862ec9ebf1"
+     ],
+     "localized": {
+      "ru": "Центр и Повисле"
+     }
+    },
+    {
+     "title": "South centre",
+     "placeIDs": [
+      "08587b94-85e2-4711-a7dd-93ea06eaaa93",
+      "d186a4e4-c01c-5fe2-8983-078f9dae3ee2",
+      "29adc135-ba83-5131-8392-7acc4cfccfa3",
+      "6356ed16-07b9-4951-bb29-785326ad6a2a",
+      "ab2985dc-d85b-569e-a02a-ba3c163cc903",
+      "5300b436-0f19-5b49-ba2c-acff65800e9b"
+     ],
+     "localized": {
+      "ru": "Южный центр"
+     }
+    },
+    {
+     "title": "Muranów, Old Town and Praga",
+     "placeIDs": [
+      "88a40907-4ef9-4ee0-b7fb-2c4fab5e3f01",
+      "be696d30-0f50-5642-89e3-d60e031e938c",
+      "bfd86b6a-6238-4b71-809c-8ca1cb31565c",
+      "8bb6e907-9f4e-5193-818c-f5d432212299",
+      "113ec58f-cb52-543e-8629-92719bd2c12c"
+     ],
+     "localized": {
+      "ru": "Муранув, Старый город и Прага"
+     }
+    }
+   ]
+  }
+ ]
+}
