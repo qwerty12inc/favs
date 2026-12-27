@@ -83,7 +83,9 @@ struct ExploreView: View {
     /// Label chips: the most common labels among places of the chosen category.
     private var labels: [String] {
         let pool = cityPlaces.filter { category == nil || $0.category == category }
-        let counts = Dictionary(pool.flatMap(\.labels).map { ($0, 1) }, uniquingKeysWith: +)
+        // Payment labels ("Accept Credit Cards") aren't something people look for on a map.
+        let counts = Dictionary(pool.flatMap(\.labels).filter { !$0.lowercased().contains("card") }.map { ($0, 1) },
+                                uniquingKeysWith: +)
         return counts.sorted { $0.value != $1.value ? $0.value > $1.value : $0.key < $1.key }.prefix(8).map(\.key)
     }
 
@@ -110,7 +112,7 @@ struct ExploreView: View {
         }
             .onGeometryChange(for: CGSize.self) { $0.size } action: { if $0.width > 0 { size = $0 } }
             .sheet(isPresented: $editingWindow) {
-                OpenWindowSheet(window: $openWindow).presentationDetents([.medium])
+                OpenFilterSheet(now: $openNow, window: $openWindow).presentationDetents([.medium])
             }
             .sheet(item: $selectedGroup) { group in
                 NavigationStack {
@@ -280,11 +282,15 @@ struct ExploreView: View {
 
     /// City picker at the top (search lives in Ask), then the filter chips.
     private var topControls: some View {
-        VStack(spacing: Spacing.xs) {
-            cityMenu
-            filters(onGlass: true)
-        }
-        .padding(.top, Spacing.xxs)
+        filters(onGlass: true, cityChip: true)
+            .padding(.top, Spacing.xxs)
+    }
+
+    /// "Open now", "Open 10:00–14:00" or "Open…": one chip for both open filters.
+    private var openTitle: String {
+        if openNow { return String(localized: "Open now") }
+        if let openWindow { return openWindow.title }
+        return String(localized: "Open…")
     }
 
     /// Places on screen, nearest first: to the user when they are on this map, else to its middle.
@@ -356,21 +362,20 @@ struct ExploreView: View {
         .padding(.bottom, Spacing.xs)
     }
 
-    @ViewBuilder private func filters(onGlass: Bool) -> some View {
+    @ViewBuilder private func filters(onGlass: Bool, cityChip: Bool = false) -> some View {
         let categories = categories, labels = labels
-        if !categories.isEmpty || !labels.isEmpty {
-            VStack(spacing: 0) {
-                if !categories.isEmpty {
-                    FilterBar(filters: categories, title: PlaceCategory.title, dot: PlaceCategory.color,
-                              onGlass: onGlass, wraps: isWide, openNow: $openNow, openWindow: openWindow,
-                              onOpenWindow: { editingWindow = true }, been: beenBinding, selected: $category)
-                }
-                if !labels.isEmpty {
-                    FilterBar(filters: labels, onGlass: onGlass, wraps: isWide && categories.isEmpty, openNow: categories.isEmpty ? $openNow : nil,
-                              openWindow: openWindow,
-                              onOpenWindow: categories.isEmpty ? { editingWindow = true } : nil,
-                              been: categories.isEmpty ? beenBinding : nil, selected: $label)
-                }
+        let open = FilterBar.Open(title: openTitle, isOn: openNow || openWindow != nil) { editingWindow = true }
+        let city: AnyView? = cityChip ? AnyView(cityMenu) : nil
+        VStack(spacing: 0) {
+            if !categories.isEmpty || labels.isEmpty {
+                FilterBar(filters: categories, title: PlaceCategory.title, dot: PlaceCategory.color,
+                          onGlass: onGlass, wraps: isWide, leading: city, open: open,
+                          been: beenBinding, selected: $category)
+            }
+            if !labels.isEmpty {
+                FilterBar(filters: labels, onGlass: onGlass, wraps: isWide && categories.isEmpty,
+                          leading: categories.isEmpty ? city : nil, open: categories.isEmpty ? open : nil,
+                          been: categories.isEmpty ? beenBinding : nil, selected: $label)
             }
         }
     }
@@ -526,10 +531,16 @@ struct ExploreView: View {
         }
     }
 
-    private var cityButtons: some View {
-        ForEach(catalog.cities.sorted { $0.name < $1.name }) { c in
-            Button { jump(to: c) } label: {
-                if c.id == titleCity?.id { Label(c.name, systemImage: "checkmark") } else { Text(c.name) }
+    /// The city on the map comes first, under its own heading; the rest follow A–Z.
+    @ViewBuilder private var cityButtons: some View {
+        if let current = titleCity {
+            Section("On the map") {
+                Button { jump(to: current) } label: { Label(current.name, systemImage: "mappin.circle.fill") }
+            }
+        }
+        Section {
+            ForEach(catalog.cities.filter { $0.id != titleCity?.id }.sorted { $0.name < $1.name }) { c in
+                Button(c.name) { jump(to: c) }
             }
         }
     }
@@ -547,7 +558,7 @@ struct ExploreView: View {
             }
             .font(.subheadline.weight(.semibold))
             .padding(.leading, 12).padding(.trailing, 10)
-            .frame(height: 44)
+            .frame(height: 36)
             .fixedSize(horizontal: true, vertical: false)
             .favsGlass(in: Capsule())
         }
@@ -615,11 +626,11 @@ struct FilterBar: View {
     var onGlass = false
     /// Chips wrap onto several lines instead of scrolling sideways (the panel on iPad).
     var wraps = false
-    /// When set, an "Open now" chip comes first.
-    var openNow: Binding<Bool>?
-    /// The "Open from … to …" filter, shown as a chip after "Open now" when `onOpenWindow` is set.
-    var openWindow: OpenWindow?
-    var onOpenWindow: (() -> Void)?
+    /// Shown first (the city picker on the phone map).
+    var leading: AnyView?
+    /// The open-hours chip: opens a sheet with "Now" and a day and time window.
+    struct Open { let title: String; let isOn: Bool; let action: () -> Void }
+    var open: Open?
     /// When set, a "Been" chip (places I've been to) follows.
     var been: Binding<Bool>?
     @Binding var selected: String?
@@ -639,14 +650,9 @@ struct FilterBar: View {
     }
 
     @ViewBuilder private var chips: some View {
-        if let openNow {
-            FavsChip(title: String(localized: "Open now"), dot: .green, isOn: openNow.wrappedValue, onGlass: onGlass) {
-                openNow.wrappedValue.toggle()
-            }
-        }
-        if let onOpenWindow {
-            FavsChip(title: openWindow?.title ?? String(localized: "Open from…"), dot: .green,
-                     isOn: openWindow != nil, onGlass: onGlass, action: onOpenWindow)
+        if let leading { leading }
+        if let open {
+            FavsChip(title: open.title, dot: .green, isOn: open.isOn, onGlass: onGlass, action: open.action)
         }
         if let been {
             FavsChip(title: String(localized: "Been"), dot: .favsLime, isOn: been.wrappedValue, onGlass: onGlass) {
@@ -680,10 +686,12 @@ struct OpenWindow: Equatable {
     static func clock(_ m: Int) -> String { String(format: "%02d:%02d", (m / 60) % 24, m % 60) }
 }
 
-/// Picks the day and the hours for "Open from … to …".
-struct OpenWindowSheet: View {
+/// The open-hours filter: "Now", or a day with a time window below it.
+struct OpenFilterSheet: View {
+    @Binding var now: Bool
     @Binding var window: OpenWindow?
     @Environment(\.dismiss) private var dismiss
+    @State private var isNow = true
     @State private var date = Date.now
     @State private var from = Date.now
     @State private var to = Date.now.addingTimeInterval(2 * 3600)
@@ -691,27 +699,33 @@ struct OpenWindowSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                DatePicker("Day", selection: $date, in: Calendar.current.startOfDay(for: .now)..., displayedComponents: .date)
-                DatePicker("From", selection: $from, displayedComponents: .hourAndMinute)
-                DatePicker("To", selection: $to, displayedComponents: .hourAndMinute)
-                Section {
-                    Text("Shows places open the whole time.").font(.footnote).foregroundStyle(.secondary)
+                Toggle("Right now", isOn: $isNow.animation())
+                if !isNow {
+                    Section {
+                        DatePicker("Day", selection: $date, in: Calendar.current.startOfDay(for: .now)..., displayedComponents: .date)
+                        DatePicker("From", selection: $from, displayedComponents: .hourAndMinute)
+                        DatePicker("To", selection: $to, displayedComponents: .hourAndMinute)
+                    } footer: {
+                        Text("Shows places open the whole time.")
+                    }
                 }
             }
-            .navigationTitle("Open from… to…")
+            .navigationTitle("Open")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(window == nil ? "Cancel" : "Clear") { window = nil; dismiss() }
+                    Button(now || window != nil ? "Clear" : "Cancel") { now = false; window = nil; dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") {
-                        window = OpenWindow(date: date, from: minutes(from), to: minutes(to))
+                        now = isNow
+                        window = isNow ? nil : OpenWindow(date: date, from: minutes(from), to: minutes(to))
                         dismiss()
                     }
                 }
             }
             .onAppear {
+                isNow = window == nil
                 if let window {
                     let day = Calendar.current.startOfDay(for: window.date)
                     date = window.date

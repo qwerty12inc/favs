@@ -2172,7 +2172,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Открыто"
+            "value": "Открыто сейчас"
           }
         }
       }
@@ -4377,6 +4377,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Фуд-маркет"
+          }
+        }
+      }
+    },
+    "Open…": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыто…"
+          }
+        }
+      }
+    },
+    "On the map": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На карте"
+          }
+        }
+      }
+    },
+    "Right now": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прямо сейчас"
           }
         }
       }
