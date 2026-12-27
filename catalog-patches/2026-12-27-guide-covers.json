@@ -1,0 +1,96 @@
+{
+ "version": 1,
+ "description": "Cover photos for 22 3-day guides (Belgrade has none yet)",
+ "approvedBy": "Nikolai, 2026-12-27 11:32 UTC (\"для гидов сделай обложки из фото городов для сайта\")",
+ "mode": "publish",
+ "updateGuides": [
+  {
+   "id": "3days-amsterdam",
+   "coverURL": "https://favs.website/t/images/tild6239-6530-4436-b966-306635306264__amsterdam.png"
+  },
+  {
+   "id": "3days-barcelona",
+   "coverURL": "https://favs.website/t/cities/barcelona.jpg"
+  },
+  {
+   "id": "3days-berlin",
+   "coverURL": "https://favs.website/t/cities/berlin.jpg"
+  },
+  {
+   "id": "3days-bucharest",
+   "coverURL": "https://favs.website/t/cities/bucharest.jpg"
+  },
+  {
+   "id": "3days-budapest",
+   "coverURL": "https://favs.website/t/cities/budapest.jpg"
+  },
+  {
+   "id": "3days-dresden",
+   "coverURL": "https://favs.website/t/cities/dresden.jpg"
+  },
+  {
+   "id": "3days-frankfurt",
+   "coverURL": "https://favs.website/t/cities/frankfurt.jpg"
+  },
+  {
+   "id": "3days-hamburg",
+   "coverURL": "https://favs.website/t/cities/hamburg.jpg"
+  },
+  {
+   "id": "3days-istanbul",
+   "coverURL": "https://favs.website/t/cities/istanbul.jpg"
+  },
+  {
+   "id": "3days-leipzig",
+   "coverURL": "https://favs.website/t/cities/leipzig.jpg"
+  },
+  {
+   "id": "3days-limassol",
+   "coverURL": "https://favs.website/t/cities/limassol.jpg"
+  },
+  {
+   "id": "3days-london",
+   "coverURL": "https://favs.website/t/cities/london.jpg"
+  },
+  {
+   "id": "3days-madrid",
+   "coverURL": "https://favs.website/t/cities/madrid.jpg"
+  },
+  {
+   "id": "3days-milan",
+   "coverURL": "https://favs.website/t/images/tild3833-6238-4933-a535-323662316339__milan.png"
+  },
+  {
+   "id": "3days-munich",
+   "coverURL": "https://favs.website/t/cities/munich.jpg"
+  },
+  {
+   "id": "3days-nicosia",
+   "coverURL": "https://favs.website/t/cities/nicosia.jpg"
+  },
+  {
+   "id": "3days-paris",
+   "coverURL": "https://favs.website/t/images/tild6131-3765-4462-b439-363139393833__paris.png"
+  },
+  {
+   "id": "3days-prague",
+   "coverURL": "https://favs.website/t/cities/prague.jpg"
+  },
+  {
+   "id": "3days-rome",
+   "coverURL": "https://favs.website/t/cities/rome.jpg"
+  },
+  {
+   "id": "3days-sofia",
+   "coverURL": "https://favs.website/t/cities/sofia.jpg"
+  },
+  {
+   "id": "3days-vienna",
+   "coverURL": "https://favs.website/t/cities/vienna.jpg"
+  },
+  {
+   "id": "3days-warsaw",
+   "coverURL": "https://favs.website/t/cities/warsaw.jpg"
+  }
+ ]
+}
