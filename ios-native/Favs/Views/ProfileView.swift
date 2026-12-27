@@ -13,6 +13,7 @@ struct ProfileView: View {
     @AppStorage("explore.cityID") private var cityID = ""
     @AppStorage("explore.jumpCityID") private var jumpCityID = ""
     @AppStorage("root.tab") private var tab = "guides"
+    @State private var loginWidth: CGFloat = 330
     @State private var confirmDelete = false
     @State private var width = FavsWidth.initial
 
@@ -78,13 +79,16 @@ struct ProfileView: View {
         if auth.user == nil { loginCard } else { accountCard }
     }
 
+    /// The title ends before the picture at the right.
+    private var loginTitleWidth: CGFloat { min(max(loginWidth - 126, 150), 232) }
+
     /// Lime card with the map walker: optional sign-in with Apple or Google.
     private var loginCard: some View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 14) {
                 Text("SAVE PLACES EVERYWHERE")
-                    .font(.favsDisplay(32))
-                    .frame(maxWidth: 232, alignment: .leading)
+                    .font(.favsDisplay(FavsTitle.size(for: String(localized: "SAVE PLACES EVERYWHERE"), in: loginTitleWidth, maxSize: 28)))
+                    .frame(maxWidth: loginTitleWidth, alignment: .leading)
                     .fixedSize(horizontal: false, vertical: true)
                 Text("Sign in to have your saved places and trips on all your devices. Everything works without signing in too.")
                     .font(.subheadline)
@@ -94,6 +98,7 @@ struct ProfileView: View {
             .foregroundStyle(Color.favsTextOnHighlight)
             // Tall enough for the walker, however few lines the text takes.
             .frame(maxWidth: .infinity, minHeight: 208, alignment: .topLeading)
+            .readsWidth($loginWidth)
             .background(alignment: .topTrailing) {
                 Image("MapWalker").resizable().scaledToFit().frame(height: 216)
                     .offset(x: 12, y: -8)

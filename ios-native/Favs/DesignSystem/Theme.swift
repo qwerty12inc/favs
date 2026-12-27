@@ -219,6 +219,10 @@ struct GuideCover: View {
     var height: CGFloat = 240
     /// Favs illustration in the right-hand slot (event covers, design "Guide cover").
     var illustration = false
+    @State private var width: CGFloat = 343
+
+    /// The picture keeps this much of the right side; the title ends before it.
+    private var pictureWidth: CGFloat { illustration ? 134 : 0 }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
@@ -226,7 +230,7 @@ struct GuideCover: View {
                 Text(kicker.uppercased()).font(.caption2.weight(.semibold)).opacity(0.75)
             }
             Text(title.uppercased())
-                .font(.favsDisplay(40))
+                .font(.favsDisplay(FavsTitle.size(for: title, in: width - pictureWidth - Spacing.xl * 2, maxSize: 40)))
                 .lineSpacing(-6)
                 .minimumScaleFactor(0.6)
                 .lineLimit(3)
@@ -234,9 +238,10 @@ struct GuideCover: View {
             if let meta { Text(meta).font(.subheadline.weight(.semibold)) }
         }
         .foregroundStyle(foreground)
-        .padding(.trailing, illustration ? 110 : 0)
+        .padding(.trailing, pictureWidth)
         .padding(Spacing.xl)
         .frame(maxWidth: .infinity, minHeight: height, maxHeight: height, alignment: .topLeading)
+        .readsWidth($width)
         .background(alignment: .bottomTrailing) {
             if illustration {
                 ZStack(alignment: .bottomTrailing) {

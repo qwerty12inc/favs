@@ -32,6 +32,12 @@ enum PlacePicker {
         return String(localized: "Apple Intelligence isn't available on this device, so results are a simple keyword match.")
     }
 
+    /// The first three candidates, one per name: a chain doesn't take up the whole list.
+    fileprivate static func draftPicks(_ candidates: [ScoredPlace]) -> [Pick] {
+        var names = Set<String>()
+        return candidates.filter { names.insert($0.place.name).inserted }.prefix(3).map { Pick(candidate: $0, reason: nil) }
+    }
+
     /// Loads the on-device model ahead of time (on opening Ask), so the first answer doesn't wait for it.
     static func prewarm() {
         #if canImport(FoundationModels)
@@ -51,6 +57,11 @@ enum PlacePicker {
         let knownLabels = Array(Set(places.flatMap(\.labels))).sorted()
         #if canImport(FoundationModels)
         if #available(iOS 26.0, *), AppleModel.unavailableReason == nil {
+            // Keyword matches right away; the model then refines them.
+            let quick = PlaceMatcher.rank(places, intent: .guess(from: request, knownLabels: knownLabels), here: here, limit: 8)
+            if !quick.isEmpty {
+                onDraft(PickerAnswer(intro: nil, picks: draftPicks(quick), usedModel: true))
+            }
             do {
                 return try await AppleModel.answer(request, places: places, cityName: cityName,
                                                    here: here, knownLabels: knownLabels, onDraft: onDraft)
@@ -180,8 +191,7 @@ enum AppleModel {
         // Fewer, shorter candidates: the model reads all of them before it writes a word.
         let candidates = PlaceMatcher.rank(places, intent: intent, here: here, now: now, limit: 8)
         guard !candidates.isEmpty else { return PickerAnswer(intro: nil, picks: [], usedModel: true) }
-        onDraft(PickerAnswer(intro: nil, picks: candidates.prefix(3).map { Pick(candidate: $0, reason: nil) },
-                             usedModel: true))
+        onDraft(PickerAnswer(intro: nil, picks: PlacePicker.draftPicks(candidates), usedModel: true))
 
         // Step 3: choose and explain.
         let list = candidates.enumerated().map { i, c in describe(c, code: "P\(i + 1)") }.joined(separator: "\n")

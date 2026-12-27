@@ -21,6 +21,8 @@ struct AskView: View {
     @State private var width = FavsWidth.initial
     /// iPad: the pick highlighted on the map.
     @State private var selection: String?
+    /// Number of the current question, so a late answer to an earlier one is dropped.
+    @State private var question = 0
     private var isWide: Bool { width >= FavsWidth.twoColumns }
 
     private var city: City? { catalog.city(id: cityID) ?? catalog.cities.first }
@@ -190,10 +192,21 @@ struct AskView: View {
         isThinking = true
         let places = catalog.places(in: city.id)
         let here = location.location
-        Task {
-            answer = await PlacePicker.answer(text, places: places, cityName: city.name, here: here,
-                                              onDraft: { answer = $0 })
+        question += 1
+        let current = question
+        let work = Task {
+            let result = await PlacePicker.answer(text, places: places, cityName: city.name, here: here,
+                                                  onDraft: { if question == current, isThinking { answer = $0 } })
+            guard question == current, isThinking else { return }
+            answer = result
             isThinking = false
+        }
+        // A busy or cold model can take very long: the places already on screen become the answer.
+        Task {
+            try? await Task.sleep(for: .seconds(20))
+            guard question == current, isThinking, answer != nil else { return }
+            isThinking = false
+            work.cancel()
         }
     }
 }

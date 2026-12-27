@@ -725,9 +725,9 @@ struct EventDetailView: View {
         .padding(Spacing.md)
     }
 
-    /// In two columns the title keeps clear of the picture at its right; on iPhone the picture is below it.
+    /// The title keeps clear of the picture at its right.
     private var titleWidth: CGFloat {
-        (isWide ? width * 0.58 - 120 : width) - Spacing.lg * 2
+        isWide ? width * 0.58 - 120 - Spacing.lg * 2 : width - 148 - Spacing.lg
     }
 
     private var hero: some View {
@@ -748,7 +748,8 @@ struct EventDetailView: View {
             }
         }
         .foregroundStyle(tone.foreground)
-        .frame(maxWidth: .infinity, alignment: .leading)
+        // On iPhone tall enough for the picture to stay below the buttons.
+        .frame(maxWidth: .infinity, minHeight: isWide ? nil : 192, alignment: .topLeading)
         .padding(.horizontal, Spacing.lg)
         .padding(.top, isWide ? topInset + Spacing.md : 116 + controlsHeight)
         .padding(.bottom, 28)
