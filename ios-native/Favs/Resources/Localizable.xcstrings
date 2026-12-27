@@ -4260,6 +4260,16 @@
           }
         }
       }
+    },
+    "Choosing the best ones…": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбираю лучшие…"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

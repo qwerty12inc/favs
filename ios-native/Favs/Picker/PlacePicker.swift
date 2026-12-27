@@ -32,7 +32,17 @@ enum PlacePicker {
         return String(localized: "Apple Intelligence isn't available on this device, so results are a simple keyword match.")
     }
 
-    static func answer(_ request: String, places: [Place], cityName: String, here: CLLocation?) async -> PickerAnswer {
+    /// Loads the on-device model ahead of time (on opening Ask), so the first answer doesn't wait for it.
+    static func prewarm() {
+        #if canImport(FoundationModels)
+        if #available(iOS 26.0, *), AppleModel.unavailableReason == nil { AppleModel.prewarm() }
+        #endif
+    }
+
+    /// `onDraft` gets the catalog's best candidates as soon as they're known, before the model
+    /// has picked and explained them, so the screen isn't empty while it thinks.
+    static func answer(_ request: String, places: [Place], cityName: String, here: CLLocation?,
+                       onDraft: @escaping @MainActor (PickerAnswer) -> Void = { _ in }) async -> PickerAnswer {
         // Asked for a place by name ("Partisan"): show that place, not a general pick.
         let byName = PlaceMatcher.nameMatches(request, in: places, here: here)
         if !byName.isEmpty {
@@ -43,7 +53,7 @@ enum PlacePicker {
         if #available(iOS 26.0, *), AppleModel.unavailableReason == nil {
             do {
                 return try await AppleModel.answer(request, places: places, cityName: cityName,
-                                                   here: here, knownLabels: knownLabels)
+                                                   here: here, knownLabels: knownLabels, onDraft: onDraft)
             } catch {
                 // Unsupported language, guardrails, context size: fall back to keywords below.
                 print("PlacePicker model error: \(error)")
@@ -112,16 +122,46 @@ enum AppleModel {
         }
     }
 
+    private static let parserInstructions = """
+        You turn a request for a place to go in a city into search filters for the Favs app. \
+        The user may write in any language. Most places in the catalog are specialty coffee shops and cafes.
+        """
+    private static let chooserInstructions = """
+        You are Favs, a friendly local guide. Recommend places only from the candidate list. \
+        Never mention places that are not on the list and never make up facts. \
+        Answer in the same language as the user's request.
+        """
+    /// Fresh sessions with the model already loaded; each answer takes them and leaves new ones.
+    private static var readyParser: LanguageModelSession?
+    private static var readyChooser: LanguageModelSession?
+
+    static func prewarm() {
+        if readyParser == nil {
+            let s = LanguageModelSession(instructions: parserInstructions); s.prewarm(); readyParser = s
+        }
+        if readyChooser == nil {
+            let s = LanguageModelSession(instructions: chooserInstructions); s.prewarm(); readyChooser = s
+        }
+    }
+
+    private static func takeParser() -> LanguageModelSession {
+        defer { readyParser = nil }
+        return readyParser ?? LanguageModelSession(instructions: parserInstructions)
+    }
+
+    private static func takeChooser() -> LanguageModelSession {
+        defer { readyChooser = nil }
+        return readyChooser ?? LanguageModelSession(instructions: chooserInstructions)
+    }
+
     static func answer(_ request: String, places: [Place], cityName: String, here: CLLocation?,
-                       knownLabels: [String]) async throws -> PickerAnswer {
+                       knownLabels: [String], onDraft: @MainActor (PickerAnswer) -> Void) async throws -> PickerAnswer {
         let now = Date.now
         let time = now.formatted(.dateTime.weekday(.wide).hour().minute())
+        defer { prewarm() } // ready for the next question
 
         // Step 1: understand the request.
-        let parser = LanguageModelSession(instructions: """
-            You turn a request for a place to go in a city into search filters for the Favs app. \
-            The user may write in any language. Most places in the catalog are specialty coffee shops and cafes.
-            """)
+        let parser = takeParser()
         let parsed = try await parser.respond(to: """
             Request: \(request)
             City: \(cityName). It is \(time) now.
@@ -137,18 +177,17 @@ enum AppleModel {
         intent.nearby = parsed.nearby
 
         // Step 2: candidates from the catalog only.
-        let candidates = PlaceMatcher.rank(places, intent: intent, here: here, now: now, limit: 12)
+        // Fewer, shorter candidates: the model reads all of them before it writes a word.
+        let candidates = PlaceMatcher.rank(places, intent: intent, here: here, now: now, limit: 8)
         guard !candidates.isEmpty else { return PickerAnswer(intro: nil, picks: [], usedModel: true) }
+        onDraft(PickerAnswer(intro: nil, picks: candidates.prefix(3).map { Pick(candidate: $0, reason: nil) },
+                             usedModel: true))
 
         // Step 3: choose and explain.
         let list = candidates.enumerated().map { i, c in describe(c, code: "P\(i + 1)") }.joined(separator: "\n")
         let wanted = (intent.keywords + intent.labels).joined(separator: ", ")
         let exact = PlaceMatcher.hasSpecificMatch(candidates)
-        let chooser = LanguageModelSession(instructions: """
-            You are Favs, a friendly local guide. Recommend places only from the candidate list. \
-            Never mention places that are not on the list and never make up facts. \
-            Answer in the same language as the user's request.
-            """)
+        let chooser = takeChooser()
         let result = try await chooser.respond(to: """
             Request: \(request)
             It is \(time) now in \(cityName).
@@ -175,14 +214,14 @@ enum AppleModel {
         var parts = [code, c.place.name]
         if let kind = c.place.kind { parts.append(kind.replacingOccurrences(of: "_", with: " ")) }
         if let cuisines = c.place.cuisines, !cuisines.isEmpty { parts.append("cuisine: " + cuisines.joined(separator: ", ")) }
-        if !c.place.labels.isEmpty { parts.append(c.place.labels.prefix(6).joined(separator: ", ")) }
+        if !c.place.labels.isEmpty { parts.append(c.place.labels.prefix(5).joined(separator: ", ")) }
         if let d = c.distance { parts.append(d < 1000 ? "\(Int(d / 50) * 50) m away" : String(format: "%.1f km away", d / 1000)) }
         switch c.openState {
         case .open(let closes): parts.append("open now until \(closes)")
         case .closed(let opens): parts.append(opens.map { "closed now, opens at \($0)" } ?? "closed today")
         case .unknown: break
         }
-        if let text = c.place.description, !text.isEmpty { parts.append(String(text.prefix(160))) }
+        if let text = c.place.description, !text.isEmpty { parts.append(String(text.prefix(110))) }
         return parts.joined(separator: " | ")
     }
 }

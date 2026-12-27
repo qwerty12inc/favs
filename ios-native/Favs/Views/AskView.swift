@@ -51,7 +51,7 @@ struct AskView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(isWide ? .hidden : .automatic, for: .navigationBar)
             .navigationDestination(for: Place.self) { PlaceDetailView(place: $0) }
-            .onAppear { location.request(); askPrefill() }
+            .onAppear { location.request(); PlacePicker.prewarm(); askPrefill() }
             .onChange(of: prefill) { askPrefill() }
             .sheet(isPresented: $showsPreferences) {
                 NavigationStack { PreferencesForm() }
@@ -71,8 +71,17 @@ struct AskView: View {
                     Text(asked).font(.title3.weight(.semibold))
                 }
                 if isThinking {
-                    HStack(spacing: 8) { ProgressView(); Text("Looking through \(city?.name ?? "the city")…") }
-                        .foregroundStyle(.secondary)
+                    HStack(spacing: 8) {
+                        ProgressView()
+                        if answer == nil {
+                            Text("Looking through \(city?.name ?? "the city")…")
+                        } else {
+                            Text("Choosing the best ones…")
+                        }
+                    }
+                    .foregroundStyle(.secondary)
+                    // First candidates while the model picks and explains.
+                    if let answer { results(answer) }
                 } else if let answer {
                     results(answer)
                 } else {
@@ -182,7 +191,8 @@ struct AskView: View {
         let places = catalog.places(in: city.id)
         let here = location.location
         Task {
-            answer = await PlacePicker.answer(text, places: places, cityName: city.name, here: here)
+            answer = await PlacePicker.answer(text, places: places, cityName: city.name, here: here,
+                                              onDraft: { answer = $0 })
             isThinking = false
         }
     }
