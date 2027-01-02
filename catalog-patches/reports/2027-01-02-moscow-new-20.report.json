@@ -1,0 +1,30 @@
+{
+  "patch": "catalog-patches/2027-01-02-moscow-new-20.json",
+  "mode": "publish",
+  "startedAt": "2027-01-02T13:06:14.389Z",
+  "dryRun": false,
+  "before": {
+    "cities": 25,
+    "places": 1809,
+    "guides": 23
+  },
+  "after": {
+    "cities": 25,
+    "places": 1829,
+    "guides": 23
+  },
+  "added": 20,
+  "skipped": 0,
+  "log": [
+    "added 20 places, skipped 0"
+  ],
+  "version": 1798895176,
+  "backup": "catalog/backup-2027-01-02T13-06-16-975Z.json",
+  "summary": "1809 -> 1829 places, 25 cities, 23 guides",
+  "served": {
+    "version": 1798895176,
+    "places": 1829
+  },
+  "ok": true,
+  "finishedAt": "2027-01-02T13:06:20.881Z"
+}
