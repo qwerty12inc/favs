@@ -1,0 +1,359 @@
+{
+  "version": 1,
+  "mode": "check",
+  "description": "Moscow candidates from critics' Telegram + 16 leftovers",
+  "addPlaces": [
+    {
+      "id": "546c5829-9f5f-5abb-a40b-946070cf944c",
+      "name": "За крышей",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Столярный переулок, 3к4, Москва"
+    },
+    {
+      "id": "926d4973-c06e-5df9-93ee-36a1d8559bb2",
+      "name": "Olluco",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Даев переулок, 19, Москва"
+    },
+    {
+      "id": "235a83e1-2c67-58d9-a4a7-94c17d71fb13",
+      "name": "Пробка",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Цветной бульвар, 2, Москва"
+    },
+    {
+      "id": "2029929e-59d6-5136-adf7-5cb6e1bd3eb7",
+      "name": "Bruno",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Большая Никитская, 24/1с6, Москва"
+    },
+    {
+      "id": "8ad5d5ec-2877-5c53-92e2-01940f42b6fe",
+      "name": "Leo",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Усачёва, 15, Москва"
+    },
+    {
+      "id": "e842c4a1-8cf4-53bb-98dd-f4f1c8e68639",
+      "name": "Hanky 3/7",
+      "city": "moscow",
+      "category": "drinks",
+      "kind": "bar",
+      "address": "Покровка, 3/7, Москва"
+    },
+    {
+      "id": "cd0601c5-3f95-5617-8267-d5dde55c15d1",
+      "name": "Londri",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Дмитровский переулок, 11, Москва"
+    },
+    {
+      "id": "97084290-cba3-50b0-abd8-c36223272849",
+      "name": "Alma",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Столярный переулок, 3к13, Москва"
+    },
+    {
+      "id": "e4c9b882-8aef-5671-8b6f-86c3493a66b4",
+      "name": "Zio Vini",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Малая Пироговская, 8, Москва"
+    },
+    {
+      "id": "579d4eb1-fb74-5b80-aea9-cc4c664d481c",
+      "name": "Regent",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Плотников переулок, 12, Москва"
+    },
+    {
+      "id": "bdff0d99-79f9-5a43-a70a-fc4c3c8071c2",
+      "name": "Padron",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Страстной бульвар, 7с1, Москва"
+    },
+    {
+      "id": "b9f5ee5d-ba88-5fe9-a29a-c0673e897af9",
+      "name": "Oltre Cafe",
+      "city": "moscow",
+      "category": "food",
+      "kind": "cafe",
+      "address": "Неглинная, 8/10, Москва"
+    },
+    {
+      "id": "d9b2a859-891b-5216-a7b6-5350a71b33a2",
+      "name": "Oltremare",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Саввинская набережная, 13, Москва"
+    },
+    {
+      "id": "27346567-8d9d-5f96-9fbf-80865686024c",
+      "name": "Margot Bistro",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Большая Никитская, 47с2, Москва"
+    },
+    {
+      "id": "5db688f4-fdb4-5082-ac6b-52298da9a06c",
+      "name": "Fira",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "1-й Обыденский переулок, 9/12, Москва"
+    },
+    {
+      "id": "6782073d-b028-59da-9100-17a2e05d115d",
+      "name": "Филле",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Петровка, 26с3, Москва"
+    },
+    {
+      "id": "69a14d84-f9de-5093-96d2-9cc1059eb726",
+      "name": "Pinch",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Большой Палашёвский переулок, 2, Москва"
+    },
+    {
+      "id": "a3b8ff2e-af51-5eb5-a053-538d5934ac33",
+      "name": "Manul",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Охотный Ряд, 2, Москва"
+    },
+    {
+      "id": "22c3de80-d5e5-5a07-aaf8-d77eee6f2f58",
+      "name": "Lali",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Большая Грузинская, 39, Москва"
+    },
+    {
+      "id": "fb876387-1a09-5aa2-bee2-3aa15c12da36",
+      "name": "Mushrooms",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Большая Якиманка, 22, Москва"
+    },
+    {
+      "id": "7e72806a-3522-552d-890a-aad76e45d7b4",
+      "name": "Gemini",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Саввинская набережная, 13, Москва"
+    },
+    {
+      "id": "e096735a-380e-5592-b3cb-520ce68b8867",
+      "name": "Semifreddo",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Тимура Фрунзе, 11, Москва"
+    },
+    {
+      "id": "690c7aa2-4377-54b1-8478-a798b8f7885d",
+      "name": "Masa Madre",
+      "city": "moscow",
+      "category": "food",
+      "kind": "bakery",
+      "address": "Воскресенская, 3А, Москва"
+    },
+    {
+      "id": "f112d265-f244-58cb-8823-b68fd9cb8ec8",
+      "name": "Kalabasa",
+      "city": "moscow",
+      "category": "food",
+      "kind": "bakery",
+      "address": "набережная Академика Туполева, 15к26, Москва"
+    },
+    {
+      "id": "471ded57-203a-5531-b763-d53f70ddfeca",
+      "name": "Salone pasta&bar",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Малая Дмитровка, 18Ас3, Москва"
+    },
+    {
+      "id": "366007e0-1162-5696-8385-920b80a580f6",
+      "name": "Barbaresco",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Мясницкая, 14/2с1, Москва"
+    },
+    {
+      "id": "23b9d915-ad69-5cac-aa9d-712f8c5fc204",
+      "name": "Bagebi",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Пречистенка, 19/11с2, Москва"
+    },
+    {
+      "id": "40e0ef05-37ff-58b4-bf4d-bfa1eb784304",
+      "name": "Buro TSUM",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Петровка, 2, Москва"
+    },
+    {
+      "id": "bfb05535-79dc-5438-856d-fce4b748dab7",
+      "name": "IMA",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Зарядье, Москва"
+    },
+    {
+      "id": "3feeaa18-a6e7-568b-8758-721947b753d4",
+      "name": "Magritte",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Зарядье, Москва"
+    },
+    {
+      "id": "1b6ff8aa-1814-5e4f-8cb6-346466081ff3",
+      "name": "Дебют",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Столешников переулок, Москва"
+    },
+    {
+      "id": "ca255d57-5065-5458-8bf6-5dfd04c8454d",
+      "name": "Пешка",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Рождественский бульвар, Москва"
+    },
+    {
+      "id": "731dbb84-add0-54b1-8eea-375bf83efd43",
+      "name": "Rusty Rat & Pizza",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Китай-город, Москва"
+    },
+    {
+      "id": "66a164d9-5a65-5f4d-819d-a4307e1e698c",
+      "name": "Чтиво Дом",
+      "city": "moscow",
+      "category": "food",
+      "kind": "cafe",
+      "address": "Музей Москвы, Зубовский бульвар, Москва"
+    },
+    {
+      "id": "eefbc58e-c1d8-5284-8e09-b1fdb4b9d924",
+      "name": "DNA",
+      "city": "moscow",
+      "category": "food",
+      "kind": "bakery",
+      "address": "Спиридоньевский переулок, Москва"
+    },
+    {
+      "id": "2f9e17c1-a3f1-5c6e-8018-6e74c9a86c22",
+      "name": "Шоша",
+      "city": "moscow",
+      "category": "drinks",
+      "kind": "bar",
+      "address": "Красная Пресня, Москва"
+    },
+    {
+      "id": "cb77cde1-8213-5226-8ba5-70f8ca8c4f17",
+      "name": "Senti Menti",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Хамовники, Москва"
+    },
+    {
+      "id": "988fd3ef-0ca3-5ca1-894b-fb585b7977ca",
+      "name": "Finch",
+      "city": "moscow",
+      "category": "food",
+      "kind": "cafe",
+      "address": "Крылатское, Москва"
+    },
+    {
+      "id": "0b50fb19-3ca3-5d8b-848c-d15d43a633ba",
+      "name": "Meltisss",
+      "city": "moscow",
+      "category": "food",
+      "kind": "bakery",
+      "address": "Большая Бронная, Москва"
+    },
+    {
+      "id": "e27319b1-3be8-5d80-877b-8d75c3dc3efe",
+      "name": "Мономах",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "Москва-Сити, Москва"
+    },
+    {
+      "id": "2ea7801f-4308-53ba-8e04-6d1635c3b29e",
+      "name": "Atlantica",
+      "city": "moscow",
+      "category": "food",
+      "kind": "restaurant",
+      "address": "проспект Вернадского, 80, Москва"
+    },
+    {
+      "id": "e15f6ea4-ca92-51ea-8250-efdbf87dfe92",
+      "name": "Тверской. Дом вкуса",
+      "city": "moscow",
+      "category": "food",
+      "kind": "food_hall",
+      "address": "Тверской бульвар, Москва"
+    },
+    {
+      "id": "5b0d5ae0-c670-553d-8623-832a4591b9d0",
+      "name": "That Place",
+      "city": "moscow",
+      "category": "food",
+      "kind": "coffee_shop",
+      "address": "Чистопрудный бульвар, 12к4, Москва"
+    },
+    {
+      "id": "9ebe28e3-a534-5e15-8e41-494fb185c0ee",
+      "name": "Vigor Maker",
+      "city": "moscow",
+      "category": "food",
+      "kind": "coffee_shop",
+      "address": "ВДНХ, Москва"
+    }
+  ]
+}
