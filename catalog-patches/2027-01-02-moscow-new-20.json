@@ -1,0 +1,371 @@
+{
+ "version": 1,
+ "description": "20 new Moscow places (checked in Google 2026-12-27)",
+ "approvedBy": "Nikolai, 2027-01-02 13:05 UTC, 'Да' in Favs thread 'Добавить московские места в каталог'",
+ "mode": "publish",
+ "addPlaces": [
+  {
+   "id": "2dc20f57-5fa1-5042-829f-4b4d95773f5b",
+   "name": "Mashenka",
+   "city": "moscow",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "address": "Ulitsa Varvarka, 14, Moskva, Russia, 109012",
+   "coordinates": {
+    "latitude": 55.7528036,
+    "longitude": 37.631934199999996
+   },
+   "googlePlaceId": "ChIJBebrTRRLtUYRwtxmp_xfofQ",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Mashenka&query_place_id=ChIJBebrTRRLtUYRwtxmp_xfofQ",
+   "sources": [
+    "Moscow editorial picks 2026 (Afisha, BURO, The City, RBC Style, WHERETOEAT)"
+   ]
+  },
+  {
+   "id": "8d35ebc4-9826-5b77-8b00-7aae7777a655",
+   "name": "Motto Azabu",
+   "city": "moscow",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "address": "Teatral'nyy Proyezd, 2, Moskva, Russia, 109012",
+   "coordinates": {
+    "latitude": 55.7584747,
+    "longitude": 37.6217004
+   },
+   "googlePlaceId": "ChIJoxqgyqRLtUYRjlhdoUNqT50",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Motto%20Azabu&query_place_id=ChIJoxqgyqRLtUYRjlhdoUNqT50",
+   "sources": [
+    "Moscow editorial picks 2026 (Afisha, BURO, The City, RBC Style, WHERETOEAT)"
+   ]
+  },
+  {
+   "id": "3c6f12a3-2df2-5ebf-8bde-cb4174f4997d",
+   "name": "Savras",
+   "city": "moscow",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "address": "Ulitsa Bol'shaya Dmitrovka, 9с1, Moskva, Russia, 125009",
+   "coordinates": {
+    "latitude": 55.761238999999996,
+    "longitude": 37.6142231
+   },
+   "googlePlaceId": "ChIJi2iTAUZLtUYRe7CWFhwXhRA",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Savras&query_place_id=ChIJi2iTAUZLtUYRe7CWFhwXhRA",
+   "sources": [
+    "Moscow editorial picks 2026 (Afisha, BURO, The City, RBC Style, WHERETOEAT)"
+   ]
+  },
+  {
+   "id": "1ca3fe3a-e0cf-535d-8a8f-f80ce5f0d230",
+   "name": "Bus Hand Roll Bar",
+   "city": "moscow",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "address": "Malyy Kozikhinskiy Pereulok, 8/18, Moskva, Russia, 123001",
+   "coordinates": {
+    "latitude": 55.764311899999996,
+    "longitude": 37.5954847
+   },
+   "googlePlaceId": "ChIJY_dZAkBLtUYRWBdO-bo1Oew",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Bus%20Hand%20Roll%20Bar&query_place_id=ChIJY_dZAkBLtUYRWBdO-bo1Oew",
+   "sources": [
+    "Moscow editorial picks 2026 (Afisha, BURO, The City, RBC Style, WHERETOEAT)"
+   ]
+  },
+  {
+   "id": "0466468e-2c92-54c8-81bf-a0f546e415db",
+   "name": "Nuance",
+   "city": "moscow",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "address": "Pereulok Stoleshnikov, 11, Moskva, Russia, 119435",
+   "coordinates": {
+    "latitude": 55.762108,
+    "longitude": 37.6123088
+   },
+   "googlePlaceId": "ChIJ-7rRuRhLtUYRDqWg-mL1AWs",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Nuance&query_place_id=ChIJ-7rRuRhLtUYRDqWg-mL1AWs",
+   "sources": [
+    "Moscow editorial picks 2026 (Afisha, BURO, The City, RBC Style, WHERETOEAT)"
+   ]
+  },
+  {
+   "id": "bbaa1aaf-3903-509a-8f06-1e697d00b6e6",
+   "name": "Telets-Tunets",
+   "city": "moscow",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "address": "Povarskaya St, 8/1к1, Moskva, Russia, 121069",
+   "coordinates": {
+    "latitude": 55.7532151,
+    "longitude": 37.59846400000001
+   },
+   "googlePlaceId": "ChIJ_Qm0a1xLtUYRnzp0LBFmSuw",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Telets-Tunets&query_place_id=ChIJ_Qm0a1xLtUYRnzp0LBFmSuw",
+   "sources": [
+    "Moscow editorial picks 2026 (Afisha, BURO, The City, RBC Style, WHERETOEAT)"
+   ]
+  },
+  {
+   "id": "5c0c67ad-d5d6-5378-8742-739964628bf9",
+   "name": "Rubel",
+   "city": "moscow",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "address": "Krasnaya ploshad, 3, Moskva, Russia, 109012",
+   "coordinates": {
+    "latitude": 55.7546025,
+    "longitude": 37.621599499999995
+   },
+   "googlePlaceId": "ChIJA6ZFDplLtUYRPq7-OVdQgHg",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Rubel&query_place_id=ChIJA6ZFDplLtUYRPq7-OVdQgHg",
+   "sources": [
+    "Moscow editorial picks 2026 (Afisha, BURO, The City, RBC Style, WHERETOEAT)"
+   ]
+  },
+  {
+   "id": "a5f4bf43-57c5-57f9-8e06-edcb0d6f5738",
+   "name": "Loro",
+   "city": "moscow",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "address": "Kolokol'nikov Pereulok, 2, Moskva, Russia, 107045",
+   "coordinates": {
+    "latitude": 55.7678881,
+    "longitude": 37.6242946
+   },
+   "googlePlaceId": "ChIJ1UC8fRJLtUYRbcgfuQgdSeQ",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Loro&query_place_id=ChIJ1UC8fRJLtUYRbcgfuQgdSeQ",
+   "sources": [
+    "Moscow editorial picks 2026 (Afisha, BURO, The City, RBC Style, WHERETOEAT)"
+   ]
+  },
+  {
+   "id": "45003271-5db2-5818-8cb4-8b7abba07cb7",
+   "name": "Joli",
+   "city": "moscow",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "address": "2-Ya Zvenigorodskaya Ulitsa, 12 строение 21, Moskva, Russia, 123100",
+   "coordinates": {
+    "latitude": 55.762076799999996,
+    "longitude": 37.5573088
+   },
+   "googlePlaceId": "ChIJrQNpTLhLtUYRGcRn9ZLGmto",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Joli&query_place_id=ChIJrQNpTLhLtUYRGcRn9ZLGmto",
+   "sources": [
+    "Moscow editorial picks 2026 (Afisha, BURO, The City, RBC Style, WHERETOEAT)"
+   ]
+  },
+  {
+   "id": "459d28c0-0754-5df0-8e0f-3ca200650d26",
+   "name": "Ömankö Döm",
+   "city": "moscow",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "address": "Покровский б-р, 16, 18, 4-4А, Moskva, Russia, 109028",
+   "coordinates": {
+    "latitude": 55.7534156,
+    "longitude": 37.646303499999995
+   },
+   "googlePlaceId": "ChIJZY7m0ktLtUYROPV9Mxzd38g",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=%C3%96mank%C3%B6%20D%C3%B6m&query_place_id=ChIJZY7m0ktLtUYROPV9Mxzd38g",
+   "sources": [
+    "Moscow editorial picks 2026 (Afisha, BURO, The City, RBC Style, WHERETOEAT)"
+   ]
+  },
+  {
+   "id": "8fe3eeda-4eb5-557d-80b7-d8fdee654c4e",
+   "name": "Jep",
+   "city": "moscow",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "address": "Prechistenskaya Naberezhnaya, 43, Moskva, Russia, 119019",
+   "coordinates": {
+    "latitude": 55.7458794,
+    "longitude": 37.6091665
+   },
+   "googlePlaceId": "ChIJHXp1HlpLtUYRBskbVLdJH8I",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Jep&query_place_id=ChIJHXp1HlpLtUYRBskbVLdJH8I",
+   "sources": [
+    "Moscow editorial picks 2026 (Afisha, BURO, The City, RBC Style, WHERETOEAT)"
+   ]
+  },
+  {
+   "id": "e5144b8e-32eb-5361-8070-053855ebca75",
+   "name": "Äkta",
+   "city": "moscow",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "address": "Chistoprudny Blvd, 21, Moskva, Russia, 101000",
+   "coordinates": {
+    "latitude": 55.7606761,
+    "longitude": 37.6462843
+   },
+   "googlePlaceId": "ChIJ0R5FEK1LtUYRXhDxqoB0Obk",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=%C3%84kta&query_place_id=ChIJ0R5FEK1LtUYRXhDxqoB0Obk",
+   "sources": [
+    "Moscow editorial picks 2026 (Afisha, BURO, The City, RBC Style, WHERETOEAT)"
+   ]
+  },
+  {
+   "id": "801031e1-9ce6-55f1-8796-371e0f2fe802",
+   "name": "Fab.33",
+   "city": "moscow",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "address": "Bol'shoy Sukharevskiy Pereulok, 2/24 Метро, Moskva, Russia, 107031",
+   "coordinates": {
+    "latitude": 55.7704416,
+    "longitude": 37.6257704
+   },
+   "googlePlaceId": "ChIJGz4QFiNLtUYRbxwYB9lXgpE",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Fab.33&query_place_id=ChIJGz4QFiNLtUYRbxwYB9lXgpE",
+   "sources": [
+    "Moscow editorial picks 2026 (Afisha, BURO, The City, RBC Style, WHERETOEAT)"
+   ]
+  },
+  {
+   "id": "059b332e-f843-5b5e-887d-3307dffd9371",
+   "name": "Substance Kebab",
+   "city": "moscow",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "address": "Rozhdestvensky Blvd, 5/7, Str.1, Moskva, Russia, 107045",
+   "coordinates": {
+    "latitude": 55.766967099999995,
+    "longitude": 37.6248301
+   },
+   "googlePlaceId": "ChIJySK9h65LtUYRIrkcslf_ML4",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Substance%20Kebab&query_place_id=ChIJySK9h65LtUYRIrkcslf_ML4",
+   "sources": [
+    "Moscow editorial picks 2026 (Afisha, BURO, The City, RBC Style, WHERETOEAT)"
+   ]
+  },
+  {
+   "id": "8d910ec7-f549-5dd8-8bdd-0ce4edd85e83",
+   "name": "Lovin",
+   "city": "moscow",
+   "category": "food",
+   "kind": "restaurant",
+   "labels": [],
+   "address": "Krivokolennyy Pereulok, 3, Moskva, Russia, 101000",
+   "coordinates": {
+    "latitude": 55.760758,
+    "longitude": 37.6327578
+   },
+   "googlePlaceId": "ChIJ43QhPMtLtUYRrN7X5NNH0f4",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Lovin&query_place_id=ChIJ43QhPMtLtUYRrN7X5NNH0f4",
+   "sources": [
+    "Moscow editorial picks 2026 (Afisha, BURO, The City, RBC Style, WHERETOEAT)"
+   ]
+  },
+  {
+   "id": "920ba1bb-d69f-5b0b-8b3c-d54f8bb8ff45",
+   "name": "La Poste",
+   "city": "moscow",
+   "category": "food",
+   "kind": "bakery",
+   "labels": [],
+   "address": "Ulitsa Ostozhenka, 27к3, Moskva, Russia, 119034",
+   "coordinates": {
+    "latitude": 55.7391491,
+    "longitude": 37.5961943
+   },
+   "googlePlaceId": "ChIJXbS8EU9LtUYRmwdH3244SqY",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=La%20Poste&query_place_id=ChIJXbS8EU9LtUYRmwdH3244SqY",
+   "sources": [
+    "Moscow editorial picks 2026 (Afisha, BURO, The City, RBC Style, WHERETOEAT)"
+   ]
+  },
+  {
+   "id": "1b6e15dd-0684-57c8-821e-8adbf4d62d4e",
+   "name": "Niki Piano Bar",
+   "city": "moscow",
+   "category": "drinks",
+   "kind": "cocktail_bar",
+   "labels": [],
+   "address": "Bol'shaya Nikitskaya Ulitsa, 22/2, Moskva, Russia, 125009",
+   "coordinates": {
+    "latitude": 55.75713,
+    "longitude": 37.602516
+   },
+   "googlePlaceId": "ChIJt-eMtwFLtUYRGUD9RBAsd6Q",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Niki%20Piano%20Bar&query_place_id=ChIJt-eMtwFLtUYRGUD9RBAsd6Q",
+   "sources": [
+    "Moscow editorial picks 2026 (Afisha, BURO, The City, RBC Style, WHERETOEAT)"
+   ]
+  },
+  {
+   "id": "457f2f05-ac83-541d-87ff-aefc0e61cf46",
+   "name": "YCP",
+   "city": "moscow",
+   "category": "food",
+   "kind": "coffee_shop",
+   "labels": [],
+   "address": "Myasnitskaya Ulitsa, 13 строение 24, Moskva, Russia, 101000",
+   "coordinates": {
+    "latitude": 55.763155,
+    "longitude": 37.633716
+   },
+   "googlePlaceId": "ChIJzfEvMZxLtUYR-M-BWplNRa0",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=YCP&query_place_id=ChIJzfEvMZxLtUYR-M-BWplNRa0",
+   "sources": [
+    "Top15Moscow",
+    "Afisha"
+   ]
+  },
+  {
+   "id": "c63f7ffd-a5a1-5428-81a3-fb0263ff1053",
+   "name": "Rockets Concept Store",
+   "city": "moscow",
+   "category": "food",
+   "kind": "coffee_shop",
+   "labels": [],
+   "address": "Sadovnicheskaya Naberezhnaya, 82с2, Moskva, Russia, 115035",
+   "coordinates": {
+    "latitude": 55.7345644,
+    "longitude": 37.642385399999995
+   },
+   "googlePlaceId": "ChIJ8QfMyAdLtUYRgDwobISP_UE",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Rockets%20Concept%20Store&query_place_id=ChIJ8QfMyAdLtUYRgDwobISP_UE",
+   "sources": [
+    "Top15Moscow",
+    "Afisha"
+   ]
+  },
+  {
+   "id": "001135ae-e3a2-51c0-8bd9-bfd3549bb3a1",
+   "name": "Salut",
+   "city": "moscow",
+   "category": "food",
+   "kind": "coffee_shop",
+   "labels": [],
+   "address": "Strastnoy Blvd, 12 строение 5, Moskva, Russia, 125009",
+   "coordinates": {
+    "latitude": 55.7668724,
+    "longitude": 37.6123131
+   },
+   "googlePlaceId": "ChIJC9jJG_5LtUYRjOyg4cbz5LE",
+   "googleMapsURL": "https://www.google.com/maps/search/?api=1&query=Salut&query_place_id=ChIJC9jJG_5LtUYRjOyg4cbz5LE",
+   "sources": [
+    "Top15Moscow",
+    "Afisha"
+   ]
+  }
+ ]
+}
